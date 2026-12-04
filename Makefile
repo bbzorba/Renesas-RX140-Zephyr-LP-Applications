@@ -21,11 +21,14 @@ FLASH_RUNNER ?= auto
 BAUD      ?= 115200
 PORT      ?=
 ZEPHYR_REQS := external/zephyr/scripts/requirements.txt
+ZEPHYR_BASE := $(CURDIR)/external/zephyr
+
+export ZEPHYR_BASE
 
 # Python from the workspace virtual environment (platform-detected)
 ifeq ($(OS),Windows_NT)
     PYTHON := .venv/Scripts/python.exe
-	PYTHON_CMD := .venv\Scripts\python.exe
+	PYTHON_CMD := $(PYTHON)
     VENV_MARKER := .venv/Scripts/python.exe
 else
     PYTHON := .venv/bin/python
@@ -80,7 +83,7 @@ setup: $(DEPS_MARKER)
 	$(PYTHON_CMD) -c "from pathlib import Path; Path('$(DEPS_MARKER)').touch()"
 
 build: $(DEPS_MARKER)
-	$(WEST) build -b $(BOARD) $(COMPILE_DIR) -d $(BUILD_DIR) --pristine=auto -- -DBOARD_ROOT=$(CURDIR)
+	$(WEST) build -b $(BOARD) $(COMPILE_DIR) -d $(BUILD_DIR) --pristine=always
 
 flash:
 ifeq ($(OS),Windows_NT)
