@@ -19,6 +19,11 @@ BOARD     ?= fpb_rx140
 BUILD_DIR ?= build/$(notdir $(COMPILE_DIR))
 FLASH_RUNNER ?= auto
 BAUD      ?= 115200
+# RX140 = RXv2 core with FPU. Zephyr v4.4.0 passes -mcpu=rx100 (v1 only), so GNU as rejects
+# v2 instructions (mvtc ...,extb). A later -mcpu=rx64m (GCC's RXv2+FPU cpu, also selects the
+# rxv2 multilib) overrides it. Upstream main uses -misa=v2; drop this after upgrading Zephyr.
+RX_CPU    ?= rx64m
+RX_FLAGS  := $(if $(RX_CPU),-DEXTRA_CFLAGS=-mcpu=$(RX_CPU) -DEXTRA_AFLAGS=-mcpu=$(RX_CPU) -DEXTRA_LDFLAGS=-mcpu=$(RX_CPU))
 PORT      ?=
 ZEPHYR_REQS := external/zephyr/scripts/requirements.txt
 ZEPHYR_BASE := $(CURDIR)/external/zephyr
@@ -83,7 +88,7 @@ setup: $(DEPS_MARKER)
 	$(PYTHON_CMD) -c "from pathlib import Path; Path('$(DEPS_MARKER)').touch()"
 
 build: $(DEPS_MARKER)
-	$(WEST) build -b $(BOARD) $(COMPILE_DIR) -d $(BUILD_DIR) --pristine=always
+	$(WEST) build -b $(BOARD) $(COMPILE_DIR) -d $(BUILD_DIR) --pristine=always -- $(RX_FLAGS)
 
 flash:
 ifeq ($(OS),Windows_NT)
