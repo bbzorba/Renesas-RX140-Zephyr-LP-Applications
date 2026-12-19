@@ -3,3 +3,7 @@ external
 **/build*/
 .vscode/compile_commands.json
 .vscode/extensions.json
+
+# per-app Wi-Fi credentials
+applications/*/wifi.conf
+applications/*/tests/test_main

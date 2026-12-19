@@ -1,0 +1,71 @@
+mainmenu "RX140 MQTT node over ESP-01S (mqtt_node_ESP01S)"
+
+menu "rx140 mqtt node"
+
+config APP_WIFI_SSID
+	string "Wi-Fi network name"
+	default ""
+	help
+	  Set in wifi.conf (git-ignored), never here. Max 32 characters.
+	  Empty: the node logs an error and does not connect.
+
+config APP_WIFI_PSK
+	string "Wi-Fi password"
+	default ""
+	help
+	  Set in wifi.conf (git-ignored), never here. Max 63 characters.
+	  WPA/WPA2-PSK or open (AT 1.7 station mode has no WPA3).
+
+config APP_MQTT_BROKER
+	string "MQTT broker host name"
+	default "broker.hivemq.com"
+	help
+	  Public broker by default: anyone who knows the topic can read (and
+	  publish). Only node status values are sent. The ESP8266 AT firmware
+	  does the TLS, see README for what that does and does not protect.
+
+config APP_MQTT_BROKER_PORT
+	int "MQTT broker port (TLS)"
+	range 1 65535
+	default 8883
+
+config APP_MQTT_TOPIC_PREFIX
+	string "MQTT topic prefix"
+	default "bbzorba/home-hub/v1"
+	help
+	  Topics: <prefix>/<node id>/status and <prefix>/<node id>/state.
+	  Must not contain the wildcards + or #.
+
+config APP_NODE_ID
+	string "Node id"
+	default "rx140_node"
+	help
+	  Used in the topics, the JSON and the MQTT client id.
+
+config APP_MQTT_STATE_INTERVAL_S
+	int "State publish interval (s)"
+	range 10 3600
+	default 60
+
+config APP_SNTP_SERVER
+	string "SNTP server for the \"ts\" field"
+	default "pool.ntp.org"
+
+config APP_MQTT_USER
+	string "MQTT user name (optional)"
+	default ""
+
+config APP_MQTT_PASSWORD
+	string "MQTT password (optional, put it in wifi.conf)"
+	default ""
+
+config APP_TLS_VERIFY
+	bool "Ask the ESP8266 to verify the broker certificate"
+	default n
+	help
+	  n: link is encrypted but the server is NOT authenticated (MITM possible).
+	  y: needs the broker CA flashed into the ESP, see README (unverified).
+
+endmenu
+
+source "Kconfig.zephyr"
