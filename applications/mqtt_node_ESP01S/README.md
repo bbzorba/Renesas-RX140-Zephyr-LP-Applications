@@ -60,6 +60,18 @@ make build COMPILE_DIR=applications/mqtt_node_ESP01S BUILD_DIR=/root/build/rx140
 make flash COMPILE_DIR=applications/mqtt_node_ESP01S BUILD_DIR=/root/build/rx140/mqtt_node_ESP01S
 ```
 
+Flashing from WSL with the on-board E2 OB (E2 Lite) uses the Windows Renesas Flash Programmer CLI (`rfp-cli.exe`,
+RFP V3.25), because the E2 Lite is attached to Windows. Tested 2026-12-19 (device code 39 79 30 33):
+
+```
+RFP='F:\Program_Files\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.25\rfp-cli.exe'
+cp /root/build/rx140/mqtt_node_ESP01S/zephyr/zephyr.mot /mnt/f/dev/workspace_backups/rx140/flash-tmp.mot
+powershell.exe -NoProfile -Command "& '$RFP' -d RX100 -t e2l -if fine -noquery -sig"            # connection test
+powershell.exe -NoProfile -Command "& '$RFP' -d RX100 -t e2l -if fine -noquery -read 'F:\backup.mot'"  # backup
+powershell.exe -NoProfile -Command "& '$RFP' -d RX100 -t e2l -if fine -noquery -a -run 'F:\dev\workspace_backups\rx140\flash-tmp.mot'"
+rm /mnt/f/dev/workspace_backups/rx140/flash-tmp.mot   # the image contains the Wi-Fi password
+```
+
 `wifi.conf` is picked up automatically by `CMakeLists.txt` and is git-ignored (`applications/*/wifi.conf`), so the
 Wi-Fi password never enters the repo. It exists only in your local build (it is inside the firmware image, so keep
 images private). Kconfig options (`Kconfig`): `APP_WIFI_SSID`, `APP_WIFI_PSK`, `APP_MQTT_BROKER`
