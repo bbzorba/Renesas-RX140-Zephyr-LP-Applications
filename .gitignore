@@ -7,3 +7,4 @@ external
 # per-app Wi-Fi credentials
 applications/*/wifi.conf
 applications/*/tests/test_main
+lib/*/tests/test_main

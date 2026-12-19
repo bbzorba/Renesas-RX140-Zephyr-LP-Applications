@@ -7,8 +7,8 @@ Same topic/payload conventions as `basak-plant-world-WiFi` (nRF54L15), so the ho
 **Status: builds, host unit tests pass, NOT tested on hardware.**
 
 Because of the 48 KB RAM the Zephyr net stack, `esp_at` driver, MQTT library and mbedTLS are **not** used. A small custom
-stack does the job: `src/esp_at.c` (UART ring buffer, AT commands), `src/esp_at_util.c` (byte-stream parser, escaping,
-field parsing), `src/mqtt_min.c` (MQTT 3.1.1 QoS 0 packets), `src/main.c` (session logic). Footprint (Zephyr 4.4.0,
+stack does the job: `lib/esp01s_mqtt/esp_at.c` (UART ring buffer, AT commands), `lib/esp01s_mqtt/esp_at_util.c` (byte-stream parser, escaping,
+field parsing), `lib/esp01s_mqtt/mqtt_min.c` (MQTT 3.1.1 QoS 0 packets), `src/main.c` (session logic). Footprint (Zephyr 4.4.0,
 SDK 1.0.1): ROM ~60-67 KB of 256 KB, RAM ~11 KB of 48 KB.
 
 ## Wiring (J2 breakout header, SCI6)
@@ -122,7 +122,7 @@ failures in a row the ESP is hardware-reset via PD2 and fully re-initialised.
 
 ## Tests
 
-Host unit tests (plain gcc + ASan/UBSan, no Zephyr): `make -C applications/mqtt_node_ESP01S/tests` (147 checks: MQTT
+Host unit tests (plain gcc + ASan/UBSan, no Zephyr): `make -C lib/esp01s_mqtt/tests` (the shared lib moved to `lib/esp01s_mqtt/`, also used by `bathroom_node`) (147 checks: MQTT
 remaining length, CONNECT/PUBLISH/PINGREQ layouts, CONNACK stream parsing, AT escaping, `+IPD` incl. oversized/malformed
 input, parser fuzz, SNTP/RSSI/MAC parsing). The on-target behaviour (UART IRQ path, ESP handshakes, brownout) is
 **untested on hardware**.

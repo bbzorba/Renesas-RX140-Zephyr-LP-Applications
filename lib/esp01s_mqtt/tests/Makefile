@@ -1,7 +1,7 @@
 # Host unit tests (plain gcc, no Zephyr):  make -C tests   (or: make -C tests clean)
 CC ?= gcc
 CFLAGS ?= -std=c11 -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined
-SRC = ../src
+SRC = ..
 
 test: test_main
 	./test_main

@@ -9,9 +9,5 @@ endif()
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(mqtt_node_ESP01S)
 
-target_sources(app PRIVATE
-  src/main.c
-  src/esp_at.c
-  src/esp_at_util.c
-  src/mqtt_min.c
-)
+include(${CMAKE_CURRENT_LIST_DIR}/../../lib/esp01s_mqtt/esp01s_mqtt.cmake)
+target_sources(app PRIVATE src/main.c)

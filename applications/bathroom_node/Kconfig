@@ -1,0 +1,128 @@
+mainmenu "RX140 bathroom gas node over ESP-01S (bathroom_node)"
+
+menu "rx140 bathroom node"
+
+config APP_WIFI_SSID
+	string "Wi-Fi network name"
+	default ""
+	help
+	  Set in wifi.conf (git-ignored), never here. Max 32 characters.
+	  Empty: the node logs an error and does not connect.
+
+config APP_WIFI_PSK
+	string "Wi-Fi password"
+	default ""
+	help
+	  Set in wifi.conf (git-ignored), never here. Max 63 characters.
+	  WPA/WPA2-PSK or open (AT 1.7 station mode has no WPA3).
+
+config APP_MQTT_BROKER
+	string "MQTT broker host name"
+	default "broker.hivemq.com"
+	help
+	  Public broker by default: anyone who knows the topic can read (and
+	  publish). Only node status values are sent. The ESP8266 AT firmware
+	  does the TLS, see README for what that does and does not protect.
+
+config APP_MQTT_BROKER_PORT
+	int "MQTT broker port (TLS)"
+	range 1 65535
+	default 8883
+
+config APP_MQTT_TOPIC_PREFIX
+	string "MQTT topic prefix"
+	default "bbzorba/home-hub/v1"
+	help
+	  Topics: <prefix>/<node id>/status and <prefix>/<node id>/state.
+	  Must not contain the wildcards + or #.
+
+config APP_NODE_ID
+	string "Node id"
+	default "bathroom"
+	help
+	  Used in the topics, the JSON and the MQTT client id.
+
+config APP_MQTT_STATE_INTERVAL_S
+	int "State publish interval (s)"
+	range 10 3600
+	default 60
+
+choice APP_GAS_SRC
+	prompt "Gas sensor source"
+	default APP_GAS_SRC_INTERNAL_ADC
+
+config APP_GAS_SRC_INTERNAL_ADC
+	bool "Internal RX140 12-bit ADC (S12AD)"
+	select ADC
+
+config APP_GAS_SRC_EXT_I2C_ADC
+	bool "External I2C ADC (NOT IMPLEMENTED, TODO hook in src/gas_src_ext.c)"
+
+endchoice
+
+config APP_GAS_ADC_CHANNEL
+	int "Internal ADC channel (AN0xx)"
+	depends on APP_GAS_SRC_INTERNAL_ADC
+	range 0 7
+	default 1
+	help
+	  1 = AN001 = P41 (J2 header, Arduino A1). The board pinctrl adc_default only
+	  routes P41; another channel needs another pin in the overlay.
+
+config APP_GAS_DIV_TOP_OHM
+	int "Divider resistor from module AO to ADC pin (ohm)"
+	range 0 10000000
+	default 10000
+
+config APP_GAS_DIV_BOTTOM_OHM
+	int "Divider resistor from ADC pin to GND (ohm)"
+	range 1 10000000
+	default 20000
+	help
+	  ADC pin = AO * bottom / (top + bottom). 10k/20k gives 3.33 V for a 5 V AO.
+	  Firmware reports the module-side voltage.
+
+config APP_GAS_SAMPLE_PERIOD_MS
+	int "Gas sample period (ms)"
+	range 100 60000
+	default 2000
+
+config APP_GAS_WARMUP_S
+	int "Heater warm-up (s): no alarm, warmup=1"
+	range 0 86400
+	default 180
+
+config APP_GAS_ALARM_MV
+	int "Alarm threshold (mV at the module AO, moving average)"
+	range 1 10000
+	default 2000
+
+config APP_GAS_HYST_MV
+	int "Alarm hysteresis (mV)"
+	range 0 10000
+	default 200
+	help
+	  The alarm clears below APP_GAS_ALARM_MV - APP_GAS_HYST_MV.
+
+config APP_SNTP_SERVER
+	string "SNTP server for the \"ts\" field"
+	default "pool.ntp.org"
+
+config APP_MQTT_USER
+	string "MQTT user name (optional)"
+	default ""
+
+config APP_MQTT_PASSWORD
+	string "MQTT password (optional, put it in wifi.conf)"
+	default ""
+
+config APP_TLS_VERIFY
+	bool "Ask the ESP8266 to verify the broker certificate"
+	default n
+	help
+	  n: link is encrypted but the server is NOT authenticated (MITM possible).
+	  y: needs the broker CA flashed into the ESP, see README (unverified).
+
+endmenu
+
+source "Kconfig.zephyr"
