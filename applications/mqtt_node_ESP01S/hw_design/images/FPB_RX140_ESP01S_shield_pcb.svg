@@ -1,0 +1,265 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<!-- Created with Fritzing (http://www.fritzing.org/) -->
+<svg xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' version='1.2' baseProfile='tiny' x='0in' y='0in' width='2.62205in' height='1.85039in' viewBox='0 0 2622.05 1850.39' >
+<g partID='10080'><g transform='translate(417.323,0)' ><g xmlns="http://www.w3.org/2000/svg" id="board">
+ <rect xmlns="http://www.w3.org/2000/svg" id="boardoutline" fill="#ffffff" y="4" height="1724.28" x="4" fill-opacity="0.5" stroke="#111111" width="2196.72" stroke-width="8"/>
+</g>
+</g></g><g partID='10082'><g transform='translate(417.323,0)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen0">
+ <rect xmlns="http://www.w3.org/2000/svg" fill="none" y="4" height="1724.28" x="4" stroke="#000000" width="2196.72" stroke-width="8"/>
+</g>
+</g></g><g partID='10060'><g transform='translate(488.19,1030.32)' ><g xmlns="http://www.w3.org/2000/svg" id="copper0">
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="165.354" cy="52.3622" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="165.354" cy="152.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+</g>
+</g></g><g partID='10050'><g transform='translate(429.134,1227.17)' ><g xmlns="http://www.w3.org/2000/svg" id="copper0">
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="165.354" cy="72.0472" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="165.354" cy="172.047" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+</g>
+</g></g><g partID='10040'><g transform='translate(0,837.008)' ><g xmlns="http://www.w3.org/2000/svg" id="copper0">
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="874.409" cy="506.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="874.409" cy="406.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector2pin" fill="none" cx="874.409" cy="306.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector3pin" fill="none" cx="874.409" cy="206.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector4pin" fill="none" cx="974.409" cy="506.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector5pin" fill="none" cx="974.409" cy="406.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector6pin" fill="none" cx="974.409" cy="306.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector7pin" fill="none" cx="974.409" cy="206.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+</g>
+</g></g><g partID='10030'><g transform='translate(433.859,1413.78)' ><g xmlns="http://www.w3.org/2000/svg" id="copper0">
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="137.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="137.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector2pin" fill="none" cx="237.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector3pin" fill="none" cx="237.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector4pin" fill="none" cx="337.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector5pin" fill="none" cx="337.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector6pin" fill="none" cx="437.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector7pin" fill="none" cx="437.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector8pin" fill="none" cx="537.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector9pin" fill="none" cx="537.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector10pin" fill="none" cx="637.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector11pin" fill="none" cx="637.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector12pin" fill="none" cx="737.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector13pin" fill="none" cx="737.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector14pin" fill="none" cx="837.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector15pin" fill="none" cx="837.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector16pin" fill="none" cx="937.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector17pin" fill="none" cx="937.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector18pin" fill="none" cx="1037.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector19pin" fill="none" cx="1037.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector20pin" fill="none" cx="1137.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector21pin" fill="none" cx="1137.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector22pin" fill="none" cx="1237.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector23pin" fill="none" cx="1237.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector24pin" fill="none" cx="1337.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector25pin" fill="none" cx="1337.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector26pin" fill="none" cx="1437.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector27pin" fill="none" cx="1437.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector28pin" fill="none" cx="1537.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector29pin" fill="none" cx="1537.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector30pin" fill="none" cx="1637.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector31pin" fill="none" cx="1637.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector32pin" fill="none" cx="1737.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector33pin" fill="none" cx="1737.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector34pin" fill="none" cx="1837.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector35pin" fill="none" cx="1837.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector36pin" fill="none" cx="1937.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector37pin" fill="none" cx="1937.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector38pin" fill="none" cx="2037.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector39pin" fill="none" cx="2037.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+</g>
+</g></g><g partID='10020'><g transform='translate(433.859,0)' ><g xmlns="http://www.w3.org/2000/svg" id="copper0">
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="2037.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="2037.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector2pin" fill="none" cx="1937.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector3pin" fill="none" cx="1937.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector4pin" fill="none" cx="1837.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector5pin" fill="none" cx="1837.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector6pin" fill="none" cx="1737.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector7pin" fill="none" cx="1737.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector8pin" fill="none" cx="1637.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector9pin" fill="none" cx="1637.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector10pin" fill="none" cx="1537.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector11pin" fill="none" cx="1537.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector12pin" fill="none" cx="1437.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector13pin" fill="none" cx="1437.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector14pin" fill="none" cx="1337.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector15pin" fill="none" cx="1337.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector16pin" fill="none" cx="1237.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector17pin" fill="none" cx="1237.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector18pin" fill="none" cx="1137.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector19pin" fill="none" cx="1137.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector20pin" fill="none" cx="1037.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector21pin" fill="none" cx="1037.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector22pin" fill="none" cx="937.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector23pin" fill="none" cx="937.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector24pin" fill="none" cx="837.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector25pin" fill="none" cx="837.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector26pin" fill="none" cx="737.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector27pin" fill="none" cx="737.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector28pin" fill="none" cx="637.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector29pin" fill="none" cx="637.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector30pin" fill="none" cx="537.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector31pin" fill="none" cx="537.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector32pin" fill="none" cx="437.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector33pin" fill="none" cx="437.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector34pin" fill="none" cx="337.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector35pin" fill="none" cx="337.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector36pin" fill="none" cx="237.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector37pin" fill="none" cx="237.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector38pin" fill="none" cx="137.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ <circle xmlns="http://www.w3.org/2000/svg" id="connector39pin" fill="none" cx="137.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+</g>
+</g></g><g partID='10590'><line stroke-linecap='round' stroke='#f28a00' x1='971.654' y1='1485.35' x2='971.654' y2='1448.82' stroke-width='23.622' /></g><g partID='10600'><line stroke-linecap='round' stroke='#f28a00' x1='971.654' y1='1448.82' x2='803.15' y2='1448.82' stroke-width='23.622' /></g><g partID='10610'><line stroke-linecap='round' stroke='#f28a00' x1='803.15' y1='1448.82' x2='803.15' y2='1399.21' stroke-width='23.622' /></g><g partID='10620'><line stroke-linecap='round' stroke='#f28a00' x1='803.15' y1='1399.21' x2='625.285' y2='1399.21' stroke-width='23.622' /></g><g partID='10630'><line stroke-linecap='round' stroke='#f28a00' x1='803.15' y1='1399.21' x2='803.15' y2='1343.31' stroke-width='23.622' /></g><g partID='10640'><line stroke-linecap='round' stroke='#f28a00' x1='803.15' y1='1343.31' x2='843.614' y2='1343.31' stroke-width='23.622' /></g><g partID='10650'><line stroke-linecap='round' stroke='#f28a00' x1='803.15' y1='1343.31' x2='803.15' y2='1182.68' stroke-width='23.622' /></g><g partID='10660'><line stroke-linecap='round' stroke='#f28a00' x1='803.15' y1='1182.68' x2='684.339' y2='1182.68' stroke-width='23.622' /></g><g partID='10710'><line stroke-linecap='round' stroke='#f28a00' x1='1771.65' y1='1490.9' x2='1771.65' y2='925.198' stroke-width='11.811' /></g><g partID='10720'><line stroke-linecap='round' stroke='#f28a00' x1='1771.65' y1='925.197' x2='874.41' y2='925.197' stroke-width='11.811' /></g><g partID='10730'><line stroke-linecap='round' stroke='#f28a00' x1='874.41' y1='925.197' x2='874.41' y2='1018.07' stroke-width='11.811' /></g><g partID='10740'><line stroke-linecap='round' stroke='#f28a00' x1='1671.65' y1='1490.9' x2='1671.65' y2='1143.31' stroke-width='11.811' /></g><g partID='10750'><line stroke-linecap='round' stroke='#f28a00' x1='1671.65' y1='1143.31' x2='999.651' y2='1143.31' stroke-width='11.811' /></g><g partID='10062'><g transform='translate(488.19,1030.32)' ><g xmlns="http://www.w3.org/2000/svg" id="copper1">
+ <g xmlns="http://www.w3.org/2000/svg" id="copper0">
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="165.354" cy="52.3622" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="165.354" cy="152.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ </g>
+</g>
+</g></g><g partID='10052'><g transform='translate(429.134,1227.17)' ><g xmlns="http://www.w3.org/2000/svg" id="copper1">
+ <g xmlns="http://www.w3.org/2000/svg" id="copper0">
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="165.354" cy="72.0472" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="165.354" cy="172.047" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ </g>
+</g>
+</g></g><g partID='10042'><g transform='translate(0,837.008)' ><g xmlns="http://www.w3.org/2000/svg" id="copper1">
+ <g xmlns="http://www.w3.org/2000/svg" id="copper0">
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="874.409" cy="506.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="874.409" cy="406.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector2pin" fill="none" cx="874.409" cy="306.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector3pin" fill="none" cx="874.409" cy="206.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector4pin" fill="none" cx="974.409" cy="506.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector5pin" fill="none" cx="974.409" cy="406.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector6pin" fill="none" cx="974.409" cy="306.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector7pin" fill="none" cx="974.409" cy="206.299" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ </g>
+</g>
+</g></g><g partID='10032'><g transform='translate(433.859,1413.78)' ><g xmlns="http://www.w3.org/2000/svg" id="copper1">
+ <g xmlns="http://www.w3.org/2000/svg" id="copper0">
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="137.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="137.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector2pin" fill="none" cx="237.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector3pin" fill="none" cx="237.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector4pin" fill="none" cx="337.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector5pin" fill="none" cx="337.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector6pin" fill="none" cx="437.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector7pin" fill="none" cx="437.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector8pin" fill="none" cx="537.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector9pin" fill="none" cx="537.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector10pin" fill="none" cx="637.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector11pin" fill="none" cx="637.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector12pin" fill="none" cx="737.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector13pin" fill="none" cx="737.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector14pin" fill="none" cx="837.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector15pin" fill="none" cx="837.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector16pin" fill="none" cx="937.795" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector17pin" fill="none" cx="937.795" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector18pin" fill="none" cx="1037.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector19pin" fill="none" cx="1037.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector20pin" fill="none" cx="1137.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector21pin" fill="none" cx="1137.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector22pin" fill="none" cx="1237.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector23pin" fill="none" cx="1237.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector24pin" fill="none" cx="1337.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector25pin" fill="none" cx="1337.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector26pin" fill="none" cx="1437.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector27pin" fill="none" cx="1437.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector28pin" fill="none" cx="1537.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector29pin" fill="none" cx="1537.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector30pin" fill="none" cx="1637.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector31pin" fill="none" cx="1637.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector32pin" fill="none" cx="1737.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector33pin" fill="none" cx="1737.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector34pin" fill="none" cx="1837.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector35pin" fill="none" cx="1837.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector36pin" fill="none" cx="1937.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector37pin" fill="none" cx="1937.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector38pin" fill="none" cx="2037.8" cy="202.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector39pin" fill="none" cx="2037.8" cy="102.362" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ </g>
+</g>
+</g></g><g partID='10022'><g transform='translate(433.859,0)' ><g xmlns="http://www.w3.org/2000/svg" id="copper1">
+ <g xmlns="http://www.w3.org/2000/svg" id="copper0">
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector0pin" fill="none" cx="2037.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector1pin" fill="none" cx="2037.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector2pin" fill="none" cx="1937.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector3pin" fill="none" cx="1937.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector4pin" fill="none" cx="1837.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector5pin" fill="none" cx="1837.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector6pin" fill="none" cx="1737.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector7pin" fill="none" cx="1737.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector8pin" fill="none" cx="1637.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector9pin" fill="none" cx="1637.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector10pin" fill="none" cx="1537.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector11pin" fill="none" cx="1537.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector12pin" fill="none" cx="1437.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector13pin" fill="none" cx="1437.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector14pin" fill="none" cx="1337.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector15pin" fill="none" cx="1337.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector16pin" fill="none" cx="1237.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector17pin" fill="none" cx="1237.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector18pin" fill="none" cx="1137.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector19pin" fill="none" cx="1137.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector20pin" fill="none" cx="1037.8" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector21pin" fill="none" cx="1037.8" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector22pin" fill="none" cx="937.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector23pin" fill="none" cx="937.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector24pin" fill="none" cx="837.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector25pin" fill="none" cx="837.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector26pin" fill="none" cx="737.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector27pin" fill="none" cx="737.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector28pin" fill="none" cx="637.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector29pin" fill="none" cx="637.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector30pin" fill="none" cx="537.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector31pin" fill="none" cx="537.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector32pin" fill="none" cx="437.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector33pin" fill="none" cx="437.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector34pin" fill="none" cx="337.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector35pin" fill="none" cx="337.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector36pin" fill="none" cx="237.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector37pin" fill="none" cx="237.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector38pin" fill="none" cx="137.795" cy="116.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+  <circle xmlns="http://www.w3.org/2000/svg" id="connector39pin" fill="none" cx="137.795" cy="216.142" stroke="#F7BD13" stroke-width="13.7795" r="26.5748"/>
+ </g>
+</g>
+</g></g><g partID='10470'><line stroke-linecap='round' stroke='#f2c600' x1='871.654' y1='1485.35' x2='871.654' y2='1452.76' stroke-width='23.622' /></g><g partID='10480'><line stroke-linecap='round' stroke='#f2c600' x1='871.654' y1='1452.76' x2='751.969' y2='1452.76' stroke-width='23.622' /></g><g partID='10490'><line stroke-linecap='round' stroke='#f2c600' x1='751.969' y1='1452.76' x2='751.969' y2='1299.21' stroke-width='23.622' /></g><g partID='10500'><line stroke-linecap='round' stroke='#f2c600' x1='751.969' y1='1299.21' x2='625.285' y2='1299.21' stroke-width='23.622' /></g><g partID='10510'><line stroke-linecap='round' stroke='#f2c600' x1='751.969' y1='1299.21' x2='751.969' y2='1082.68' stroke-width='23.622' /></g><g partID='10520'><line stroke-linecap='round' stroke='#f2c600' x1='751.969' y1='1082.68' x2='684.339' y2='1082.68' stroke-width='23.622' /></g><g partID='10530'><line stroke-linecap='round' stroke='#f2c600' x1='751.969' y1='1082.68' x2='751.969' y2='972.441' stroke-width='23.622' /></g><g partID='10540'><line stroke-linecap='round' stroke='#f2c600' x1='751.969' y1='972.441' x2='974.41' y2='972.441' stroke-width='23.622' /></g><g partID='10550'><line stroke-linecap='round' stroke='#f2c600' x1='974.41' y1='972.441' x2='974.41' y2='1012.51' stroke-width='23.622' /></g><g partID='10560'><line stroke-linecap='round' stroke='#f2c600' x1='974.41' y1='972.441' x2='1078.74' y2='972.441' stroke-width='23.622' /></g><g partID='10570'><line stroke-linecap='round' stroke='#f2c600' x1='1078.74' y1='972.441' x2='1078.74' y2='1243.31' stroke-width='23.622' /></g><g partID='10580'><line stroke-linecap='round' stroke='#f2c600' x1='1078.74' y1='1243.31' x2='1005.21' y2='1243.31' stroke-width='23.622' /></g><g partID='10670'><line stroke-linecap='round' stroke='#f2c600' x1='999.651' y1='1343.31' x2='1821.65' y2='1343.31' stroke-width='11.811' /></g><g partID='10680'><line stroke-linecap='round' stroke='#f2c600' x1='1821.65' y1='1343.31' x2='1821.65' y2='1666.14' stroke-width='11.811' /></g><g partID='10690'><line stroke-linecap='round' stroke='#f2c600' x1='1821.65' y1='1666.14' x2='1771.65' y2='1666.14' stroke-width='11.811' /></g><g partID='10700'><line stroke-linecap='round' stroke='#f2c600' x1='1771.65' y1='1666.14' x2='1771.65' y2='1641.38' stroke-width='11.811' /></g><g partID='10061'><g transform='translate(488.19,1030.32)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <rect xmlns="http://www.w3.org/2000/svg" y="23.622" fill="none" height="157.48" x="78.7402" stroke="#000000" width="173.228" stroke-width="7.87402"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="64.1732" fill="#000000" font-size="35.4331" x="224.409" font-family="OCRA" text-anchor="middle">+</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="220.472" fill="#000000" font-size="31.4961" x="165.354" font-family="OCRA" text-anchor="middle">C2 100nF</text>
+</g>
+</g></g><g partID='10051'><g transform='translate(429.134,1227.17)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <circle xmlns="http://www.w3.org/2000/svg" fill="none" cx="165.354" cy="122.047" stroke="#000000" stroke-width="7.87402" r="98.4252"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="83.8583" fill="#000000" font-size="35.4331" x="224.409" font-family="OCRA" text-anchor="middle">+</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="259.843" fill="#000000" font-size="31.4961" x="165.354" font-family="OCRA" text-anchor="middle">C1 100-470uF</text>
+</g>
+</g></g><g partID='10041'><g transform='translate(0,837.008)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <rect xmlns="http://www.w3.org/2000/svg" y="70.8661" fill="none" height="570.866" x="70.8661" stroke="#000000" width="974.409" stroke-width="7.87402"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="11.811" fill="none" height="688.976" x="11.811" stroke="#000000" width="464.567" stroke-width="5.90551" stroke-dasharray="0.8,0.6"/>
+ <path xmlns="http://www.w3.org/2000/svg" d="M11.811,11.811L476.378,700.787M11.811,700.787L476.378,11.811" stroke="#000000" stroke-width="5.90551"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="297.244" fill="#000000" font-size="35.4331" x="244.094" font-family="OCRA" text-anchor="middle">NO COPPER</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="344.488" fill="#000000" font-size="35.4331" x="244.094" font-family="OCRA" text-anchor="middle">ANTENNA</text>
+ <path xmlns="http://www.w3.org/2000/svg" d="M417.323,11.811L417.323,700.787" stroke="#000000" stroke-width="11.811"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" fill="#000000" font-size="23.622" x="433.071" font-family="OCRA" text-anchor="start">board edge</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="110.236" fill="#000000" font-size="27.5591" x="994.094" font-family="OCRA" text-anchor="end">U1 ESP-01S (2x4 socket, TOP side, antenna left)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="168.898" fill="none" height="74.8031" x="837.008" stroke="#000000" width="74.8031" stroke-width="7.87402"/>
+</g>
+</g></g><g partID='10031'><g transform='translate(433.859,1413.78)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <rect xmlns="http://www.w3.org/2000/svg" y="35.4331" fill="none" height="233.858" x="70.8661" stroke="#000000" width="2033.86" stroke-width="7.87402"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="161.024" fill="none" height="82.6772" x="96.4567" stroke="#000000" width="82.6772" stroke-width="9.84252"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="304.724" fill="#000000" font-size="31.4961" x="137.795" font-family="OCRA" text-anchor="middle">J2 pin 1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="281.102" fill="#000000" font-size="23.622" x="314.961" font-family="OCRA" text-anchor="start">J2: VCC pin 8, GND pin 10, PD2 pin 24, PD1 pin 25, PD0 pin 26</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="287.008" fill="#000000" font-size="39.3701" x="2109.45" font-family="OCRA" text-anchor="end">J7 must be 1-2 (3.3 V)</text>
+</g>
+</g></g><g partID='10021'><g transform='translate(433.859,0)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <rect xmlns="http://www.w3.org/2000/svg" y="49.2126" fill="none" height="233.858" x="70.8661" stroke="#000000" width="2033.86" stroke-width="7.87402"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="74.8031" fill="none" height="82.6772" x="1996.46" stroke="#000000" width="82.6772" stroke-width="9.84252"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="33.4646" fill="#000000" font-size="31.4961" x="2037.8" font-family="OCRA" text-anchor="middle">J1 pin 1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="302.756" fill="#000000" font-size="31.4961" x="255.906" font-family="OCRA" text-anchor="start">J1 (FPB header, no connections)</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="39.3701" fill="#000000" font-size="35.4331" x="1085.83" font-family="OCRA" text-anchor="middle">FPB-RX140 ESP-01S shield v1  2026-12-19</text>
+</g>
+</g></g><g partID='10010'><g transform='translate(417.323,1771.65)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <text xmlns="http://www.w3.org/2000/svg" y="47.2441" fill="#000000" font-size="31.4961" x="0" font-family="OCRA" text-anchor="start">FPB-RX140 v1 (reference only, not part of the shield PCB)</text>
+</g>
+</g></g><g partID='10081'><g transform='translate(417.323,0)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <rect xmlns="http://www.w3.org/2000/svg" fill="none" y="4" height="1724.28" x="4" stroke="#000000" width="2196.72" stroke-width="8"/>
+</g>
+</g></g></svg>
