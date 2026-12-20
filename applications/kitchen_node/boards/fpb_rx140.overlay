@@ -13,6 +13,10 @@
  *
  * Gas sensor: AN001 = P41 (J2 header, Arduino A1) through the board pinctrl adc_default.
  *
+ * TSL2591 light sensor (optional, Adafruit breakout, 0x29) on i2c0 = RIIC0: SDA P17 = Arduino J10-9,
+ * SCL P16 = Arduino J10-10 (the board dts enables i2c0 at 400 kHz). Deferred init: the app
+ * initialises the driver only after the sensor answered, so a missing sensor is no error.
+ *
  * MTU1 is disabled: the board dts routes P20 (LED1) to MTIOC1A (PWM).
  */
 
@@ -55,4 +59,13 @@
 	pinctrl-0 = <&adc_default>;
 	pinctrl-names = "default";
 	status = "okay";
+};
+
+&i2c0 {
+	tsl2591: tsl2591@29 {
+		compatible = "ams,tsl2591";
+		reg = <0x29>;
+		zephyr,deferred-init;
+		status = "okay";
+	};
 };

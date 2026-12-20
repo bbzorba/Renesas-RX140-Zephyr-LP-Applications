@@ -51,6 +51,8 @@ struct gas_json_in {
 	int rssi;
 	uint32_t sw1;
 	const struct gas *g;
+	int lux_enabled; /* 1: append "lux" */
+	int lux_dl;      /* deci-lux, LUX_NA (-1) = N/A */
 };
 
 /* Returns the length, or -1 if it does not fit (buffer is then not usable). */

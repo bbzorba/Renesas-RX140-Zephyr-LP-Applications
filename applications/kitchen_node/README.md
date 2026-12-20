@@ -1,4 +1,4 @@
-# kitchen_node (1.1.0)
+# kitchen_node (1.2.0)
 
 Zephyr app for the Renesas **FPB-RX140** (R5F51406: 256 KB flash, 48 KB RAM): a kitchen gas / smoke node. An **MQ-2 gas
 module** (LPG, propane, methane, smoke, hydrogen, alcohol; 5 V heater) is read with the internal 12-bit ADC; the node publishes the value
@@ -53,6 +53,29 @@ divider. P41 = AN001 is the J2 pin inferred from the silkscreen/package order; v
 The shield is hand-built on a **stripboard** (vertical copper strips): see `hw_design/README.md` (cut list, wire links,
 build steps, continuity checks).
 
+### Optional light sensor TSL2591 (Adafruit breakout, I2C 0x29)
+
+Male-to-female jumper wires (the Arduino headers are female). I2C0 = RIIC0, 400 kHz. The board has pull-ups (copper jumper
+E22) and the breakout has its own 10k pull-ups, so no extra resistors.
+
+| TSL2591 pin | FPB-RX140 |
+|---|---|
+| VIN | J9-4 (3.3 V) |
+| GND | J9-6 (GND) |
+| SCL | J10-10 (P16, SCL0) |
+| SDA | J10-9 (P17, SDA0) |
+| 3Vo, INT | not connected |
+
+ESP-01S wiring on J2 is unchanged. Power the board off while wiring.
+
+- Medium gain (25x), 100 ms integration: about 0.16 lux per count, saturates near 10 klux (read as N/A, e.g. direct sun).
+- Read at every state publish (`lux` field, see below). The sensor is optional: it is probed at boot and, while absent,
+  again every 60 s (hot-plug works, the first value follows one publish after it is detected); a read error marks it
+  absent and re-probes. Nothing blocks or fails without the sensor, `lux` is then `-1`.
+- **Boot LED indication (LED2, before Wi-Fi starts):** 3 short blinks = TSL2591 found, one long 2 s blink = not found.
+  After that LED2 keeps its normal meaning (lit = MQTT connected). LED1 (gas alarm / publish blink) is unchanged.
+- Disable with `CONFIG_APP_LUX_ENABLED=n` (and `CONFIG_TSL2591=n` to drop the driver).
+
 ## Behaviour
 
 - Sample every 2 s (`APP_GAS_SAMPLE_PERIOD_MS`), moving average of 8 samples.
@@ -84,7 +107,7 @@ mV).
 | `bbzorba/home-hub/v1/kitchen/state` | retained JSON every `APP_MQTT_STATE_INTERVAL_S` (60 s) and on alarm change / SW1 |
 
 ```
-{"node":"kitchen","fw":"1.1.0","uptime_s":123,"ts":1797681600,"rssi":-57,"gas_mv":850,"gas_alarm":0,"warmup":0,"ack":0,"sw1":2}
+{"node":"kitchen","fw":"1.2.0","uptime_s":123,"ts":1797681600,"rssi":-57,"gas_mv":850,"gas_alarm":0,"warmup":0,"ack":0,"sw1":2,"lux":123.4}
 ```
 
 | Field | Meaning |
@@ -96,8 +119,9 @@ mV).
 | `warmup` | 1 = still warming up |
 | `ack` | 1 = SW1 pressed during this alarm |
 | `sw1` | SW1 press count since boot |
+| `lux` | TSL2591 illuminance, 1 decimal (0.1 lux); `-1` = N/A (sensor absent, still settling, saturated above ~10 klux, or read error); field omitted if `APP_LUX_ENABLED=n` |
 
-Worst-case JSON is 177 bytes (buffer 240 B, checked at runtime and by a host test).
+Worst-case JSON is 192 bytes (buffer 240 B, checked at runtime and by a host test).
 
 ## Build / flash / configure
 
@@ -122,4 +146,4 @@ TLS/security notes: same as `mqtt_node_ESP01S/README.md` (ESP8266 does TLS, serv
 
 `make -C applications/kitchen_node/tests` (divider scaling, moving average, warm-up/alarm/hysteresis/ack state machine,
 error handling, JSON size; gcc `-Wall -Wextra -Werror` + ASan/UBSan). Shared lib tests: `make -C lib/esp01s_mqtt/tests`.
-The ADC path, the sensor and the ESP link are untested on hardware.
+The ADC path, the sensor, the TSL2591 and the ESP link are untested on hardware.

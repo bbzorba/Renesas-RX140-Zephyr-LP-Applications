@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "gas_logic.h"
+#include "lux_logic.h"
 
 static int fails, checks;
 
@@ -111,6 +112,77 @@ static void t_error(void)
 	CHECK(g.mv == -1 && g.alarm == 0);
 }
 
+static void t_lux(void)
+{
+	char b[32];
+	char tiny[6];
+	int dl;
+
+	CHECK(lux_to_decilux(0, 0, 0) == 0);
+	CHECK(lux_to_decilux(0, 123, 456789) == 1234);
+	CHECK(lux_to_decilux(0, 0, 99999) == 0);
+	CHECK(lux_to_decilux(0, 0, 100000) == 1);
+	CHECK(lux_to_decilux(0, 87999, 999999) == 879999);
+	CHECK(lux_to_decilux(-75, 100, 0) == LUX_NA); /* -EOVERFLOW (saturated) / bus error */
+	CHECK(lux_to_decilux(-5, 0, 0) == LUX_NA);
+	CHECK(lux_to_decilux(0, -1, 0) == LUX_NA);
+	CHECK(lux_to_decilux(0, 1, -1) == LUX_NA);
+	CHECK(lux_to_decilux(0, 1, 1000000) == LUX_NA);
+	CHECK(lux_to_decilux(0, 100001, 0) == LUX_NA); /* out of range */
+	CHECK(lux_to_decilux(0, 100000, 0) == 1000000);
+	CHECK(lux_json_member(b, sizeof(b), 1234) > 0 && strcmp(b, "\"lux\":123.4") == 0);
+	CHECK(lux_json_member(b, sizeof(b), 5) > 0 && strcmp(b, "\"lux\":0.5") == 0);
+	CHECK(lux_json_member(b, sizeof(b), 0) > 0 && strcmp(b, "\"lux\":0.0") == 0);
+	CHECK(lux_json_member(b, sizeof(b), 879999) > 0 && strcmp(b, "\"lux\":88000.0") != 0 &&
+	      strcmp(b, "\"lux\":87999.9") == 0);
+	CHECK(lux_json_member(b, sizeof(b), LUX_NA) == 8 && strcmp(b, "\"lux\":-1") == 0);
+	CHECK(lux_json_member(tiny, sizeof(tiny), 1234) == -1);
+	CHECK(lux_json_member(b, 0, 1234) == -1);
+	dl = lux_to_decilux(0, 3, 150000);
+	CHECK(dl == 31);
+}
+
+static void t_json_lux(void)
+{
+	struct gas g;
+	char b[240];
+	char tiny[20];
+	struct gas_json_in in;
+	int n;
+
+	gas_init(&g, 180, 2000, 200);
+	gas_sample(&g, 5, 1234);
+	in = (struct gas_json_in){ .node = "kitchen", .fw = "1.2.0", .uptime_s = 77, .ts = 0,
+				   .rssi = -57, .sw1 = 3, .g = &g, .lux_enabled = 1, .lux_dl = 1234 };
+	n = gas_build_json(b, sizeof(b), &in);
+	CHECK(n > 0 && (size_t)n == strlen(b));
+	CHECK(strcmp(b, "{\"node\":\"kitchen\",\"fw\":\"1.2.0\",\"uptime_s\":77,\"rssi\":-57,"
+			"\"gas_mv\":1234,\"gas_alarm\":0,\"warmup\":1,\"ack\":0,\"sw1\":3,"
+			"\"lux\":123.4}") == 0);
+	in.lux_dl = LUX_NA;
+	n = gas_build_json(b, sizeof(b), &in);
+	CHECK(n > 0 && strstr(b, "\"sw1\":3,\"lux\":-1}") != NULL);
+	CHECK(gas_build_json(tiny, sizeof(tiny), &in) == -1);
+	/* exact-fit boundaries: every shorter buffer must be rejected, never overflow */
+	for (size_t cap = 0; cap < (size_t)n + 1; cap++) {
+		CHECK(gas_build_json(b, cap, &in) == -1);
+	}
+	CHECK(gas_build_json(b, (size_t)n + 1, &in) == n);
+	/* worst case with lux: still fits the 240 B app buffer */
+	g.mv = 10000;
+	g.alarm = g.ack = 1;
+	in.node = "01234567890123456789012345678901";
+	in.fw = "255.255.255";
+	in.uptime_s = 4294967295U;
+	in.ts = 4294967295U;
+	in.rssi = -100;
+	in.sw1 = 4294967295U;
+	in.lux_dl = LUX_MAX_DL;
+	n = gas_build_json(b, sizeof(b), &in);
+	CHECK(n > 0 && n < 240);
+	printf("worst-case JSON with lux %d bytes\n", n);
+}
+
 static void t_json(void)
 {
 	struct gas g;
@@ -155,6 +227,8 @@ int main(void)
 	t_alarm();
 	t_error();
 	t_json();
+	t_lux();
+	t_json_lux();
 	printf("%d checks, %d failed\n", checks, fails);
 	return fails != 0;
 }

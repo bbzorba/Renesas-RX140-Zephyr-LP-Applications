@@ -6,8 +6,8 @@ SRC = ../src
 test: test_main
 	./test_main
 
-test_main: test_main.c $(SRC)/gas_logic.c $(SRC)/gas_logic.h
-	$(CC) $(CFLAGS) -I$(SRC) -o $@ test_main.c $(SRC)/gas_logic.c
+test_main: test_main.c $(SRC)/gas_logic.c $(SRC)/gas_logic.h $(SRC)/lux_logic.c $(SRC)/lux_logic.h
+	$(CC) $(CFLAGS) -I$(SRC) -o $@ test_main.c $(SRC)/gas_logic.c $(SRC)/lux_logic.c
 
 clean:
 	rm -f test_main

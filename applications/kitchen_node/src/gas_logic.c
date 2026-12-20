@@ -1,4 +1,5 @@
 #include "gas_logic.h"
+#include "lux_logic.h"
 
 #include <stdio.h>
 
@@ -100,7 +101,7 @@ int gas_build_json(char *out, size_t cap, const struct gas_json_in *in)
 	{
 		int m = snprintf(out + n, cap - (size_t)n,
 				 "\"rssi\":%d,\"gas_mv\":%d,\"gas_alarm\":%d,\"warmup\":%d,"
-				 "\"ack\":%d,\"sw1\":%u}",
+				 "\"ack\":%d,\"sw1\":%u",
 				 in->rssi, in->g->mv, in->g->alarm ? 1 : 0, in->g->warmup ? 1 : 0,
 				 in->g->ack ? 1 : 0, (unsigned int)in->sw1);
 
@@ -109,5 +110,23 @@ int gas_build_json(char *out, size_t cap, const struct gas_json_in *in)
 		}
 		n += m;
 	}
+	if (in->lux_enabled) {
+		int m;
+
+		if ((size_t)n + 1 >= cap) {
+			return -1;
+		}
+		out[n++] = ',';
+		m = lux_json_member(out + n, cap - (size_t)n, in->lux_dl);
+		if (m < 0) {
+			return -1;
+		}
+		n += m;
+	}
+	if ((size_t)n + 2 > cap) {
+		return -1;
+	}
+	out[n++] = '}';
+	out[n] = '\0';
 	return n;
 }

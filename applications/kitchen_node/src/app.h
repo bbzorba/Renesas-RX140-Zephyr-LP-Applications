@@ -14,4 +14,8 @@
 #define APP_LED_BLINK_MS     80
 #define APP_LED_ALARM_MS     150
 
+/* TSL2591: medium gain (25x) + 100 ms: ~0.16 lux/count, saturates near 10 klux (read as N/A) */
+#define APP_LUX_INTEGRATION_MS 100
+#define APP_LUX_REPROBE_MS     60000
+
 #endif

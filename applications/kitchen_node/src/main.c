@@ -14,6 +14,10 @@
 #include "esp_at_util.h"
 #include "gas_logic.h"
 #include "gas_src.h"
+#include "lux_logic.h"
+#if defined(CONFIG_APP_LUX_ENABLED)
+#include "lux_src.h"
+#endif
 #include "mqtt_min.h"
 
 LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
@@ -211,6 +215,10 @@ static int publish_state(void)
 		.sw1 = sw1_count,
 		.g = &gas,
 	};
+#if defined(CONFIG_APP_LUX_ENABLED)
+	in.lux_enabled = 1;
+	in.lux_dl = lux_src_read_dl();
+#endif
 	n = gas_build_json(json, sizeof(json), &in);
 	if (n <= 0) {
 		return -EMSGSIZE;
@@ -335,6 +343,21 @@ int main(void)
 	if (gas_src_init() != 0) {
 		LOG_ERR("gas source init failed, reporting gas_mv -1");
 	}
+#if defined(CONFIG_APP_LUX_ENABLED)
+	/* LED2: 3 short blinks = TSL2591 found, 1 long (2 s) = not found (re-probed every 60 s) */
+	if (lux_src_init()) {
+		for (int i = 0; i < 3; i++) {
+			gpio_pin_set_dt(&led2, 1);
+			k_msleep(150);
+			gpio_pin_set_dt(&led2, 0);
+			k_msleep(250);
+		}
+	} else {
+		gpio_pin_set_dt(&led2, 1);
+		k_msleep(2000);
+		gpio_pin_set_dt(&led2, 0);
+	}
+#endif
 	LOG_INF("kitchen_node %s, node %s", APP_VERSION_STRING, CONFIG_APP_NODE_ID);
 
 	if (esp_at_init() != 0) {

@@ -104,6 +104,15 @@ config APP_GAS_HYST_MV
 	help
 	  The alarm clears below APP_GAS_ALARM_MV - APP_GAS_HYST_MV.
 
+config APP_LUX_ENABLED
+	bool "Optional TSL2591 light sensor on I2C0 (J10-9 SDA, J10-10 SCL)"
+	default y
+	select I2C
+	select SENSOR
+	help
+	  Adds "lux" (0.1 lux, -1 = N/A) to the state JSON. A missing sensor is not an
+	  error. n: no lux field (also set CONFIG_TSL2591=n to drop the driver).
+
 config APP_SNTP_SERVER
 	string "SNTP server for the \"ts\" field"
 	default "pool.ntp.org"
