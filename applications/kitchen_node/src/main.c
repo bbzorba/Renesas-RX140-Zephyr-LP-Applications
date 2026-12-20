@@ -102,6 +102,76 @@ static void gas_tick(int64_t now)
 	}
 }
 
+/* LED2 = MQTT connected, except for the TSL2591 boot result pattern (first 2 min, every 10 s,
+ * until found): 3 short blinks = found, one 2 s blink = not found. The probe is repeated per cycle
+ * so wires can be moved without a reset. */
+static bool mqtt_up;
+#if defined(CONFIG_APP_LUX_ENABLED)
+static bool pat_active, pat_on, lux_window;
+static int pat_blinks, pat_on_ms;
+static int64_t pat_next_ms, lux_cycle_at, lux_window_end;
+#endif
+
+static void set_mqtt_led(bool up)
+{
+	mqtt_up = up;
+#if defined(CONFIG_APP_LUX_ENABLED)
+	if (pat_active) {
+		return;
+	}
+#endif
+	gpio_pin_set_dt(&led2, up ? 1 : 0);
+}
+
+#if defined(CONFIG_APP_LUX_ENABLED)
+static void lux_led_start(void)
+{
+	int64_t now = k_uptime_get();
+
+	(void)lux_src_init();
+	lux_window = true;
+	lux_cycle_at = now;
+	lux_window_end = now + APP_LUX_LED_WINDOW_MS;
+}
+
+static void lux_led_tick(int64_t now)
+{
+	if (pat_active) {
+		if (now < pat_next_ms) {
+			return;
+		}
+		if (pat_on) {
+			pat_on = false;
+			gpio_pin_set_dt(&led2, 0);
+			if (--pat_blinks == 0) {
+				pat_active = false;
+				gpio_pin_set_dt(&led2, mqtt_up ? 1 : 0);
+			} else {
+				pat_next_ms = now + 250;
+			}
+		} else {
+			pat_on = true;
+			gpio_pin_set_dt(&led2, 1);
+			pat_next_ms = now + pat_on_ms;
+		}
+		return;
+	}
+	if (lux_window && now >= lux_cycle_at) {
+		bool found = lux_src_probe_now();
+
+		pat_blinks = found ? 3 : 1;
+		pat_on_ms = found ? 150 : 2000;
+		pat_active = pat_on = true;
+		gpio_pin_set_dt(&led2, 1);
+		pat_next_ms = now + pat_on_ms;
+		lux_cycle_at = now + APP_LUX_LED_PERIOD_MS;
+		if (found || now >= lux_window_end) {
+			lux_window = false;
+		}
+	}
+}
+#endif
+
 static void poll_inputs(void)
 {
 	int64_t now = k_uptime_get();
@@ -114,6 +184,9 @@ static void poll_inputs(void)
 	}
 	sw1_prev = pressed;
 	gas_tick(now);
+#if defined(CONFIG_APP_LUX_ENABLED)
+	lux_led_tick(now);
+#endif
 	if (gas.alarm) {
 		/* fast blink while alarm */
 		if (now >= led1_toggle_at) {
@@ -344,19 +417,7 @@ int main(void)
 		LOG_ERR("gas source init failed, reporting gas_mv -1");
 	}
 #if defined(CONFIG_APP_LUX_ENABLED)
-	/* LED2: 3 short blinks = TSL2591 found, 1 long (2 s) = not found (re-probed every 60 s) */
-	if (lux_src_init()) {
-		for (int i = 0; i < 3; i++) {
-			gpio_pin_set_dt(&led2, 1);
-			k_msleep(150);
-			gpio_pin_set_dt(&led2, 0);
-			k_msleep(250);
-		}
-	} else {
-		gpio_pin_set_dt(&led2, 1);
-		k_msleep(2000);
-		gpio_pin_set_dt(&led2, 0);
-	}
+	lux_led_start();
 #endif
 	LOG_INF("kitchen_node %s, node %s", APP_VERSION_STRING, CONFIG_APP_NODE_ID);
 
@@ -412,12 +473,12 @@ int main(void)
 			}
 		}
 		if (ret == 0) {
-			gpio_pin_set_dt(&led2, 1);
+			set_mqtt_led(true);
 			LOG_INF("MQTT connected as %s", client_id);
 			fails = 0;
 			backoff = APP_BACKOFF_MIN_S;
 			session();
-			gpio_pin_set_dt(&led2, 0);
+			set_mqtt_led(false);
 			esp_at_tcp_close();
 			LOG_WRN("MQTT session ended");
 		} else {

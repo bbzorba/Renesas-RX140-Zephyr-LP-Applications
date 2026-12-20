@@ -55,25 +55,31 @@ build steps, continuity checks).
 
 ### Optional light sensor TSL2591 (Adafruit breakout, I2C 0x29)
 
-Male-to-female jumper wires (the Arduino headers are female). I2C0 = RIIC0, 400 kHz. The board has pull-ups (copper jumper
-E22) and the breakout has its own 10k pull-ups, so no extra resistors.
+The I2C pins are taken from the **male breakout header J1** (silkscreen labels P17 and P16, about the 9th column counted
+from the LEFT end of J1; J1 pin 1 = square pad at the right end of the outer row; each silkscreen label sits between two
+pins, so verify with a multimeter in continuity mode) with **female-female** Dupont wires. Power comes from the Arduino
+header (female) with **male-to-female** wires, because J2 pin 8 (VCC) and pin 10 (GND) are taken by the ESP-01S.
+I2C0 = RIIC0, 400 kHz. The board has pull-ups (copper jumper E22) and the breakout has its own 10k pull-ups, so no extra
+resistors.
 
 | TSL2591 pin | FPB-RX140 |
 |---|---|
-| VIN | J9-4 (3.3 V) |
-| GND | J9-6 (GND) |
-| SCL | J10-10 (P16, SCL0) |
-| SDA | J10-9 (P17, SDA0) |
+| VIN | Arduino J9-4 (3.3 V), male-to-female wire |
+| GND | Arduino J9-6 or J9-7 (GND), male-to-female wire |
+| SCL | J1 pin labelled **P16** (beeps to Arduino J10-10, SCL0) |
+| SDA | J1 pin labelled **P17** (beeps to Arduino J10-9, SDA0) |
 | 3Vo, INT | not connected |
 
-ESP-01S wiring on J2 is unchanged. Power the board off while wiring.
+ESP-01S wiring on J2 is unchanged. Power the board off while wiring. A wrong I2C pin is harmless (3.3 V logic,
+open-drain lines): the boot LED shows "not found", then swap the wires.
 
 - Medium gain (25x), 100 ms integration: about 0.16 lux per count, saturates near 10 klux (read as N/A, e.g. direct sun).
 - Read at every state publish (`lux` field, see below). The sensor is optional: it is probed at boot and, while absent,
   again every 60 s (hot-plug works, the first value follows one publish after it is detected); a read error marks it
   absent and re-probes. Nothing blocks or fails without the sensor, `lux` is then `-1`.
-- **Boot LED indication (LED2, before Wi-Fi starts):** 3 short blinks = TSL2591 found, one long 2 s blink = not found.
-  After that LED2 keeps its normal meaning (lit = MQTT connected). LED1 (gas alarm / publish blink) is unchanged.
+- **Boot LED indication (LED2):** 3 short blinks = TSL2591 found, one long 2 s blink = not found. The result repeats
+  every 10 s for the first 2 minutes (or until found) and the sensor is re-probed each time, so you can move wires without
+  resetting. Otherwise LED2 keeps its normal meaning (lit = MQTT connected). LED1 (gas alarm / publish blink) is unchanged.
 - Disable with `CONFIG_APP_LUX_ENABLED=n` (and `CONFIG_TSL2591=n` to drop the driver).
 
 ## Behaviour

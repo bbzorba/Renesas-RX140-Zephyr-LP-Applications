@@ -85,6 +85,15 @@ bool lux_src_init(void)
 	return present;
 }
 
+bool lux_src_probe_now(void)
+{
+	if (!present) {
+		next_probe_ms = 0;
+		try_probe();
+	}
+	return present;
+}
+
 int lux_src_read_dl(void)
 {
 	struct sensor_value v = {0};

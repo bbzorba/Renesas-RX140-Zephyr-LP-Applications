@@ -17,5 +17,7 @@
 /* TSL2591: medium gain (25x) + 100 ms: ~0.16 lux/count, saturates near 10 klux (read as N/A) */
 #define APP_LUX_INTEGRATION_MS 100
 #define APP_LUX_REPROBE_MS     60000
+#define APP_LUX_LED_PERIOD_MS  10000 /* boot LED result repeats this often ... */
+#define APP_LUX_LED_WINDOW_MS  120000 /* ... for this long, or until found */
 
 #endif
