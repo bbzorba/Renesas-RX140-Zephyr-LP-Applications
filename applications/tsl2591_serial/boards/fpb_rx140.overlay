@@ -1,0 +1,18 @@
+/*
+ * TSL2591 (Adafruit breakout, 0x29) on i2c0 = RIIC0: SDA P17, SCL P16
+ * (Arduino J10-9 / J10-10, same nets as J1 pins 23 / 24, see bathroom_node).
+ * Deferred init: the app starts the driver only after the sensor answered on the bus.
+ */
+&i2c0 {
+	tsl2591: tsl2591@29 {
+		compatible = "ams,tsl2591";
+		reg = <0x29>;
+		zephyr,deferred-init;
+		status = "okay";
+	};
+};
+
+/* P20 (LED1) is routed to MTU1 PWM in the board dts; use it as a GPIO */
+&mtu1 {
+	status = "disabled";
+};
