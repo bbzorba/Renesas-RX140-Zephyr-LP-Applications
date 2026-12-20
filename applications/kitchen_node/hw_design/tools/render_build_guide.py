@@ -16,9 +16,10 @@ import gen_fritzing as G
 OUT = os.path.join(G.ROOT, 'images')
 BASE = G.SKETCH
 CLASS_NAME = {('J2', '8'): '3V3', ('J2', '10'): 'GND', ('J2', '24'): 'RST', ('J2', '25'): 'ESP TXD / PD1', ('J2', '26'): 'ESP RXD / PD0',
-              ('J2', '33'): 'GAS_AN', ('J4', '+5V'): '5V', ('R1', 'A'): 'AO'}
+              ('J2', '33'): 'GAS_AN', ('J4', '+5V'): '5V', ('R1', 'A'): 'AO',
+              ('J1', str(G.J1_SDA)): 'SDA (P17)', ('J1', str(G.J1_SCL)): 'SCL (P16)'}
 PALETTE = {'3V3': '#d62728', 'GND': '#333333', 'RST': '#ff7f0e', 'ESP TXD / PD1': '#2ca02c', 'ESP RXD / PD0': '#bcbd22',
-           'GAS_AN': '#1f77b4', '5V': '#e377c2', 'AO': '#17becf'}
+           'GAS_AN': '#1f77b4', '5V': '#e377c2', 'AO': '#17becf', 'SDA (P17)': '#00a8c8', 'SCL (P16)': '#8a2be2'}
 
 
 def conductors():
@@ -69,7 +70,7 @@ def draw(mirror):
         ax.text(-1.25, r, str(r + 1), ha='center', va='center', fontsize=9)
         ax.text(S + 0.1, r, str(r + 1), ha='center', va='center', fontsize=9, color='#777777')
     ax.text(-1.25, -1.25, 'hole', ha='center', fontsize=6)
-    for k, (s, r) in enumerate(sorted(G.SB_CUTS), 1):
+    for k, (s, r) in enumerate(G.SB_CUTS, 1):
         x, y = X(s), r + 0.5
         ax.plot([x - 0.4, x + 0.4], [y - 0.25, y + 0.25], color='#e00000', lw=2.6)
         ax.plot([x - 0.4, x + 0.4], [y + 0.25, y - 0.25], color='#e00000', lw=2.6)
@@ -86,10 +87,20 @@ def draw(mirror):
     for c_ in ('C1', 'C2', 'C3'):
         pa, pb = [G.SB_PINS[(c_, n)] for n in (('GAS_AN', 'GND') if c_ == 'C3' else ('+', '-'))]
         ax.plot([X(pa[0]), X(pb[0])], [pa[1], pb[1]], color='#d98a1e', lw=10, solid_capstyle='round', alpha=0.9, zorder=3)
+    # TSL2591 breakout outline (flat, on top of the copper side; header on the south edge, body 25.4 x 17.78 mm north of the pad row)
+    t0 = G.SB_TSL_S0
+    xa, xb = t0 - 2.5 - 0.5 * 0, t0 + 7.5
+    ya, yb = G.SB_TSL_R - 6.0, G.SB_TSL_R + 1.0
+    xs = sorted((X(xa - 0.5), X(xb - 0.5)))
+    ax.add_patch(Rectangle((xs[0], ya - 0.5), xs[1] - xs[0], yb - ya + 1.0 - 0.0, fc='#8fd18f', ec='#2e7d32', lw=1.6, ls='--', alpha=0.28, zorder=2))
+    ax.text((xs[0] + xs[1]) / 2, ya + 0.35, 'Adafruit TSL2591 (face up, window clear)', fontsize=7, ha='center', color='#1b5e20', zorder=8, weight='bold')
+    for i, nm in enumerate(G.SB_TSL_PADS):
+        if nm not in G.SB_TSL_FITTED:
+            ax.text(X(t0 + i), G.SB_TSL_R - 0.5, nm + ' (no pin)', fontsize=5.2, ha='center', va='center', color='#2e7d32', zorder=8)
     for (t, nm), (s, r) in G.SB_PINS.items():
-        mech = t == 'J1'
+        mech = t == 'J1' and int(nm) in G.SB_J1_MECH
         ax.add_patch(Rectangle((X(s) - 0.36, r - 0.36), 0.72, 0.72, fc='#bbbbbb' if mech else '#111111', ec='k', lw=0.8, zorder=5))
-        lab = {'J1': 'J1-%s', 'J2': 'J2-%s'}.get(t, t + ' %s') % nm
+        lab = {'J1': 'J1-%s', 'J2': 'J2-%s', 'TSL1': '%s'}.get(t, t + ' %s') % nm
         ax.text(X(s), r + 0.62, lab, fontsize=5.6, ha='center', va='center', zorder=6, color='#111111')
     side = ('COMPONENT side (underside, looking up at the board: left-right MIRROR of the copper side)' if mirror else
             'COPPER side (board plugged on J1/J2, strips vertical; solder here; J2 header at the bottom)')
@@ -99,8 +110,9 @@ def draw(mirror):
            'black squares = socket / header / component leads soldered here; grey = mechanical-only J1 socket pins (nothing connected)',
            'coloured lines = insulated wire links on the component side; coloured strips = nets: ' + ', '.join(sorted(PALETTE)),
            'J1 pins at the top (hole 1 = outer row, 2 = inner), J2 at the bottom (hole 15 = inner, 16 = outer); J2c# = J2 column number',
+           'TSL2591: 1x6 male header on strips M..R, hole 13: pins 2 (3Vo) and 6 (INT) pulled out; I2C wires J1/J2 -> strips P/Q soldered to the J1 socket pin tails',
            'ESP-01S socket (strips G..J, holes 11/12) points DOWN, the module hangs under the board, antenna up (pinout mirrored: see README)']
-    leg.append('cuts: ' + '   '.join('c%d = %s|%s' % (k, G.hole_name(s, r), G.hole_name(s, r + 1)) for k, (s, r) in enumerate(sorted(G.SB_CUTS), 1)))
+    leg.append('cuts: ' + '   '.join('c%d = %s|%s' % (k, G.hole_name(s, r), G.hole_name(s, r + 1)) for k, (s, r) in enumerate(G.SB_CUTS, 1)))
     for i, t in enumerate(leg):
         ax.text(-2.0, R + 0.9 + 0.55 * i, t, fontsize=7.5, va='center')
     fn = os.path.join(OUT, '%s_stripboard_%s.png' % (BASE, 'component_side' if mirror else 'copper_side'))

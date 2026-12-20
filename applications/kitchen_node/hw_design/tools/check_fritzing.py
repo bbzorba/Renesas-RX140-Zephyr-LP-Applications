@@ -33,7 +33,7 @@ err = errors.append
 
 # expected nets: (instance title, connector NAME). J1 pin names are the Pmod pin numbers.
 NETS = {
-    '3V3': [('J2', str(G.J2_VCC)), ('U1', '3V3'), ('U1', 'EN'), ('C1', '+'), ('C2', '+')],
+    '3V3': [('J2', str(G.J2_VCC)), ('U1', '3V3'), ('U1', 'EN'), ('C1', '+'), ('C2', '+'), ('TSL1', 'VIN')],
     'GND': [('J2', str(G.J2_GND)), ('U1', 'GND'), ('C1', '-'), ('C2', '-')],
     'ESP_TX (ESP TXD -> PD1)': [('U1', 'TXD'), ('J2', str(G.J2_PD1))],
     'ESP_RX (PD0 -> ESP RXD)': [('J2', str(G.J2_PD0)), ('U1', 'RXD')],
@@ -42,12 +42,19 @@ NETS = {
     'GAS_AO': [('J3', 'AO'), ('R1', 'A')],
     'GAS_AN (-> J2-33 P41/AN001)': [('R1', 'B'), ('R2', 'A'), ('C3', 'GAS_AN'), ('J2', str(G.J2_GAS))],
 }
-NETS['GND'] += [('J4', 'GND'), ('J3', 'GND'), ('R2', 'B'), ('C3', 'GND')]
+NETS['GND'] += [('J4', 'GND'), ('J3', 'GND'), ('R2', 'B'), ('C3', 'GND'), ('TSL1', 'GND')]
+NETS['I2C_SDA (J1 P17 -> TSL2591 SDA)'] = [('J1', str(G.J1_SDA)), ('TSL1', 'SDA')]
+NETS['I2C_SCL (J1 P16 -> TSL2591 SCL)'] = [('J1', str(G.J1_SCL)), ('TSL1', 'SCL')]
+# the routed PCB version carries NO light sensor: TSL1 (breadboard + schematic only) and the two J1 I2C pins are not part of the PCB netlist
+PCB_SKIP_NETS = ('I2C_SDA (J1 P17 -> TSL2591 SDA)', 'I2C_SCL (J1 P16 -> TSL2591 SCL)')
+PCB_SKIP_MEMBERS = {('TSL1', 'VIN'), ('TSL1', 'GND')}
 POWER_NETS = ('3V3', 'GND', '5V')
-ALLTITLES = ('J1', 'J2', 'U1', 'C1', 'C2', 'J3', 'J4', 'R1', 'R2', 'C3')
+ALLTITLES = ('J1', 'J2', 'U1', 'C1', 'C2', 'J3', 'J4', 'R1', 'R2', 'C3', 'TSL1')
 USED_J2 = {G.J2_VCC, G.J2_GND, G.J2_PD2, G.J2_PD1, G.J2_PD0, G.J2_GAS}
-UNCONNECTED = [('J1', str(n)) for n in range(1, 41)] + [('J2', str(n)) for n in range(1, 41) if n not in USED_J2] \
-    + [('U1', 'GPIO0'), ('U1', 'GPIO2'), ('J3', 'DO')]
+USED_J1 = {G.J1_SDA, G.J1_SCL}
+UNCONNECTED = [('J1', str(n)) for n in range(1, 41) if n not in USED_J1] + [('J2', str(n)) for n in range(1, 41) if n not in USED_J2] \
+    + [('U1', 'GPIO0'), ('U1', 'GPIO2'), ('J3', 'DO'), ('TSL1', '3Vo'), ('TSL1', 'INT')]
+UNCONNECTED_PCB_EXTRA = [('J1', str(n)) for n in sorted(USED_J1)]   # unconnected on the routed PCB
 BB_OPTIONAL = set()
 
 z = zipfile.ZipFile(FZZ)
@@ -102,7 +109,7 @@ for i in root.find('instances'):
             d['views'][v.tag]['extras'] = we.attrib
     inst[i.get('modelIndex')] = d
 by_title = {d['title']: k for k, d in inst.items()}
-missing = [t for t in ['FPB1', 'SB1', 'J1', 'J2', 'U1', 'C1', 'C2', 'J3', 'J4', 'R1', 'R2', 'C3', 'MQ1'] if t not in by_title]
+missing = [t for t in ['FPB1', 'SB1', 'J1', 'J2', 'U1', 'C1', 'C2', 'J3', 'J4', 'R1', 'R2', 'C3', 'MQ1', 'TSL1'] if t not in by_title]
 if missing:
     err('missing instances: %s' % missing)
 
@@ -180,7 +187,10 @@ for view in ('breadboardView', 'schematicView', 'pcbView'):
     ok = 0
     groups = {}
     for net, members in NETS.items():
-        live = [member_cid(t, n) for t, n in members if not (view == 'breadboardView' and (t, n) in BB_OPTIONAL)]
+        if view == 'pcbView' and net in PCB_SKIP_NETS:
+            continue
+        live = [member_cid(t, n) for t, n in members if not (view == 'breadboardView' and (t, n) in BB_OPTIONAL)
+                and not (view == 'pcbView' and (t, n) in PCB_SKIP_MEMBERS)]
         live = [m for m in live if not is_hybrid(m[0], m[1], view)]
         roots = {uf.f(m) for m in live}
         if len(roots) == 1:
@@ -193,7 +203,7 @@ for view in ('breadboardView', 'schematicView', 'pcbView'):
         if len(s) > 1:
             err('%s: short between %s' % (view, sorted(s)))
     # the connectors that must stay unconnected: nothing but their own pin (and, in the breadboard, the FPB/breadboard pin it sits in)
-    for t, n in UNCONNECTED:
+    for t, n in UNCONNECTED + (UNCONNECTED_PCB_EXTRA if view == 'pcbView' else []):
         mi_, cid_ = member_cid(t, n)
         root_ = uf.f((mi_, cid_))
         for (omi, ocid) in [k for k in list(uf.p) if uf.f(k) == root_ and k != (mi_, cid_)]:
@@ -212,7 +222,8 @@ for view in ('breadboardView', 'schematicView', 'pcbView'):
             if k not in have:
                 dangling += 1
                 err('%s: wire %s (%s) end %s is not connected' % (view, mi, d['title'], k))
-    results[view] = '%d/%d nets complete (exactly the specified netlist), %d dangling wire ends' % (ok, len(NETS), dangling)
+    nn = len(NETS) - (len(PCB_SKIP_NETS) if view == 'pcbView' else 0)
+    results[view] = '%d/%d nets complete (exactly the specified netlist), %d dangling wire ends' % (ok, nn, dangling)
 for v, r in results.items():
     print('%-15s %s' % (v, r))
 
@@ -389,7 +400,9 @@ print('PCB: %d copper shapes, %d trace segments (%d top, %d bottom), %d vias, mi
          len(vias), min_gap))
 
 for net, members in NETS.items():
-    mi, cid = member_cid(*[m for m in members if not is_hybrid(*member_cid(*m), 'pcbView')][0])
+    if net in PCB_SKIP_NETS:
+        continue
+    mi, cid = member_cid(*[m for m in members if not is_hybrid(*member_cid(*m), 'pcbView') and m not in PCB_SKIP_MEMBERS][0])
     root_ = uf.f((mi, cid))
     ws = [t['w'] for t in traces if t['net'] == root_]
     need = 0.6 if net in POWER_NETS else 0.3
@@ -589,8 +602,10 @@ for lab, col, ha, hb in G.SB_LINKS:
     for h in (ha, hb):
         if h not in holes_all:
             err('link %s: hole %s outside the board' % (lab, h))
-        if h in used:
+        if h in used and h not in G.SB_TAIL_HOLES:
             err('link %s ends in the occupied hole %s (%s.%s)' % (lab, hn(*h), used[h][0], used[h][1]))
+        if h in G.SB_TAIL_HOLES and used.get(h, ('', ''))[0] != 'J1' and h in used and used[h][0] != 'link':
+            err('link %s: tail hole %s is not a J1 socket pin' % (lab, hn(*h)))
         used[h] = ('link', lab)
     if ha == hb:
         err('link %s has the same hole at both ends' % lab)
@@ -662,11 +677,30 @@ for lab, col, ha, hb in G.SB_LINKS:
 print('STRIPBOARD %d strips x %d holes (stock %dx%d): %d nets, %d fitted pins, %d knife cuts, %d wire links -> netlist EXACT (no shorts, no opens)'
       % (SBS, SBR, G.SB_STOCK[0], G.SB_STOCK[1], len(NETS), len(pin_class), len(G.SB_CUTS), len(G.SB_LINKS)))
 print('  cut list (cut the copper between the two holes):')
-for (a, b) in sorted(G.SB_CUTS):
-    print('    strip %s: %s | %s' % (chr(65 + a), hn(a, b), hn(a, b + 1)))
+for k_, (a, b) in enumerate(G.SB_CUTS, 1):
+    print('    c%d strip %s: %s | %s' % (k_, chr(65 + a), hn(a, b), hn(a, b + 1)))
 print('  link list (insulated wire, component side):')
 for lab, col, ha, hb in G.SB_LINKS:
     print('    %-4s - %-4s  %s' % (hn(*ha), hn(*hb), lab))
+# -- TSL2591 breakout (flat, face up, on top of the copper side): body 25.4 x 17.78 mm, pad row at hole row SB_TSL_R, header 2.54 from the south edge
+tx0, ty0 = G.sb_x(G.SB_TSL_S0) - 6.35, G.sb_y(G.SB_TSL_R) - 15.24
+tx1, ty1 = tx0 + 25.4, ty0 + 17.78
+bx0_, bx1_ = G.sb_x(0) - G.PITCH / 2, G.sb_x(SBS - 1) + G.PITCH / 2
+by0_, by1_ = G.sb_y(0) - G.PITCH / 2, G.sb_y(SBR - 1) + G.PITCH / 2
+if not (tx0 >= bx0_ - 1e-6 and tx1 <= bx1_ + 1e-6 and ty0 >= by0_ - 1e-6 and ty1 <= by1_ + 1e-6):
+    err('TSL2591 body %.1f..%.1f x %.1f..%.1f mm is not inside the stripboard piece' % (tx0, tx1, ty0, ty1))
+for (t, nm), (a, b) in G.SB_PINS.items():     # no TALL part (pins up: J3 / J4 headers) and no other socket under / inside the breakout outline
+    if t in ('J3', 'J4') and tx0 - 1.27 < G.sb_x(a) < tx1 + 1.27 and ty0 - 1.27 < G.sb_y(b) < ty1 + 1.27:
+        err('TSL2591 body overlaps the tall header pin %s.%s' % (t, nm))
+for nm in G.SB_TSL_PADS:
+    if nm not in G.SB_TSL_FITTED and ('TSL1', nm) in G.SB_PINS:
+        err('TSL2591 pad %s must stay unfitted (3Vo is a regulator output, INT is n.c.)' % nm)
+ant = (G.sb_x(6) - G.PITCH / 2, G.sb_y(0), G.sb_x(9) + G.PITCH / 2, G.sb_y(5))   # ESP-01S antenna end under strips G..J, hole rows 1..6
+d_ant = max(tx0 - ant[2], ant[0] - tx1, ty0 - ant[3], ant[1] - ty1, 0)
+if d_ant < 1.0:
+    err('TSL2591 is only %.1f mm from the ESP-01S antenna area' % d_ant)
+print('  TSL2591 body x %.1f..%.1f, y %.1f..%.1f mm (FPB frame): inside the board, clear of J3/J4 pins, %.1f mm beside the ESP-01S antenna area (under strips G..J, holes 1..6); '
+      'pads 3Vo / INT unfitted' % (tx0, tx1, ty0, ty1, d_ant))
 # -- the Fritzing file must carry exactly this model
 sbmi = by_title['SB1']
 sb_conns, sb_buses, _ = part_info(fzps[inst[sbmi]['module']][1])

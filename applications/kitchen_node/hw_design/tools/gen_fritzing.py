@@ -131,6 +131,13 @@ def j2_xy(n):
 # column 13 outer PD1 (RXD6), column 13 inner PD0 (TXD6)
 J2_VCC, J2_GND, J2_PD2, J2_PD1, J2_PD0 = 8, 10, 24, 25, 26
 J2_GAS = 33      # column 17 outer row = P41/AN001 (Arduino A1 = J11-2), INFERRED
+# ---- J1 signals used by the shield (TSL2591 light sensor on RIIC0): INFERRED, change ONLY these two numbers after the continuity test.
+# Basis (FPB-RX140 manual Fig. 24 silkscreen photo): J1 pin 1 = square pad at the RIGHT end of the outer row; labels printed below J1 in two staggered levels,
+# one label centred on a column (= the OUTER pin of that column, like P06 above pin 1) and one offset by half a pitch (= the INNER pin). P17 is centred on column 9
+# from the left (= column 12 from the pin-1 end), P16 is the offset label of the same column. Rule as for J2 (outer = 2c-1, inner = 2c, c counted from the pin-1 end):
+# column 12 -> outer pin 23 = P17 (SDA), inner pin 24 = P16 (SCL). The two pins must stay in ONE column (consecutive pins 2c-1 / 2c, either order).
+J1_SDA, J1_SCL = 23, 24
+J1_NAMES = {J1_SDA: 'P17 SDA', J1_SCL: 'P16 SCL'}   # inferred (see above)
 J2_NAMES = {J2_VCC: 'VCC 3V3', J2_GND: 'GND', J2_PD2: 'PD2 -> RST', J2_PD1: 'PD1 RXD6 <- ESP TXD', J2_PD0: 'PD0 TXD6 -> ESP RXD',
             J2_GAS: 'P41 AN001 <- GAS_AN'}
 
@@ -222,7 +229,14 @@ def sb_j1(n):
 
 
 SB_J2_POP = [8, 10, 24, 25, 26, 33]      # J2 socket pins that are fitted (all electrically used)
-SB_J1_POP = [9, 11, 37, 39]              # J1 socket pins fitted for MECHANICAL support only (isolated strips, nothing connected)
+SB_J1_MECH = [37, 39]                    # J1 socket pins fitted for MECHANICAL support only (isolated strips B, C, nothing connected)
+SB_J1_POP = SB_J1_MECH + [J1_SDA, J1_SCL]   # + the two electrically used J1 pins (I2C SDA / SCL of the TSL2591)
+# TSL2591 breakout, flat, face up, ON TOP of the copper side (1x6 male header, short pins down through the board, long pins up through the breakout;
+# pull out header pins 2 (3Vo) and 6 (INT): they stay empty). Pad row = hole row SB_TSL_R, VIN on strip SB_TSL_S0, then 3Vo GND SCL SDA INT.
+SB_TSL_S0, SB_TSL_R = 12, 12
+SB_TSL_PADS = ['VIN', '3Vo', 'GND', 'SCL', 'SDA', 'INT']
+SB_TSL_FITTED = ['VIN', 'GND', 'SCL', 'SDA']
+SB_TSL_SCL_STRIP, SB_TSL_SDA_STRIP = 15, 16     # free strips (P, Q) from the top rows of which the I2C links come down to the pads
 # ESP-01S 2x4 socket (hangs UNDER the board, antenna up; seen from the copper side the pinout is mirrored):
 # top row r10 / bottom row r11 on strips 6..9 (pairs across the strip: RXD-3V3, GPIO0-RST, GPIO2-EN, GND-TXD)
 ESP_HOLES = {'RXD': (6, 10), '3V3': (6, 11), 'GPIO0': (7, 10), 'RST': (7, 11), 'GPIO2': (8, 10), 'EN': (8, 11),
@@ -232,6 +246,9 @@ for _n in SB_J2_POP:
     SB_PINS[('J2', str(_n))] = sb_j2(_n)
 for _n in SB_J1_POP:
     SB_PINS[('J1', str(_n))] = sb_j1(_n)
+for _i, _k in enumerate(SB_TSL_PADS):
+    if _k in SB_TSL_FITTED:
+        SB_PINS[('TSL1', _k)] = (SB_TSL_S0 + _i, SB_TSL_R)
 for _k, _v in ESP_HOLES.items():
     SB_PINS[('U1', _k)] = _v
 SB_PINS.update({
@@ -245,6 +262,16 @@ SB_PINS.update({
 })
 # knife cuts: (strip, r) = the copper between hole r and hole r + 1 of that strip is cut
 SB_CUTS = [(6, 10), (7, 10), (8, 10), (9, 10), (13, 14), (18, 6), (19, 2)]
+# new for the TSL2591: (a) strip M above its RST link (M14): the upper part M1..M13 becomes the isolated VIN strip of the TSL
+SB_CUTS.append((SB_TSL_S0, SB_TSL_R))
+# (b) the two J1 I2C pins sit on ONE strip (column) together with whatever else is on it: cut above and below each hole so that each pin is alone
+_SDA_H, _SCL_H = sb_j1(J1_SDA), sb_j1(J1_SCL)
+assert _SDA_H[0] == _SCL_H[0], 'J1_SDA / J1_SCL must be the two pins of ONE column'
+for _s, _r in (_SDA_H, _SCL_H):
+    for _c in ((_s, _r - 1), (_s, _r)):
+        if 0 <= _c[1] < SB_ROWS - 1 and _c not in SB_CUTS:
+            SB_CUTS.append(_c)
+SB_TAIL_HOLES = {_SDA_H, _SCL_H}     # the I2C wires are soldered to the TAIL of the socket pin (same hole), no free hole on that 1-hole strip piece
 # wire links on the component side: (label, colour, hole A, hole B)
 SB_LINKS = [
     ('3V3: ESP 3V3 strip -> J2-8 strip', '#cc1414', (6, 16), (4, 16)),
@@ -256,6 +283,11 @@ SB_LINKS = [
     ('GND: ESP GND strip -> right GND strip (J3/J4/R2/C3)', '#404040', (9, 4), (20, 4)),
     ('GAS_AN: R1.B strip -> J2-33 strip', '#2a6fdb', (18, 14), (17, 14)),
     ('GAS_AN: strip 19 (C3) -> R1.B strip', '#2a6fdb', (19, 10), (18, 10)),
+    # TSL2591 (light sensor): 3V3 and GND from the shield rails, SDA / SCL from the J1 socket pins (wire soldered to the pin tail)
+    ('3V3: TSL VIN strip -> J2-8 strip', '#cc1414', (SB_TSL_S0, 8), (4, 8)),
+    ('GND: TSL GND strip -> right GND strip U', '#404040', (SB_TSL_S0 + 2, 6), (20, 6)),
+    ('SCL: J1 SCL pin tail -> TSL SCL strip', '#8a2be2', _SCL_H, (SB_TSL_SCL_STRIP, _SCL_H[1])),
+    ('SDA: J1 SDA pin tail -> TSL SDA strip', '#00a8c8', _SDA_H, (SB_TSL_SDA_STRIP, _SDA_H[1])),
 ]
 
 
@@ -540,13 +572,17 @@ def sch_boxes(boxes, extra=''):
     return '\n'.join(o)
 
 
+def sock_names(which):
+    return J2_NAMES if which == 2 else J1_NAMES
+
+
 def sock_pins(which):
     return [(str(n), 'pin %d of the shield socket (mates with FPB-RX140 J%d pin %d)%s' % (
-        n, which, n, (' = ' + J2_NAMES[n]) if which == 2 and n in J2_NAMES else '')) for n in range(1, 41)]
+        n, which, n, (' = ' + sock_names(which)[n]) if n in sock_names(which) else '')) for n in range(1, 41)]
 
 
 def sock_labels(which):
-    lab = lambda n: ('%d %s' % (n, J2_NAMES[n]) if which == 2 and n in J2_NAMES else str(n))
+    lab = lambda n: ('%d %s' % (n, sock_names(which)[n]) if n in sock_names(which) else str(n))
     return [(n - 1, lab(n)) for n in range(1, 40, 2)], [(n - 1, lab(n)) for n in range(2, 41, 2)]
 
 
@@ -554,7 +590,7 @@ def build_fpb():
     """FPB-RX140 v1: connectors = J1 pins 1..40 (connector0..39) and J2 pins 1..40 (connector40..79), the 2x20 male
     breakout headers. Everything else is drawn for orientation only."""
     mod = 'FPB_RX140_v1_Renesas_9c1e4b7a2d5f4e60a3b8c6d0e2f41a74_1'
-    pins = ([('J1-%d' % n, 'J1 pin %d (male breakout header)' % n) for n in range(1, 41)]
+    pins = ([('J1-%d' % n, 'J1 pin %d (male breakout header)%s' % (n, (' = ' + J1_NAMES[n] + ' (inferred)') if n in J1_NAMES else '')) for n in range(1, 41)]
             + [('J2-%d' % n, 'J2 pin %d (male breakout header)%s' % (n, (' = ' + J2_NAMES[n]) if n in J2_NAMES else '')) for n in range(1, 41)]
             + [('J7-3', 'J7 pin 3 = main system 5 V (after the reverse diode, 1 A limit); wire to the shield J4 +5V')])
     W, H = FPB_W, FPB_H
@@ -642,7 +678,7 @@ def build_socket(which):
             b.append('<rect id="connector%dpin" x="%s" y="%s" width="1.0" height="1.0" fill="none" stroke="none"/>' % (n - 1, f(px - 0.5), f(py - 0.5)))
     bb = svg_mm(fb.w, fb.h, ''.join(b), 'breadboard')
     left, right = sock_labels(which)
-    sc = sch_box('J%d shield socket 2x20' % which, left, right, w=1700 if which == 2 else 900, label_size=40)
+    sc = sch_box('J%d shield socket 2x20' % which, left, right, w=1700 if which == 2 else 1400, label_size=40)
     fp = FRAME_J1 if which == 1 else FRAME_J2
     s = []
     bx0, by0 = fp.p(HX0 - 1.7, ya - 1.7)
@@ -651,7 +687,7 @@ def build_socket(which):
     s.append('<rect x="%s" y="%s" width="2.1" height="2.1" fill="none" stroke="#000000" stroke-width="0.25"/>' % (f(px - 1.05), f(py - 1.05)))
     if which == 1:
         s.append(txt(px, py - 2.1, 'J1 pin 1', 0.8, 'middle'))
-        s.append(txt(*fp.p(HX0 + 3.0, J1_IN + 2.2), s='J1 (FPB header, no connections)', size=0.8, anchor='start'))
+        s.append(txt(*fp.p(HX0 + 3.0, J1_IN + 2.2), s='J1 (FPB header; no connections on the PCB, stripboard: P17 SDA / P16 SCL inferred)', size=0.8, anchor='start'))
         s.append(txt(*fp.p(SX0 + SW / 2, SY0 + 1.0), s='FPB-RX140 kitchen node shield v1  2026-12-19', size=0.9, anchor='middle'))
         s.append(txt(*fp.p(SX0 + SW / 2 + 4.0, 15.0), s='Kitchen node', size=1.8, anchor='middle'))
         s.append(txt(*fp.p(SX0 + SW / 2 + 4.0, 17.6), s='R1 10k / R2 20k: MQ AO (5 V) -> GAS_AN (3.3 V max) -> J2-33 P41/AN001', size=0.8, anchor='middle'))
@@ -667,7 +703,7 @@ def build_socket(which):
                   '2x20 female socket under the shield; mates with the FPB-RX140 male breakout header J%d. Pin %d at the %s end of the outer row; outer row = odd '
                   'pins, inner row = even pins. Pads are at the same (x, y) as the header pins in the top view (no mirroring).%s' % (
                       which, 1, 'RIGHT' if which == 1 else 'LEFT',
-                      ' J2 pin identity is inferred (VCC 8, GND 10, PD2 24, PD1 25, PD0 26, P41/AN001 33).' if which == 2 else ' No connections.'),
+                      ' J2 pin identity is inferred (VCC 8, GND 10, PD2 24, PD1 25, PD0 26, P41/AN001 33).' if which == 2 else ' No connections on the PCB; stripboard version: pins %d (P17 SDA) and %d (P16 SCL) carry the TSL2591 I2C (INFERRED, verify by continuity to Arduino J10-9 / J10-10).' % (J1_SDA, J1_SCL)),
                   pins, ctype='female')
     return write_custom('Shield_socket_2x20_J%d.fzpz' % which, mod, fz, bb, sc, pc)
 
@@ -921,6 +957,39 @@ def build_mq():
     return write_custom('MQ_module.fzpz', mod, fz, bb, sc, pc)
 
 
+TSL_ID = 'Adafruit_TSL2591_flat_kitchen_a7c3e1d94b2f4a60b8d50013_1'
+TSL_SRC = 'Adafruit_TSL2591_header_only_3b9d0e6a7f2c4c18b5a1e94d2c7f6a05_1'
+
+
+def build_tsl():
+    """Adafruit TSL2591 breakout (PID 1980), derived from the header-only part of the nRF project (parts/src, Adafruit Fritzing library, CC BY-SA 3.0).
+    Here: breadboard + schematic only (no PCB copper: the routed PCB version carries no light sensor); connector 3.3V renamed 3Vo.
+    Top view, flat: header on the south edge, left to right VIN 3Vo GND SCL SDA INT; body 25.4 x 17.78 mm north of the pad row."""
+    import xml.etree.ElementTree as ET
+    with zipfile.ZipFile(os.path.join(PARTS, 'src', 'Adafruit_TSL2591_header_only.fzpz')) as z:
+        src = {n.replace(TSL_SRC, TSL_ID): z.read(n).decode('utf-8').replace(TSL_SRC, TSL_ID) for n in z.namelist()}
+    fzn = [k for k in src if k.startswith('part.')][0]
+    r = ET.fromstring(src[fzn].encode('utf-8'))
+    r.find('title').text = 'Adafruit TSL2591 light sensor (1x6 header, flat, face up)'
+    r.find('description').text = ('Adafruit TSL2591 high dynamic range light sensor (PID 1980), derived from the Adafruit Fritzing part (github.com/adafruit/Fritzing-Library, '
+                                  'CC BY-SA 3.0). Only the 1x6 0.1in header is a connector (VIN, 3Vo, GND, SCL, SDA, INT). Mounted FLAT, face up, sensor window unobstructed; '
+                                  'top view left to right VIN 3Vo GND SCL SDA INT. I2C address 0x29, own 10k pull-ups, own 3.3 V regulator (3Vo output, do not connect). '
+                                  'Breadboard and schematic views only (no PCB footprint in this sketch).')
+    r.find('views').remove(r.find('views').find('pcbView'))     # no PCB view: the routed PCB version carries no light sensor
+    for c in r.find('connectors'):
+        if c.get('name') == '3.3V':
+            c.set('name', '3Vo')
+            c.find('description').text = '3Vo (regulator output of the breakout, leave open)'
+        v = c.find('views')
+        if v.find('pcbView') is not None:
+            v.remove(v.find('pcbView'))
+    fzp = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(r, encoding='unicode')
+    del src[[k for k in src if k.startswith('svg.pcb.')][0]]
+    src[fzn] = fzp
+    write_fzpz('Adafruit_TSL2591.fzpz', src)
+    return src
+
+
 def build_stripboard():
     """Stripboard piece SB_STRIPS x SB_ROWS (breadboard view only): copper strips run vertically; every hole is a connector;
     a bus per strip segment (the segments are what is left after the knife cuts SB_CUTS)."""
@@ -1009,12 +1078,13 @@ def main():
     C3 = Part(cap_h_part(3, '100 nF'), 'C3')
     MQ1 = Part(build_mq(), 'MQ1')
     SB1 = Part(build_stripboard(), 'SB1')
-    parts = [FPB, SB1, J1, J2, U1, C1, C2, J3, J4, R1, R2, C3, MQ1]
+    TSL1 = Part(build_tsl(), 'TSL1')
+    parts = [FPB, SB1, J1, J2, U1, C1, C2, J3, J4, R1, R2, C3, MQ1, TSL1]
     E = {n: U1.cid(n) for n, _, _ in ESP_PINS}
     JC = lambda n: 'connector%d' % (n - 1)
 
     NETS = {
-        '3V3': [(J2, JC(J2_VCC)), (U1, E['3V3']), (U1, E['EN']), (C1, 'connector0'), (C2, 'connector0')],
+        '3V3': [(J2, JC(J2_VCC)), (U1, E['3V3']), (U1, E['EN']), (C1, 'connector0'), (C2, 'connector0'), (TSL1, TSL1.cid('VIN'))],
         'GND': [(J2, JC(J2_GND)), (U1, E['GND']), (C1, 'connector1'), (C2, 'connector1')],
         'ESP_TX': [(U1, E['TXD']), (J2, JC(J2_PD1))],
         'ESP_RX': [(J2, JC(J2_PD0)), (U1, E['RXD'])],
@@ -1022,8 +1092,10 @@ def main():
         '5V': [(J4, 'connector0'), (J3, 'connector0')],
         'GAS_AO': [(J3, 'connector3'), (R1, 'connector0')],
         'GAS_AN': [(R1, 'connector1'), (R2, 'connector0'), (C3, 'connector0'), (J2, JC(J2_GAS))],
+        'I2C_SDA': [(J1, JC(J1_SDA)), (TSL1, TSL1.cid('SDA'))],
+        'I2C_SCL': [(J1, JC(J1_SCL)), (TSL1, TSL1.cid('SCL'))],
     }
-    NETS['GND'] += [(J4, 'connector1'), (J3, 'connector1'), (R2, 'connector1'), (C3, 'connector1')]
+    NETS['GND'] += [(J4, 'connector1'), (J3, 'connector1'), (R2, 'connector1'), (C3, 'connector1'), (TSL1, TSL1.cid('GND'))]
 
     # ---------------- PCB placement ----------------
     J1.place_by('pcbView', JC(1), P(*j1_xy(1)))
@@ -1109,7 +1181,7 @@ def main():
     SB1.place_by('breadboardView', sb_cid(0, 0), B(sb_x(0), sb_y(0)))
     J1.place_by('breadboardView', JC(1), FPB.scene('breadboardView', 'connector0'))
     J2.place_by('breadboardView', JC(1), FPB.scene('breadboardView', 'connector40'))
-    parts_by = {'J1': J1, 'J2': J2, 'U1': U1, 'C1': C1, 'C2': C2, 'J3': J3, 'J4': J4, 'R1': R1, 'R2': R2, 'C3': C3}
+    parts_by = {'J1': J1, 'J2': J2, 'U1': U1, 'C1': C1, 'C2': C2, 'J3': J3, 'J4': J4, 'R1': R1, 'R2': R2, 'C3': C3, 'TSL1': TSL1}
     for (t, nm), (s_, r_) in SB_PINS.items():
         if t in ('J1', 'J2'):
             continue
@@ -1152,6 +1224,7 @@ def main():
     FPB.pos['schematicView'] = inch(0.3, 0.3)
     J1.pos['schematicView'] = inch(4.3, 0.3)
     J2.pos['schematicView'] = inch(6.0, 0.3)
+    TSL1.pos['schematicView'] = inch(13.5, 6.6)
     U1.pos['schematicView'] = inch(10.2, 0.9)
     C1.pos['schematicView'] = inch(9.0, 3.2)
     C2.pos['schematicView'] = inch(9.0, 4.2)
@@ -1179,7 +1252,7 @@ def main():
         for p, cid in members:
             term_nodes[(p.title, cid)] = G(p.scene('schematicView', cid))
     jobs = [('3V3', 0, None), ('GND', 0, 4), ('ESP_TX', 0, None), ('ESP_RX', 0, None), ('ESP_RST', 0, None),
-            ('GND', 4, None), ('5V', 0, None), ('GAS_AO', 0, None), ('GAS_AN', 0, None)]
+            ('GND', 4, None), ('5V', 0, None), ('GAS_AO', 0, None), ('GAS_AN', 0, None), ('I2C_SDA', 0, None), ('I2C_SCL', 0, None)]
     sch_segments = {}
     trees = {}
     for net, i0, i1 in jobs:
@@ -1366,6 +1439,11 @@ def write_fz(parts, plugs, bb_wires, pcb_wires, sch_wires):
         x, y = p.pos['breadboardView']
         o += ['    <breadboardView layer="breadboard">', '     <geometry z="%.2f" x="%s" y="%s"/>' % (2.5 + 0.02 * parts.index(p), f(x), f(y)),
               connectors_xml(p.index, ['breadboard'], '      '), '    </breadboardView>']
+        if p.title == 'TSL1':         # light sensor: breadboard + schematic only (not on the routed PCB)
+            x, y = p.pos['schematicView']
+            o += ['    <schematicView layer="schematic">', '     <geometry z="2.5" x="%s" y="%s"/>' % (f(x), f(y)),
+                  connectors_xml(p.index, ['schematic'], '      '), '    </schematicView>', '   </views>', '  </instance>']
+            continue
         if p.title == 'SB1':          # stripboard: breadboard view only
             o += ['   </views>', '  </instance>']
             continue
