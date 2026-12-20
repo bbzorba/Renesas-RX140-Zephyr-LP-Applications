@@ -1,0 +1,155 @@
+# bathroom_node (1.3.0)
+
+Zephyr app for the Renesas **FPB-RX140** (R5F51406: 256 KB flash, 48 KB RAM): a bathroom node (TSL2591 light sensor; MQ-2 gas input optional). An **MQ-2 gas
+module** (LPG, propane, methane, smoke, hydrogen, alcohol; 5 V heater) is read with the internal 12-bit ADC; the node publishes the value
+and an alarm flag to an MQTT broker over TLS through an **ESP-01S** (same wiring, driver and MQTT code as
+`mqtt_node_ESP01S`, shared in `lib/esp01s_mqtt/`). Topic/payload conventions match the other home-hub nodes.
+
+**Status: builds, host unit tests pass, NOT tested on hardware.** ROM 73.4 KB of 256 KB, RAM 11.9 KB of 48 KB
+(Zephyr 4.4.0, SDK 1.0.1).
+
+**Safety: the MQ-2 is NOT a certified gas or smoke alarm.** It drifts, reacts to humidity, cooking fumes, alcohol and
+cleaners, and the output is only a relative voltage. Never rely on this node for life safety; install real certified
+gas and smoke detectors.
+
+**Placement (optional MQ-2):** MQ-2 is a general smoke / LPG indicator. Mount it on the wall near, but not directly above, the
+stove or hob (no steam or grease splashes, away from the extractor hood and open windows). LPG/propane is heavier than
+air (low), natural gas and smoke rise (high): mid-wall height is a compromise.
+
+## Wiring
+
+ESP-01S: exactly as in `applications/mqtt_node_ESP01S/README.md` (J2 header: 3V3 col 4 inner, GND col 5 inner, PD0 col 13
+inner -> ESP RXD, PD1 col 13 outer <- ESP TXD, PD2 col 12 inner -> ESP RST; J7 on 1-2; 100-470 uF + 100 nF at the ESP).
+Console: uart5 (Pmod 1) with a USB-UART adapter.
+
+MQ-2 module (3 or 4 pin board with heater):
+
+| MQ-2 module | Connect to |
+|---|---|
+| VCC | **5 V** (heater, about 150 mA) |
+| GND | board GND (common with the 5 V source) |
+| AO | divider **10 k (top)** from AO, **20 k (bottom)** to GND; the middle point goes to **P41 / AN001** |
+| DO | unused |
+
+```
+AO --[10k]--+--[20k]-- GND
+            |
+            +--> P41 / AN001 (J2 col 17 outer, inferred; Arduino J11-2 = A1)
+```
+
+The divider turns the module's 0..5 V into 0..3.33 V (ratio 2/3) so the 3.3 V ADC input is never exceeded. The firmware
+undoes it and reports the module-side voltage `gas_mv = adc_mv * (top+bottom)/bottom`. Do not connect AO without the
+divider. P41 = AN001 is the J2 pin inferred from the silkscreen/package order; verify by continuity to Arduino J11-2
+(A1, documented as P41/AN001 in the user's manual) before powering.
+
+**Where the 5 V comes from (no external supply)**
+
+- **J7 pin 3** of the FPB-RX140 is the main system 5 V (after the reverse diode, about 4.5-5 V). One wire goes from
+  J7 pin 3 to the shield's **J4 pin 1 (+5V)**; GND is common through J2-10. **Measure about 5 V between J7 pin 3 and GND
+  before connecting the wire.** The heater draws about 150 mA (limit 1 A).
+- The J7 shunt stays on 1-2 (3.3 V): the ESP-01S and the ADC reference stay at 3.3 V.
+- (Alternatives: close copper jumper **E23** and use Arduino J9-5, or a separate USB 5 V supply with common GND.)
+
+The shield is hand-built on a **stripboard** (vertical copper strips): see `hw_design/README.md` (cut list, wire links,
+build steps, continuity checks).
+
+### Optional light sensor TSL2591 (Adafruit breakout, I2C 0x29)
+
+The I2C pins are taken from the **male breakout header J1** (silkscreen labels P17 and P16, about the 9th column counted
+from the LEFT end of J1; J1 pin 1 = square pad at the right end of the outer row; each silkscreen label sits between two
+pins, so verify with a multimeter in continuity mode) with **female-female** Dupont wires. Power comes from the Arduino
+header (female) with **male-to-female** wires, because J2 pin 8 (VCC) and pin 10 (GND) are taken by the ESP-01S.
+I2C0 = RIIC0, 400 kHz. The board has pull-ups (copper jumper E22) and the breakout has its own 10k pull-ups, so no extra
+resistors.
+
+| TSL2591 pin | FPB-RX140 |
+|---|---|
+| VIN | Arduino J9-4 (3.3 V), male-to-female wire |
+| GND | Arduino J9-6 or J9-7 (GND), male-to-female wire |
+| SCL | J1 pin labelled **P16** (beeps to Arduino J10-10, SCL0) |
+| SDA | J1 pin labelled **P17** (beeps to Arduino J10-9, SDA0) |
+| 3Vo, INT | not connected |
+
+ESP-01S wiring on J2 is unchanged. Power the board off while wiring. A wrong I2C pin is harmless (3.3 V logic,
+open-drain lines): the boot LED shows "not found", then swap the wires.
+
+- Medium gain (25x), 100 ms integration: about 0.16 lux per count, saturates near 10 klux (read as N/A, e.g. direct sun).
+- Read at every state publish (`lux` field, see below). The sensor is optional: it is probed at boot and, while absent,
+  again every 60 s (hot-plug works, the first value follows one publish after it is detected); a read error marks it
+  absent and re-probes. Nothing blocks or fails without the sensor, `lux` is then `-1`.
+- **Boot LED indication (LED2):** 3 short blinks = TSL2591 found, one long 2 s blink = not found. The result repeats
+  every 10 s for the first 2 minutes (or until found) and the sensor is re-probed each time, so you can move wires without
+  resetting. Otherwise LED2 keeps its normal meaning (lit = MQTT connected). LED1 (gas alarm / publish blink) is unchanged.
+- Disable with `CONFIG_APP_LUX_ENABLED=n` (and `CONFIG_TSL2591=n` to drop the driver).
+
+## Behaviour
+
+- Sample every 2 s (`APP_GAS_SAMPLE_PERIOD_MS`), moving average of 8 samples.
+- **Warm-up** `APP_GAS_WARMUP_S` (180 s): `warmup:1`, no alarm. MQ heaters need minutes (and a 24-48 h burn-in once).
+- **Alarm**: `gas_mv >= APP_GAS_ALARM_MV` (2000) sets it; it clears below `APP_GAS_ALARM_MV - APP_GAS_HYST_MV` (200
+  hysteresis). An alarm change publishes the state at once.
+- LED1 blinks fast while alarm, one short blink per publish otherwise. LED2 = MQTT connected.
+- SW1 = publish now, `sw1` + 1, and acknowledges the alarm (`ack:1` until the alarm clears).
+- ADC read fails: `gas_mv:-1`, `gas_alarm:0`, logged once.
+
+Gas source (Kconfig choice `APP_GAS_SRC`): only **internal ADC** is implemented (`src/gas_src_adc.c`, channel
+`APP_GAS_ADC_CHANNEL` = 1 = AN001, reference AVCC0 3.3 V). **TODO** hook for an external I2C ADC: `src/gas_src_ext.c`
+(returns -ENOTSUP now; needs an I2C node in the overlay, the address and the read function that returns the AO voltage in
+mV).
+
+## Calibration (needed before the alarm means anything)
+
+1. Power the heater and let the sensor burn in for 24-48 h in clean air (ventilated room, no cooking, no cleaners).
+2. Watch `gas_mv` over several hours in clean air and note the stable value `V_clean`.
+3. Set the alarm threshold relative to it, e.g. `CONFIG_APP_GAS_ALARM_MV = V_clean + 500..1000` (in `wifi.conf`), rebuild,
+   flash. Check against a harmless test (a lighter's unlit gas) that it rises; check that cooking steam and fumes
+   do not trigger it falsely, otherwise raise the threshold.
+
+## Topics and payload
+
+| Topic | Content |
+|---|---|
+| `bbzorba/home-hub/v1/bathroom/status` | retained `online` after connecting (repeated after every state); Last Will retained `offline` |
+| `bbzorba/home-hub/v1/bathroom/state` | retained JSON every `APP_MQTT_STATE_INTERVAL_S` (60 s) and on alarm change / SW1 |
+
+```
+{"node":"bathroom","fw":"1.3.0","uptime_s":123,"ts":1797681600,"rssi":-57,"gas_mv":850,"gas_alarm":0,"warmup":0,"ack":0,"sw1":2,"lux":123.4}
+```
+
+| Field | Meaning |
+|---|---|
+| `ts` | unix time (ESP SNTP), omitted until valid |
+| `rssi` | Wi-Fi dBm, 0 if unreadable |
+| `gas_mv` | moving average, mV at the module AO (-1 = ADC error) |
+| `gas_alarm` | 1 = alarm |
+| `warmup` | 1 = still warming up |
+| `ack` | 1 = SW1 pressed during this alarm |
+| `sw1` | SW1 press count since boot |
+| `lux` | TSL2591 illuminance, 1 decimal (0.1 lux); `-1` = N/A (sensor absent, still settling, saturated above ~10 klux, or read error); field omitted if `APP_LUX_ENABLED=n` |
+
+Worst-case JSON is 192 bytes (buffer 240 B, checked at runtime and by a host test).
+
+## Build / flash / configure
+
+```
+# wifi.conf is git-ignored (copied from mqtt_node_ESP01S; or cp wifi.conf.example wifi.conf and edit)
+make build COMPILE_DIR=applications/bathroom_node BUILD_DIR=/root/build/rx140/bathroom_node
+```
+
+Flash (Windows Renesas Flash Programmer CLI, E2 Lite on Windows):
+
+```
+RFP='F:\Program_Files\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.25\rfp-cli.exe'
+cp /root/build/rx140/bathroom_node/zephyr/zephyr.mot /mnt/f/dev/workspace_backups/rx140/flash-tmp.mot
+powershell.exe -NoProfile -Command "& '$RFP' -d RX100 -t e2l -if fine -noquery -a -run 'F:\dev\workspace_backups\rx140\flash-tmp.mot'"
+rm /mnt/f/dev/workspace_backups/rx140/flash-tmp.mot   # the image contains the Wi-Fi password
+```
+
+Kconfig: see `Kconfig` (`APP_NODE_ID` bathroom, `APP_GAS_*`, plus the MQTT/Wi-Fi options of `mqtt_node_ESP01S`).
+TLS/security notes: same as `mqtt_node_ESP01S/README.md` (ESP8266 does TLS, server not verified by default).
+
+## Tests
+
+`make -C applications/bathroom_node/tests` (divider scaling, moving average, warm-up/alarm/hysteresis/ack state machine,
+error handling, JSON size; gcc `-Wall -Wextra -Werror` + ASan/UBSan). Shared lib tests: `make -C lib/esp01s_mqtt/tests`.
+The ADC path, the sensor, the TSL2591 and the ESP link are untested on hardware.
