@@ -1,0 +1,1186 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<!-- Created with Fritzing (http://www.fritzing.org/) -->
+<svg xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' version='1.2' baseProfile='tiny' x='0in' y='0in' width='5.31496in' height='2.27165in' viewBox='0 0 5314.96 2271.65' >
+<g partID='10010'><g transform='translate(0,106.299)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="0" stroke-width="11.811" width="3740.16" stroke="#0c2a52" x="0" rx="59.0551" height="2165.35" fill="#1b4a8c"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="82.6772" width="968.504" x="763.78" height="100" fill="#101010"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="65.748" text-anchor="middle" font-family="Droid Sans" x="1248.03" font-size="43.3071" fill="#ffd0d0">J10 (Arduino, NOT used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="82.6772" width="807.087" x="1830.71" height="100" fill="#101010"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="65.748" text-anchor="middle" font-family="Droid Sans" x="2234.25" font-size="43.3071" fill="#ffd0d0">J12 (Arduino, NOT used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1982.68" width="748.031" x="1122.05" height="100" fill="#101010"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="2186.22" text-anchor="middle" font-family="Droid Sans" x="1496.06" font-size="43.3071" fill="#ffd0d0">J9 (Arduino, NOT used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1982.68" width="511.811" x="2125.98" height="100" fill="#101010"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="2186.22" text-anchor="middle" font-family="Droid Sans" x="2381.89" font-size="43.3071" fill="#ffd0d0">J11 (Arduino, NOT used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="748.031" stroke-width="7.87402" width="669.291" stroke="#444" x="1496.06" rx="39.3701" height="669.291" fill="#1a1a1a"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1110.24" text-anchor="middle" font-family="Droid Sans" x="1830.71" font-size="86.6142" fill="#dddddd">RX140</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1062.99" text-anchor="start" font-family="Droid Sans" x="551.181" font-size="94.4882" fill="#ffffff">FPB-RX140 v1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1157.48" text-anchor="start" font-family="Droid Sans" x="551.181" font-size="47.2441" fill="#cfd8e8">(approximate drawing)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="925.197" stroke-width="7.87402" width="334.646" stroke="#707070" x="3405.51" height="275.591" fill="#b0b0b0"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="897.638" text-anchor="start" font-family="Droid Sans" x="3464.57" font-size="47.2441" fill="#ffffff">DEBUG1 USB</text>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1456.69" stroke-width="11.811" r="86.6142" stroke="#0c2a52" cx="3484.25" fill="#3f78c4"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1476.38" text-anchor="end" font-family="Droid Sans" x="3366.14" font-size="43.3071" fill="#ffffff">S1</text>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1811.02" stroke-width="11.811" r="86.6142" stroke="#0c2a52" cx="3484.25" fill="#3f78c4"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1830.71" text-anchor="end" font-family="Droid Sans" x="3366.14" font-size="43.3071" fill="#ffffff">RESET S2</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="291.339" width="47.2441" x="3322.83" height="47.2441" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="291.339" width="47.2441" x="3422.83" height="47.2441" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="291.339" width="47.2441" x="3522.83" height="47.2441" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="267.717" stroke-width="9.84252" width="220.472" stroke="#f2c600" x="3291.34" rx="11.811" height="94.4882" fill="#202020"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="295.276" width="39.3701" id="connector80pin" x="3526.77" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="393.701" text-anchor="middle" font-family="Droid Sans" x="3546.46" font-size="35.4331" fill="#ff9090">5 V</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="236.22" text-anchor="start" font-family="Droid Sans" x="3291.34" font-size="55.1181" fill="#ffffff">J7</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="433.071" text-anchor="start" font-family="Droid Sans" x="3291.34" font-size="39.3701" fill="#ffe680">shunt on 1-2 = 3.3 V</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="57.874" stroke-width="7.87402" width="322.835" stroke="#000" x="0" height="649.606" fill="#141414"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="152.362" text-anchor="start" font-family="Droid Sans" x="393.701" font-size="47.2441" fill="#ffffff">J14 PMOD2 (not used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1457.87" stroke-width="7.87402" width="322.835" stroke="#000" x="0" height="649.606" fill="#141414"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1552.36" text-anchor="start" font-family="Droid Sans" x="393.701" font-size="47.2441" fill="#ffffff">J13 PMOD1 (not used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="277.559" stroke-width="7.87402" width="2010.24" stroke="#000" x="847.244" height="210.236" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1677.56" stroke-width="7.87402" width="2010.24" stroke="#000" x="847.244" height="210.236" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector0pin" x="2782.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector1pin" x="2782.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector2pin" x="2682.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector3pin" x="2682.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector4pin" x="2582.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector5pin" x="2582.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector6pin" x="2482.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector7pin" x="2482.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector8pin" x="2382.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector9pin" x="2382.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector10pin" x="2282.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector11pin" x="2282.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector12pin" x="2182.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector13pin" x="2182.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector14pin" x="2082.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector15pin" x="2082.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector16pin" x="1982.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector17pin" x="1982.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector18pin" x="1882.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector19pin" x="1882.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector20pin" x="1782.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector21pin" x="1782.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector22pin" x="1682.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector23pin" x="1682.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector24pin" x="1582.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector25pin" x="1582.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector26pin" x="1482.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector27pin" x="1482.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector28pin" x="1382.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector29pin" x="1382.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector30pin" x="1282.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector31pin" x="1282.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector32pin" x="1182.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector33pin" x="1182.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector34pin" x="1082.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector35pin" x="1082.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector36pin" x="982.677" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector37pin" x="982.677" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="312.992" width="39.3701" id="connector38pin" x="882.677" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="412.992" width="39.3701" id="connector39pin" x="882.677" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector40pin" x="882.677" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector41pin" x="882.677" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector42pin" x="982.677" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector43pin" x="982.677" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector44pin" x="1082.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector45pin" x="1082.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector46pin" x="1182.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector47pin" x="1182.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector48pin" x="1282.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector49pin" x="1282.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector50pin" x="1382.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector51pin" x="1382.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector52pin" x="1482.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector53pin" x="1482.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector54pin" x="1582.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector55pin" x="1582.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector56pin" x="1682.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector57pin" x="1682.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector58pin" x="1782.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector59pin" x="1782.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector60pin" x="1882.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector61pin" x="1882.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector62pin" x="1982.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector63pin" x="1982.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector64pin" x="2082.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector65pin" x="2082.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector66pin" x="2182.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector67pin" x="2182.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector68pin" x="2282.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector69pin" x="2282.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector70pin" x="2382.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector71pin" x="2382.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector72pin" x="2482.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector73pin" x="2482.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector74pin" x="2582.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector75pin" x="2582.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector76pin" x="2682.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector77pin" x="2682.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1812.99" width="39.3701" id="connector78pin" x="2782.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1712.99" width="39.3701" id="connector79pin" x="2782.68" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="299.213" stroke-width="9.84252" width="66.9291" stroke="#ffffff" x="2768.9" height="66.9291" fill="none"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="265.748" text-anchor="middle" font-family="Droid Sans" x="2865.35" font-size="43.3071" fill="#ffffff">J1 pin 1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="246.063" text-anchor="middle" font-family="Droid Sans" x="1852.36" font-size="51.1811" fill="#ffffff">J1 (2x20 male, unused)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1799.21" stroke-width="9.84252" width="66.9291" stroke="#ffffff" x="868.898" height="66.9291" fill="none"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1950.79" text-anchor="start" font-family="Droid Sans" x="862.992" font-size="43.3071" fill="#ffffff">J2 pin 1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1958.66" text-anchor="middle" font-family="Droid Sans" x="1852.36" font-size="51.1811" fill="#ffffff">J2 (2x20 male)</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1677.56" text-anchor="middle" font-family="Droid Sans" x="1202.36" font-size="35.4331" fill="#ffe680">VCC</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1677.56" text-anchor="middle" font-family="Droid Sans" x="1302.36" font-size="35.4331" fill="#ffe680">GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1677.56" text-anchor="middle" font-family="Droid Sans" x="2002.36" font-size="35.4331" fill="#ffe680">PD2</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1923.23" text-anchor="middle" font-family="Droid Sans" x="2102.36" font-size="35.4331" fill="#ffe680">PD1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1677.56" text-anchor="middle" font-family="Droid Sans" x="2102.36" font-size="35.4331" fill="#ffe680">PD0</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1923.23" text-anchor="middle" font-family="Droid Sans" x="2502.36" font-size="35.4331" fill="#ffe680">P41</text>
+</g>
+</g></g><g partID='10020'><g transform='translate(594.882,262.992)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.58" stroke-width="11.811" width="2200" stroke="#7a6a3a" x="157.48" rx="31.4961" height="1700" fill="#c9b27a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="170.079" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="270.079" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="370.079" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="470.079" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="570.079" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="670.079" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="770.079" height="1082.28" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1243.7" fill-opacity="0.85" width="74.8031" x="770.079" height="582.283" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="870.079" height="1082.28" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1243.7" fill-opacity="0.85" width="74.8031" x="870.079" height="582.283" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="970.079" height="1082.28" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1243.7" fill-opacity="0.85" width="74.8031" x="970.079" height="582.283" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1070.08" height="1082.28" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1243.7" fill-opacity="0.85" width="74.8031" x="1070.08" height="582.283" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1170.08" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1270.08" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1370.08" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1470.08" height="1482.28" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1643.7" fill-opacity="0.85" width="74.8031" x="1470.08" height="182.283" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1570.08" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1670.08" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1770.08" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1870.08" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="1970.08" height="682.283" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="843.701" fill-opacity="0.85" width="74.8031" x="1970.08" height="982.283" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="2070.08" height="282.283" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="443.701" fill-opacity="0.85" width="74.8031" x="2070.08" height="1382.28" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="2170.08" height="1700" fill="#d8a24a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" fill-opacity="0.85" width="74.8031" x="2270.08" height="1700" fill="#d8a24a"/>
+ <path xmlns="http://www.w3.org/2000/svg" d="M764.173,1198.43L850.787,1253.54M764.173,1253.54L850.787,1198.43" stroke-width="13.7795" stroke="#e00000"/>
+ <path xmlns="http://www.w3.org/2000/svg" d="M864.173,1198.43L950.787,1253.54M864.173,1253.54L950.787,1198.43" stroke-width="13.7795" stroke="#e00000"/>
+ <path xmlns="http://www.w3.org/2000/svg" d="M964.173,1198.43L1050.79,1253.54M964.173,1253.54L1050.79,1198.43" stroke-width="13.7795" stroke="#e00000"/>
+ <path xmlns="http://www.w3.org/2000/svg" d="M1064.17,1198.43L1150.79,1253.54M1064.17,1253.54L1150.79,1198.43" stroke-width="13.7795" stroke="#e00000"/>
+ <path xmlns="http://www.w3.org/2000/svg" d="M1464.17,1598.43L1550.79,1653.54M1464.17,1653.54L1550.79,1598.43" stroke-width="13.7795" stroke="#e00000"/>
+ <path xmlns="http://www.w3.org/2000/svg" d="M1964.17,798.425L2050.79,853.543M1964.17,853.543L2050.79,798.425" stroke-width="13.7795" stroke="#e00000"/>
+ <path xmlns="http://www.w3.org/2000/svg" d="M2064.17,398.425L2150.79,453.543M2064.17,453.543L2150.79,398.425" stroke-width="13.7795" stroke="#e00000"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector0pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector1pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector2pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector3pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector4pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector5pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector6pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector7pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector8pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector9pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector10pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector11pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector12pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector13pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector14pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector15pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector16pin" x="189.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector17pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector18pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector19pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector20pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector21pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector22pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector23pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector24pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector25pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector26pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector27pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector28pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector29pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector30pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector31pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector32pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector33pin" x="289.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector34pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector35pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector36pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector37pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector38pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector39pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector40pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector41pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector42pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector43pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector44pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector45pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector46pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector47pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector48pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector49pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector50pin" x="389.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector51pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector52pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector53pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector54pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector55pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector56pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector57pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector58pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector59pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector60pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector61pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector62pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector63pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector64pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector65pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector66pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector67pin" x="489.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector68pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector69pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector70pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector71pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector72pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector73pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector74pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector75pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector76pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector77pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector78pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector79pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector80pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector81pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector82pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector83pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector84pin" x="589.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector85pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector86pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector87pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector88pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector89pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector90pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector91pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector92pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector93pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector94pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector95pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector96pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector97pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector98pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector99pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector100pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector101pin" x="689.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector102pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector103pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector104pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector105pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector106pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector107pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector108pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector109pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector110pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector111pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector112pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector113pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector114pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector115pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector116pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector117pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector118pin" x="789.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector119pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector120pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector121pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector122pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector123pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector124pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector125pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector126pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector127pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector128pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector129pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector130pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector131pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector132pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector133pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector134pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector135pin" x="889.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector136pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector137pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector138pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector139pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector140pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector141pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector142pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector143pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector144pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector145pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector146pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector147pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector148pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector149pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector150pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector151pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector152pin" x="989.764" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector153pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector154pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector155pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector156pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector157pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector158pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector159pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector160pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector161pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector162pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector163pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector164pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector165pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector166pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector167pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector168pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector169pin" x="1089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector170pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector171pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector172pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector173pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector174pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector175pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector176pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector177pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector178pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector179pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector180pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector181pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector182pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector183pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector184pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector185pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector186pin" x="1189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector187pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector188pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector189pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector190pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector191pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector192pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector193pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector194pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector195pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector196pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector197pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector198pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector199pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector200pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector201pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector202pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector203pin" x="1289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector204pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector205pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector206pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector207pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector208pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector209pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector210pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector211pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector212pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector213pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector214pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector215pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector216pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector217pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector218pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector219pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1407.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector220pin" x="1389.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector221pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector222pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector223pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector224pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector225pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector226pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector227pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector228pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector229pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector230pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector231pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector232pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector233pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector234pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector235pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector236pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1507.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector237pin" x="1489.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector238pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector239pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector240pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector241pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector242pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector243pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector244pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector245pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector246pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector247pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector248pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector249pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector250pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector251pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector252pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector253pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1607.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector254pin" x="1589.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector255pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector256pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector257pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector258pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector259pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector260pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector261pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector262pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector263pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector264pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector265pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector266pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector267pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector268pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector269pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector270pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1707.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector271pin" x="1689.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector272pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector273pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector274pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector275pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector276pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector277pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector278pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector279pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector280pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector281pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector282pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector283pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector284pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector285pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector286pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector287pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1807.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector288pin" x="1789.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector289pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector290pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector291pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector292pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector293pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector294pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector295pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector296pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector297pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector298pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector299pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector300pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector301pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector302pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector303pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector304pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="1907.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector305pin" x="1889.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector306pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector307pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector308pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector309pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector310pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector311pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector312pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector313pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector314pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector315pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector316pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector317pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector318pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector319pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector320pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector321pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="2007.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector322pin" x="1989.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector323pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector324pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector325pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector326pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector327pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector328pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector329pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector330pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector331pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector332pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector333pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector334pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector335pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector336pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector337pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector338pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="2107.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector339pin" x="2089.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector340pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector341pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector342pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector343pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector344pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector345pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector346pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector347pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector348pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector349pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector350pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector351pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector352pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector353pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector354pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector355pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="2207.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector356pin" x="2189.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="175.984" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="158.268" fill-opacity="0.25" width="35.4331" id="connector357pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="275.984" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="258.268" fill-opacity="0.25" width="35.4331" id="connector358pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="375.984" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="358.268" fill-opacity="0.25" width="35.4331" id="connector359pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="475.984" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="458.268" fill-opacity="0.25" width="35.4331" id="connector360pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="575.984" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="558.268" fill-opacity="0.25" width="35.4331" id="connector361pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="675.984" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="658.268" fill-opacity="0.25" width="35.4331" id="connector362pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="775.984" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="758.268" fill-opacity="0.25" width="35.4331" id="connector363pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="875.984" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="858.268" fill-opacity="0.25" width="35.4331" id="connector364pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="975.984" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="958.268" fill-opacity="0.25" width="35.4331" id="connector365pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1075.98" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1058.27" fill-opacity="0.25" width="35.4331" id="connector366pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1175.98" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1158.27" fill-opacity="0.25" width="35.4331" id="connector367pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1275.98" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1258.27" fill-opacity="0.25" width="35.4331" id="connector368pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1375.98" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1358.27" fill-opacity="0.25" width="35.4331" id="connector369pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1475.98" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1458.27" fill-opacity="0.25" width="35.4331" id="connector370pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1575.98" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1558.27" fill-opacity="0.25" width="35.4331" id="connector371pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1675.98" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1658.27" fill-opacity="0.25" width="35.4331" id="connector372pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1775.98" r="21.6535" cx="2307.48" fill="#3a2a10"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="1758.27" fill-opacity="0.25" width="35.4331" id="connector373pin" x="2289.76" height="35.4331" fill="#3a2a10"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="207.48" font-size="35.4331" fill="#222222">A</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="307.48" font-size="35.4331" fill="#222222">B</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="307.48" font-size="19.685" fill="#555555">J2c1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="407.48" font-size="35.4331" fill="#222222">C</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="407.48" font-size="19.685" fill="#555555">J2c2</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="507.48" font-size="35.4331" fill="#222222">D</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="507.48" font-size="19.685" fill="#555555">J2c3</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="607.48" font-size="35.4331" fill="#222222">E</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="607.48" font-size="19.685" fill="#555555">J2c4</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="707.48" font-size="35.4331" fill="#222222">F</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="707.48" font-size="19.685" fill="#555555">J2c5</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="807.48" font-size="35.4331" fill="#222222">G</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="807.48" font-size="19.685" fill="#555555">J2c6</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="907.48" font-size="35.4331" fill="#222222">H</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="907.48" font-size="19.685" fill="#555555">J2c7</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1007.48" font-size="35.4331" fill="#222222">I</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1007.48" font-size="19.685" fill="#555555">J2c8</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1107.48" font-size="35.4331" fill="#222222">J</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1107.48" font-size="19.685" fill="#555555">J2c9</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1207.48" font-size="35.4331" fill="#222222">K</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1207.48" font-size="19.685" fill="#555555">J2c10</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1307.48" font-size="35.4331" fill="#222222">L</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1307.48" font-size="19.685" fill="#555555">J2c11</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1407.48" font-size="35.4331" fill="#222222">M</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1407.48" font-size="19.685" fill="#555555">J2c12</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1507.48" font-size="35.4331" fill="#222222">N</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1507.48" font-size="19.685" fill="#555555">J2c13</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1607.48" font-size="35.4331" fill="#222222">O</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1607.48" font-size="19.685" fill="#555555">J2c14</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1707.48" font-size="35.4331" fill="#222222">P</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1707.48" font-size="19.685" fill="#555555">J2c15</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1807.48" font-size="35.4331" fill="#222222">Q</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1807.48" font-size="19.685" fill="#555555">J2c16</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="1907.48" font-size="35.4331" fill="#222222">R</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="1907.48" font-size="19.685" fill="#555555">J2c17</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="2007.48" font-size="35.4331" fill="#222222">S</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="2007.48" font-size="19.685" fill="#555555">J2c18</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="2107.48" font-size="35.4331" fill="#222222">T</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="2107.48" font-size="19.685" fill="#555555">J2c19</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="2207.48" font-size="35.4331" fill="#222222">U</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="middle" font-family="Droid Sans" x="2207.48" font-size="19.685" fill="#555555">J2c20</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="98.4252" text-anchor="middle" font-family="Droid Sans" x="2307.48" font-size="35.4331" fill="#222222">V</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="187.795" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="287.795" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">2</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="387.795" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">3</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="487.795" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">4</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="587.795" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">5</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="687.795" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">6</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="787.795" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">7</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="887.795" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">8</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="987.795" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">9</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1087.8" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">10</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1187.8" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">11</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1287.8" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">12</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1387.8" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">13</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1487.8" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">14</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1587.8" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">15</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1687.8" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">16</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1787.8" text-anchor="end" font-family="Droid Sans" x="110.236" font-size="31.4961" fill="#222222">17</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1888.98" text-anchor="start" font-family="Droid Sans" x="157.48" font-size="35.4331" fill="#000000">Stripboard 22 strips x 17 holes (cut from the 44 x 36 stock board). COPPER side up, strips vertical, red X = knife cut.</text>
+</g>
+</g></g><g partID='10030'><g transform='translate(831.496,368.11)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector0pin" stroke="none" x="1951.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector1pin" stroke="none" x="1951.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector2pin" stroke="none" x="1851.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector3pin" stroke="none" x="1851.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector4pin" stroke="none" x="1751.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector5pin" stroke="none" x="1751.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector6pin" stroke="none" x="1651.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector7pin" stroke="none" x="1651.18" height="39.3701" fill="none"/>
+<rect y="20.8661" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="1520.87" height="100" fill="#111111"/>
+<rect y="51.1811" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector8pin" stroke="#777" x="1551.18" height="39.3701" fill="#e8e8e8"/>
+<text y="13.7795" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="1570.87" font-size="27.5591" fill="#000000">9</text>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector9pin" stroke="none" x="1551.18" height="39.3701" fill="none"/>
+<rect y="20.8661" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="1420.87" height="100" fill="#111111"/>
+<rect y="51.1811" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector10pin" stroke="#777" x="1451.18" height="39.3701" fill="#e8e8e8"/>
+<text y="13.7795" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="1470.87" font-size="27.5591" fill="#000000">11</text>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector11pin" stroke="none" x="1451.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector12pin" stroke="none" x="1351.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector13pin" stroke="none" x="1351.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector14pin" stroke="none" x="1251.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector15pin" stroke="none" x="1251.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector16pin" stroke="none" x="1151.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector17pin" stroke="none" x="1151.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector18pin" stroke="none" x="1051.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector19pin" stroke="none" x="1051.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector20pin" stroke="none" x="951.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector21pin" stroke="none" x="951.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector22pin" stroke="none" x="851.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector23pin" stroke="none" x="851.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector24pin" stroke="none" x="751.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector25pin" stroke="none" x="751.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector26pin" stroke="none" x="651.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector27pin" stroke="none" x="651.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector28pin" stroke="none" x="551.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector29pin" stroke="none" x="551.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector30pin" stroke="none" x="451.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector31pin" stroke="none" x="451.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector32pin" stroke="none" x="351.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector33pin" stroke="none" x="351.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector34pin" stroke="none" x="251.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector35pin" stroke="none" x="251.181" height="39.3701" fill="none"/>
+<rect y="20.8661" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="120.866" height="100" fill="#111111"/>
+<rect y="51.1811" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector36pin" stroke="#777" x="151.181" height="39.3701" fill="#e8e8e8"/>
+<text y="13.7795" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="170.866" font-size="27.5591" fill="#000000">37</text>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector37pin" stroke="none" x="151.181" height="39.3701" fill="none"/>
+<rect y="20.8661" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="20.8661" height="100" fill="#111111"/>
+<rect y="51.1811" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector38pin" stroke="#777" x="51.1811" height="39.3701" fill="#e8e8e8"/>
+<text y="13.7795" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="70.8661" font-size="27.5591" fill="#000000">39</text>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector39pin" stroke="none" x="51.1811" height="39.3701" fill="none"/>
+</g>
+</g></g><g partID='10040'><g transform='translate(831.496,1768.11)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector0pin" stroke="none" x="51.1811" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector1pin" stroke="none" x="51.1811" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector2pin" stroke="none" x="151.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector3pin" stroke="none" x="151.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector4pin" stroke="none" x="251.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector5pin" stroke="none" x="251.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector6pin" stroke="none" x="351.181" height="39.3701" fill="none"/>
+<rect y="20.8661" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="320.866" height="100" fill="#111111"/>
+<rect y="51.1811" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector7pin" stroke="#777" x="351.181" height="39.3701" fill="#e8e8e8"/>
+<text y="13.7795" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="370.866" font-size="27.5591" fill="#000000">8</text>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector8pin" stroke="none" x="451.181" height="39.3701" fill="none"/>
+<rect y="20.8661" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="420.866" height="100" fill="#111111"/>
+<rect y="51.1811" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector9pin" stroke="#777" x="451.181" height="39.3701" fill="#e8e8e8"/>
+<text y="13.7795" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="470.866" font-size="27.5591" fill="#000000">10</text>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector10pin" stroke="none" x="551.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector11pin" stroke="none" x="551.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector12pin" stroke="none" x="651.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector13pin" stroke="none" x="651.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector14pin" stroke="none" x="751.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector15pin" stroke="none" x="751.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector16pin" stroke="none" x="851.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector17pin" stroke="none" x="851.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector18pin" stroke="none" x="951.181" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector19pin" stroke="none" x="951.181" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector20pin" stroke="none" x="1051.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector21pin" stroke="none" x="1051.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector22pin" stroke="none" x="1151.18" height="39.3701" fill="none"/>
+<rect y="20.8661" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="1120.87" height="100" fill="#111111"/>
+<rect y="51.1811" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector23pin" stroke="#777" x="1151.18" height="39.3701" fill="#e8e8e8"/>
+<text y="13.7795" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="1170.87" font-size="27.5591" fill="#000000">24</text>
+<rect y="120.866" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="1220.87" height="100" fill="#111111"/>
+<rect y="151.181" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector24pin" stroke="#777" x="1251.18" height="39.3701" fill="#e8e8e8"/>
+<text y="251.575" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="1270.87" font-size="27.5591" fill="#000000">25</text>
+<rect y="20.8661" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="1220.87" height="100" fill="#111111"/>
+<rect y="51.1811" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector25pin" stroke="#777" x="1251.18" height="39.3701" fill="#e8e8e8"/>
+<text y="13.7795" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="1270.87" font-size="27.5591" fill="#000000">26</text>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector26pin" stroke="none" x="1351.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector27pin" stroke="none" x="1351.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector28pin" stroke="none" x="1451.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector29pin" stroke="none" x="1451.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector30pin" stroke="none" x="1551.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector31pin" stroke="none" x="1551.18" height="39.3701" fill="none"/>
+<rect y="120.866" fill-opacity="0.80" stroke-width="5.90551" width="100" xmlns="http://www.w3.org/2000/svg" stroke="#000" x="1620.87" height="100" fill="#111111"/>
+<rect y="151.181" stroke-width="3.93701" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector32pin" stroke="#777" x="1651.18" height="39.3701" fill="#e8e8e8"/>
+<text y="251.575" text-anchor="middle" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" x="1670.87" font-size="27.5591" fill="#000000">33</text>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector33pin" stroke="none" x="1651.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector34pin" stroke="none" x="1751.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector35pin" stroke="none" x="1751.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector36pin" stroke="none" x="1851.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector37pin" stroke="none" x="1851.18" height="39.3701" fill="none"/>
+<rect y="151.181" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector38pin" stroke="none" x="1951.18" height="39.3701" fill="none"/>
+<rect y="51.1811" width="39.3701" xmlns="http://www.w3.org/2000/svg" id="connector39pin" stroke="none" x="1951.18" height="39.3701" fill="none"/>
+</g>
+</g></g><g partID='10050'><g transform='translate(1247.24,615.748)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="19.685" fill-opacity="0.25" stroke-width="9.84252" width="570.866" stroke-dasharray="1.0,0.6" stroke="#0d3b66" x="19.685" height="974.409" fill="#0d3b66"/>
+ <polyline xmlns="http://www.w3.org/2000/svg" points="106.299,43.3071,240.157,78.7402,106.299,114.173,240.157,149.606,106.299,185.039,240.157,220.472,106.299,255.906,240.157,291.339,106.299,326.772" stroke-width="19.685" stroke="#b08a10" stroke-opacity="0.7" fill="none"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="433.071" text-anchor="middle" font-family="Droid Sans" x="305.118" font-size="43.3071" fill="#0d3b66">U1 ESP-01S</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="492.126" text-anchor="middle" font-family="Droid Sans" x="305.118" font-size="31.4961" fill="#0d3b66">(hangs UNDER the board,</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="531.496" text-anchor="middle" font-family="Droid Sans" x="305.118" font-size="31.4961" fill="#0d3b66">antenna up; copper-side view)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="773.228" fill-opacity="0.80" stroke-width="5.90551" width="400" stroke="#000" x="105.118" height="200" fill="#111111"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="803.543" width="39.3701" id="connector0pin" x="435.433" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="766.142" text-anchor="middle" font-family="Droid Sans" x="455.118" font-size="23.622" fill="#0d3b66">GND</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="803.543" width="39.3701" id="connector1pin" x="335.433" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="766.142" text-anchor="middle" font-family="Droid Sans" x="355.118" font-size="23.622" fill="#0d3b66">GPIO2</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="803.543" width="39.3701" id="connector2pin" x="235.433" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="766.142" text-anchor="middle" font-family="Droid Sans" x="255.118" font-size="23.622" fill="#0d3b66">GPIO0</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="803.543" width="39.3701" id="connector3pin" x="135.433" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="766.142" text-anchor="middle" font-family="Droid Sans" x="155.118" font-size="23.622" fill="#0d3b66">RXD</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="903.543" width="39.3701" id="connector4pin" x="435.433" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1001.97" text-anchor="middle" font-family="Droid Sans" x="455.118" font-size="23.622" fill="#0d3b66">TXD</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="903.543" width="39.3701" id="connector5pin" x="335.433" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1001.97" text-anchor="middle" font-family="Droid Sans" x="355.118" font-size="23.622" fill="#0d3b66">EN</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="903.543" width="39.3701" id="connector6pin" x="235.433" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1001.97" text-anchor="middle" font-family="Droid Sans" x="255.118" font-size="23.622" fill="#0d3b66">RST</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="903.543" width="39.3701" id="connector7pin" x="135.433" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1001.97" text-anchor="middle" font-family="Droid Sans" x="155.118" font-size="23.622" fill="#0d3b66">3V3</text>
+</g>
+</g></g><g partID='10060'><g transform='translate(1114.57,577.559)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <circle xmlns="http://www.w3.org/2000/svg" cy="161.417" stroke-width="5.90551" r="98.4252" stroke="#0d2a50" cx="137.795" fill="#1c3f7a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="90.5512" width="35.4331" opacity="0.85" x="181.102" height="141.732" fill="#c8c8c8"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="177.165" text-anchor="middle" font-family="Droid Sans" x="122.047" font-size="31.4961" fill="#ffffff">100-470u</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="43.3071" text-anchor="middle" font-family="Droid Sans" x="137.795" font-size="31.4961" fill="#000000">C1 (optional)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="141.732" width="39.3701" id="connector0pin" x="68.1102" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="141.732" width="39.3701" id="connector1pin" x="168.11" height="39.3701" fill="#d4af37"/>
+</g>
+</g></g><g partID='10070'><g transform='translate(1114.57,977.559)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="82.6772" stroke-width="5.90551" width="173.228" stroke="#8a5a10" x="51.1811" rx="47.2441" height="157.48" fill="#d98a1e"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="177.165" text-anchor="middle" font-family="Droid Sans" x="196.85" font-size="31.4961" fill="#000000">100 nF</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="62.9921" text-anchor="middle" font-family="Droid Sans" x="137.795" font-size="31.4961" fill="#000000">C2 (optional)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="141.732" width="39.3701" id="connector0pin" x="68.1102" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="141.732" width="39.3701" id="connector1pin" x="168.11" height="39.3701" fill="#d4af37"/>
+</g>
+</g></g><g partID='10080'><g transform='translate(2484.25,461.811)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="127.165" fill-opacity="0.85" width="400" x="68.1102" height="100" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="157.48" width="39.3701" id="connector0pin" x="398.425" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="110.236" text-anchor="middle" font-family="Droid Sans" x="418.11" font-size="29.5276" fill="#000000">VCC5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="157.48" width="39.3701" id="connector1pin" x="298.425" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="110.236" text-anchor="middle" font-family="Droid Sans" x="318.11" font-size="29.5276" fill="#000000">GND</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="157.48" width="39.3701" id="connector2pin" x="198.425" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="110.236" text-anchor="middle" font-family="Droid Sans" x="218.11" font-size="29.5276" fill="#000000">DO</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="157.48" width="39.3701" id="connector3pin" x="98.4252" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="110.236" text-anchor="middle" font-family="Droid Sans" x="118.11" font-size="29.5276" fill="#000000">AO</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="318.898" text-anchor="start" font-family="Droid Sans" x="68.1102" font-size="31.4961" fill="#000000">J3 MQ (pin 1 at the right)</text>
+</g>
+</g></g><g partID='10090'><g transform='translate(2684.25,561.811)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="127.165" fill-opacity="0.85" width="200" x="68.1102" height="100" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="157.48" width="39.3701" id="connector0pin" x="198.425" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="110.236" text-anchor="middle" font-family="Droid Sans" x="218.11" font-size="29.5276" fill="#000000">+5V</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="157.48" width="39.3701" id="connector1pin" x="98.4252" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="110.236" text-anchor="middle" font-family="Droid Sans" x="118.11" font-size="29.5276" fill="#000000">GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="318.898" text-anchor="start" font-family="Droid Sans" x="68.1102" font-size="31.4961" fill="#000000">J4 5V_IN (pin 1 at the right)</text>
+</g>
+</g></g><g partID='10100'><g transform='translate(2503.94,852.756)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="112.205" stroke-width="5.90551" width="94.4882" stroke="#8a7440" x="51.1811" rx="31.4961" height="248.031" fill="#d9c29a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="157.48" width="94.4882" x="51.1811" height="19.685" fill="#8b4513"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="196.85" width="94.4882" x="51.1811" height="19.685" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="236.22" width="94.4882" x="51.1811" height="19.685" fill="#d98a1e"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="86.2205" width="11.811" x="92.5197" height="300" fill="#c8c8c8"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="248.031" text-anchor="start" font-family="Droid Sans" x="192.913" font-size="35.4331" fill="#000000">R1 10k</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="66.5354" width="39.3701" id="connector0pin" x="78.7402" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="366.535" width="39.3701" id="connector1pin" x="78.7402" height="39.3701" fill="#d4af37"/>
+</g>
+</g></g><g partID='10110'><g transform='translate(2416.14,1440.55)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="51.1811" stroke-width="5.90551" width="248.031" stroke="#8a7440" x="112.205" rx="31.4961" height="94.4882" fill="#d9c29a"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="51.1811" width="19.685" x="157.48" height="94.4882" fill="#c01818"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="51.1811" width="19.685" x="196.85" height="94.4882" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="51.1811" width="19.685" x="236.22" height="94.4882" fill="#d98a1e"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="92.5197" width="300" x="86.2205" height="11.811" fill="#c8c8c8"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="27.5591" text-anchor="middle" font-family="Droid Sans" x="236.22" font-size="35.4331" fill="#000000">R2 20k</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="78.7402" width="39.3701" id="connector0pin" x="66.5354" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="78.7402" width="39.3701" id="connector1pin" x="366.535" height="39.3701" fill="#d4af37"/>
+</g>
+</g></g><g partID='10120'><g transform='translate(2614.57,1530.31)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="39.3701" stroke-width="5.90551" width="173.228" stroke="#8a5a10" x="51.1811" rx="47.2441" height="157.48" fill="#d98a1e"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="129.921" text-anchor="middle" font-family="Droid Sans" x="137.795" font-size="31.4961" fill="#000000">100 nF</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="35.4331" text-anchor="middle" font-family="Droid Sans" x="137.795" font-size="35.4331" fill="#000000">C3</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="188.976" width="39.3701" id="connector0pin" x="68.1102" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="188.976" width="39.3701" id="connector1pin" x="168.11" height="39.3701" fill="#d4af37"/>
+</g>
+</g></g><g partID='10130'><g transform='translate(3897.64,0)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" y="0" stroke-width="11.811" width="1338.58" stroke="#0c2a52" x="78.7402" rx="39.3701" height="787.402" fill="#1b4a8c"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="393.701" stroke-width="15.748" r="295.276" stroke="#707070" cx="826.772" fill="#b8b8b8"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="393.701" stroke-width="11.811" r="220.472" stroke="#606060" cx="826.772" fill="#8d8d8d"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="393.701" r="47.2441" cx="826.772" fill="#d8d8d8"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="137.795" r="47.2441" cx="1200.79" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="570.866" stroke-width="7.87402" width="236.22" stroke="#0c2a52" x="1023.62" height="157.48" fill="#3f78c4"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="755.906" text-anchor="middle" font-family="Droid Sans" x="826.772" font-size="35.4331" fill="#ffffff">MQ-2 gas sensor module (generic)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="125.984" width="86.6142" x="0" height="418.11" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" y="465.354" width="39.3701" id="connector0pin" x="19.685" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="496.85" text-anchor="start" font-family="Droid Sans" x="165.354" font-size="35.4331" fill="#ffffff">VCC</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="365.354" width="39.3701" id="connector1pin" x="19.685" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="396.85" text-anchor="start" font-family="Droid Sans" x="165.354" font-size="35.4331" fill="#ffffff">GND</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="265.354" width="39.3701" id="connector2pin" x="19.685" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="296.85" text-anchor="start" font-family="Droid Sans" x="165.354" font-size="35.4331" fill="#ffffff">DO</text>
+ <rect xmlns="http://www.w3.org/2000/svg" y="165.354" width="39.3701" id="connector3pin" x="19.685" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="196.85" text-anchor="start" font-family="Droid Sans" x="165.354" font-size="35.4331" fill="#ffffff">AO</text>
+</g>
+</g></g><g partID='10160'><line stroke-linecap='round' stroke='#8c0000' x1='1402.36' y1='2038.98' x2='1202.36' y2='2038.98' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='1402.36' y1='2038.98' x2='1202.36' y2='2038.98' stroke-width='14' /></g><g partID='10170'><line stroke-linecap='round' stroke='#8c0000' x1='1602.36' y1='1638.98' x2='1402.36' y2='1638.98' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='1602.36' y1='1638.98' x2='1402.36' y2='1638.98' stroke-width='14' /></g><g partID='10180'><line stroke-linecap='round' stroke='#ad6a38' x1='1502.36' y1='1738.98' x2='2002.36' y2='1738.98' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='1502.36' y1='1738.98' x2='2002.36' y2='1738.98' stroke-width='14' /></g><g partID='10190'><line stroke-linecap='round' stroke='#00a527' x1='1702.36' y1='2038.98' x2='2102.36' y2='2038.98' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#25cc35' x1='1702.36' y1='2038.98' x2='2102.36' y2='2038.98' stroke-width='14' /></g><g partID='10200'><line stroke-linecap='round' stroke='#e6c800' x1='1402.36' y1='1338.98' x2='2102.36' y2='1338.98' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#e6c800' x1='1402.36' y1='1338.98' x2='2102.36' y2='1338.98' stroke-width='14' /></g><g partID='10210'><line stroke-linecap='round' stroke='#000000' x1='1302.36' y1='938.976' x2='1702.36' y2='938.976' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#404040' x1='1302.36' y1='938.976' x2='1702.36' y2='938.976' stroke-width='14' /></g><g partID='10220'><line stroke-linecap='round' stroke='#000000' x1='1702.36' y1='838.976' x2='2802.36' y2='838.976' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#404040' x1='1702.36' y1='838.976' x2='2802.36' y2='838.976' stroke-width='14' /></g><g partID='10230'><line stroke-linecap='round' stroke='#2a6fdb' x1='2602.36' y1='1838.98' x2='2502.36' y2='1838.98' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='2602.36' y1='1838.98' x2='2502.36' y2='1838.98' stroke-width='14' /></g><g partID='10240'><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='1438.98' x2='2602.36' y2='1438.98' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='1438.98' x2='2602.36' y2='1438.98' stroke-width='14' /></g><g partID='10250'><line stroke-linecap='round' stroke='#8c0000' x1='3546.46' y1='421.26' x2='3546.46' y2='854.331' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='3546.46' y1='421.26' x2='3546.46' y2='854.331' stroke-width='14' /></g><g partID='10260'><line stroke-linecap='round' stroke='#8c0000' x1='3546.46' y1='854.33' x2='3040.16' y2='854.33' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='3546.46' y1='854.33' x2='3040.16' y2='854.33' stroke-width='14' /></g><g partID='10270'><line stroke-linecap='round' stroke='#8c0000' x1='3040.16' y1='854.33' x2='3040.16' y2='738.976' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='3040.16' y1='854.33' x2='3040.16' y2='738.976' stroke-width='14' /></g><g partID='10280'><line stroke-linecap='round' stroke='#8c0000' x1='3040.16' y1='738.976' x2='2902.36' y2='738.976' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='3040.16' y1='738.976' x2='2902.36' y2='738.976' stroke-width='14' /></g><g partID='10290'><line stroke-linecap='round' stroke='#8c0000' x1='2902.36' y1='638.976' x2='2902.36' y2='485.039' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='2902.36' y1='638.976' x2='2902.36' y2='485.039' stroke-width='14' /></g><g partID='10300'><line stroke-linecap='round' stroke='#8c0000' x1='2902.36' y1='485.039' x2='3937.01' y2='485.039' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='2902.36' y1='485.039' x2='3937.01' y2='485.039' stroke-width='14' /></g><g partID='10310'><line stroke-linecap='round' stroke='#000000' x1='2802.36' y1='638.976' x2='2802.36' y2='385.039' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#404040' x1='2802.36' y1='638.976' x2='2802.36' y2='385.039' stroke-width='14' /></g><g partID='10320'><line stroke-linecap='round' stroke='#000000' x1='2802.36' y1='385.039' x2='3937.01' y2='385.039' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#404040' x1='2802.36' y1='385.039' x2='3937.01' y2='385.039' stroke-width='14' /></g><g partID='10330'><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='638.976' x2='2702.36' y2='285.039' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='638.976' x2='2702.36' y2='285.039' stroke-width='14' /></g><g partID='10340'><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='285.039' x2='3937.01' y2='285.039' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='285.039' x2='3937.01' y2='285.039' stroke-width='14' /></g><g partID='10350'><line stroke-linecap='round' stroke='#00a527' x1='2602.36' y1='638.976' x2='2602.36' y2='185.039' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#25cc35' x1='2602.36' y1='638.976' x2='2602.36' y2='185.039' stroke-width='14' /></g><g partID='10360'><line stroke-linecap='round' stroke='#00a527' x1='2602.36' y1='185.039' x2='3937.01' y2='185.039' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#25cc35' x1='2602.36' y1='185.039' x2='3937.01' y2='185.039' stroke-width='14' /></g></svg>
