@@ -55,6 +55,8 @@ build steps, continuity checks).
 
 ### Optional light sensor TSL2591 (Adafruit breakout, I2C 0x29)
 
+**Jumper-wire test (no stripboard, no capacitor):** FPB-RX140 + ESP-01S + TSL2591 with Dupont wires only, wire table and Fritzing diagram in `hw_design/README.md` (section "Jumper-wire version") and `hw_design/wiring/images/`.
+
 The I2C pins are taken from the **male breakout header J1** (silkscreen labels P17 and P16, about the 9th column counted
 from the LEFT end of J1; J1 pin 1 = square pad at the right end of the outer row; each silkscreen label sits between two
 pins, so verify with a multimeter in continuity mode) with **female-female** Dupont wires. Power comes from the Arduino

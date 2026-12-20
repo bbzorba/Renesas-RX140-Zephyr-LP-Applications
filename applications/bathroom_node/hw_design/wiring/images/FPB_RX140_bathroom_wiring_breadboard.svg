@@ -1,0 +1,1186 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<!-- Created with Fritzing (http://www.fritzing.org/) -->
+<svg xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' version='1.2' baseProfile='tiny' x='0in' y='0in' width='9.76308in' height='4.02249in' viewBox='0 0 9763.08 4022.49' >
+<g partID='10010'><g transform='translate(3857.56,2665.8)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="5881.89" y="11.811" x="11.811" stroke="#555555" rx="39.3701" fill-opacity="0.9" height="1275.59" stroke-width="9.84252" fill="#ffffff"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="141.732" text-anchor="start" x="78.7402" font-weight="bold" font-size="86.6142" font-family="Droid Sans" fill="#000000">Bathroom node: FPB-RX140 + ESP-01S + TSL2591, Dupont jumper wires only</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="275.591" y="232.283" x="78.7402" stroke="#000000" rx="15.748" height="51.1811" stroke-width="4.72441" fill="#cc1414"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="275.591" text-anchor="start" x="433.071" font-size="61.0236" font-family="Droid Sans" fill="#000000">3V3: FPB J2 pin 8 (VCC) -> ESP-01S 3V3 (female-female)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="275.591" y="330.709" x="78.7402" stroke="#000000" rx="15.748" height="51.1811" stroke-width="4.72441" fill="#303030"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="374.016" text-anchor="start" x="433.071" font-size="61.0236" font-family="Droid Sans" fill="#000000">GND: FPB J2 pin 10 (GND) -> ESP-01S GND (female-female)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="275.591" y="429.134" x="78.7402" stroke="#000000" rx="15.748" height="51.1811" stroke-width="4.72441" fill="#ef6100"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="472.441" text-anchor="start" x="433.071" font-size="61.0236" font-family="Droid Sans" fill="#000000">UART: FPB J2 pin 26 (PD0 TXD6) -> ESP-01S RXD</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="275.591" y="527.559" x="78.7402" stroke="#000000" rx="15.748" height="51.1811" stroke-width="4.72441" fill="#2a6fdb"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="570.866" text-anchor="start" x="433.071" font-size="61.0236" font-family="Droid Sans" fill="#000000">UART: ESP-01S TXD -> FPB J2 pin 25 (PD1 RXD6)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="275.591" y="625.984" x="78.7402" stroke="#000000" rx="15.748" height="51.1811" stroke-width="4.72441" fill="#9a9a9a"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="669.291" text-anchor="start" x="433.071" font-size="61.0236" font-family="Droid Sans" fill="#000000">Reset (optional): FPB J2 pin 24 (PD2) -> ESP-01S RST</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="275.591" y="724.409" x="78.7402" stroke="#000000" rx="15.748" height="51.1811" stroke-width="4.72441" fill="#ffe24d"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="767.717" text-anchor="start" x="433.071" font-size="61.0236" font-family="Droid Sans" fill="#000000">I2C SDA: FPB J1 pin 23 (P17) -> TSL2591 SDA</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="275.591" y="822.835" x="78.7402" stroke="#000000" rx="15.748" height="51.1811" stroke-width="4.72441" fill="#47cc79"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="866.142" text-anchor="start" x="433.071" font-size="61.0236" font-family="Droid Sans" fill="#000000">I2C SCL: FPB J1 pin 24 (P16) -> TSL2591 SCL</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="275.591" y="921.26" x="78.7402" stroke="#000000" rx="15.748" height="51.1811" stroke-width="4.72441" fill="#cc1414"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="964.567" text-anchor="start" x="433.071" font-size="61.0236" font-family="Droid Sans" fill="#000000">TSL2591 VIN -> Arduino J9-4 (3.3 V), male-to-female wire</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="275.591" y="1019.69" x="78.7402" stroke="#000000" rx="15.748" height="51.1811" stroke-width="4.72441" fill="#303030"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1062.99" text-anchor="start" x="433.071" font-size="61.0236" font-family="Droid Sans" fill="#000000">TSL2591 GND -> Arduino J9-6 (GND), male-to-female wire</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="275.591" text-anchor="start" x="3385.83" font-size="57.0866" font-family="Droid Sans" fill="#7a1010">J1 P16/P17 pins inferred: check P17 beeps to Arduino J10-9 (SDA), P16 to J10-10 (SCL)</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="409.449" text-anchor="start" x="3385.83" font-size="57.0866" font-family="Droid Sans" fill="#7a1010">No capacitor needed for the test; if the ESP-01S keeps resetting, add 100-470 uF across its 3V3/GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="543.307" text-anchor="start" x="3385.83" font-size="57.0866" font-family="Droid Sans" fill="#7a1010">ESP-01S EN, GPIO0, GPIO2: not connected (on-board pull-ups). TSL2591 3Vo, INT: not connected.</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="677.165" text-anchor="start" x="3385.83" font-size="57.0866" font-family="Droid Sans" fill="#7a1010">J2 pins 8/10/24/25/26 and J9 pin order are inferred: verify by continuity before powering.</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="811.024" text-anchor="start" x="3385.83" font-size="57.0866" font-family="Droid Sans" fill="#7a1010">J9 = Arduino power header (female): pin 1 NC at the left, pin 4 = 3V3, pin 6 = GND (order inferred, check the silkscreen).</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="944.882" text-anchor="start" x="3385.83" font-size="57.0866" font-family="Droid Sans" fill="#7a1010">Power the board off while wiring. 3.3 V only (never 5 V on the ESP-01S or the TSL2591 pins).</text>
+</g>
+</g></g><g partID='10020'><g transform='translate(1810.32,224.85)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="3740.16" y="0" x="0" stroke="#0c2a52" rx="59.0551" height="2165.35" stroke-width="11.811" fill="#1b4a8c"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="968.504" y="82.6772" x="763.78" height="100" fill="#101010"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="65.748" text-anchor="middle" x="1248.03" font-size="43.3071" font-family="Droid Sans" fill="#ffd0d0">J10 (Arduino, NOT used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="807.087" y="82.6772" x="1830.71" height="100" fill="#101010"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="65.748" text-anchor="middle" x="2234.25" font-size="43.3071" font-family="Droid Sans" fill="#ffd0d0">J12 (Arduino, NOT used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="800" y="1982.68" x="1172.05" height="100" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="2012.99" x="1202.36" height="39.3701" fill="#4a4a4a"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1964.57" text-anchor="middle" x="1222.05" font-size="29.5276" font-family="Droid Sans" fill="#cfd8e8">NC</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1929.13" text-anchor="middle" x="1222.05" font-size="27.5591" font-family="Droid Sans" fill="#ffffff">1</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="2012.99" x="1302.36" height="39.3701" fill="#4a4a4a"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1964.57" text-anchor="middle" x="1322.05" font-size="29.5276" font-family="Droid Sans" fill="#cfd8e8">IOR</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1929.13" text-anchor="middle" x="1322.05" font-size="27.5591" font-family="Droid Sans" fill="#ffffff">2</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="2012.99" x="1402.36" height="39.3701" fill="#4a4a4a"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1964.57" text-anchor="middle" x="1422.05" font-size="29.5276" font-family="Droid Sans" fill="#cfd8e8">RST</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1929.13" text-anchor="middle" x="1422.05" font-size="27.5591" font-family="Droid Sans" fill="#ffffff">3</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="2012.99" x="1502.36" id="connector81pin" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1964.57" text-anchor="middle" x="1522.05" font-size="29.5276" font-family="Droid Sans" fill="#ffe680">3V3</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1929.13" text-anchor="middle" x="1522.05" font-size="27.5591" font-family="Droid Sans" fill="#ffffff">4</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="2012.99" x="1602.36" height="39.3701" fill="#4a4a4a"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1964.57" text-anchor="middle" x="1622.05" font-size="29.5276" font-family="Droid Sans" fill="#cfd8e8">5V</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1929.13" text-anchor="middle" x="1622.05" font-size="27.5591" font-family="Droid Sans" fill="#ffffff">5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="2012.99" x="1702.36" id="connector82pin" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1964.57" text-anchor="middle" x="1722.05" font-size="29.5276" font-family="Droid Sans" fill="#ffe680">GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1929.13" text-anchor="middle" x="1722.05" font-size="27.5591" font-family="Droid Sans" fill="#ffffff">6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="2012.99" x="1802.36" height="39.3701" fill="#4a4a4a"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1964.57" text-anchor="middle" x="1822.05" font-size="29.5276" font-family="Droid Sans" fill="#cfd8e8">GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1929.13" text-anchor="middle" x="1822.05" font-size="27.5591" font-family="Droid Sans" fill="#ffffff">7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="2012.99" x="1902.36" height="39.3701" fill="#4a4a4a"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1964.57" text-anchor="middle" x="1922.05" font-size="29.5276" font-family="Droid Sans" fill="#cfd8e8">VIN</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1929.13" text-anchor="middle" x="1922.05" font-size="27.5591" font-family="Droid Sans" fill="#ffffff">8</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="2066.93" text-anchor="end" x="1159.06" font-size="51.1811" font-family="Droid Sans" fill="#ffd0d0">J9</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="511.811" y="1982.68" x="2125.98" height="100" fill="#101010"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="2186.22" text-anchor="middle" x="2381.89" font-size="43.3071" font-family="Droid Sans" fill="#ffd0d0">J11 (Arduino, NOT used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="669.291" y="748.031" x="1496.06" stroke="#444" rx="39.3701" height="669.291" stroke-width="7.87402" fill="#1a1a1a"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1110.24" text-anchor="middle" x="1830.71" font-size="86.6142" font-family="Droid Sans" fill="#dddddd">RX140</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1062.99" text-anchor="start" x="551.181" font-size="94.4882" font-family="Droid Sans" fill="#ffffff">FPB-RX140 v1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1157.48" text-anchor="start" x="551.181" font-size="47.2441" font-family="Droid Sans" fill="#cfd8e8">(approximate drawing)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="334.646" y="925.197" x="3405.51" stroke="#707070" height="275.591" stroke-width="7.87402" fill="#b0b0b0"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="897.638" text-anchor="start" x="3464.57" font-size="47.2441" font-family="Droid Sans" fill="#ffffff">DEBUG1 USB</text>
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#0c2a52" cx="3484.25" r="86.6142" cy="1456.69" stroke-width="11.811" fill="#3f78c4"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1476.38" text-anchor="end" x="3366.14" font-size="43.3071" font-family="Droid Sans" fill="#ffffff">S1</text>
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#0c2a52" cx="3484.25" r="86.6142" cy="1811.02" stroke-width="11.811" fill="#3f78c4"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1830.71" text-anchor="end" x="3366.14" font-size="43.3071" font-family="Droid Sans" fill="#ffffff">RESET S2</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="47.2441" y="291.339" x="3322.83" height="47.2441" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="47.2441" y="291.339" x="3422.83" height="47.2441" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="47.2441" y="291.339" x="3522.83" height="47.2441" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="220.472" y="267.717" x="3291.34" stroke="#f2c600" rx="11.811" height="94.4882" stroke-width="9.84252" fill="#202020"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="295.276" x="3526.77" id="connector80pin" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="393.701" text-anchor="middle" x="3546.46" font-size="35.4331" font-family="Droid Sans" fill="#ff9090">5 V</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="236.22" text-anchor="start" x="3291.34" font-size="55.1181" font-family="Droid Sans" fill="#ffffff">J7</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="433.071" text-anchor="start" x="3291.34" font-size="39.3701" font-family="Droid Sans" fill="#ffe680">shunt on 1-2 = 3.3 V</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="322.835" y="57.874" x="0" stroke="#000" height="649.606" stroke-width="7.87402" fill="#141414"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="152.362" text-anchor="start" x="393.701" font-size="47.2441" font-family="Droid Sans" fill="#ffffff">J14 PMOD2 (not used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="322.835" y="1457.87" x="0" stroke="#000" height="649.606" stroke-width="7.87402" fill="#141414"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1552.36" text-anchor="start" x="393.701" font-size="47.2441" font-family="Droid Sans" fill="#ffffff">J13 PMOD1 (not used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="2010.24" y="277.559" x="847.244" stroke="#000" height="210.236" stroke-width="7.87402" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="2010.24" y="1677.56" x="847.244" stroke="#000" height="210.236" stroke-width="7.87402" fill="#101010"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="2782.68" id="connector0pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="2782.68" id="connector1pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="2682.68" id="connector2pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="2682.68" id="connector3pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="2582.68" id="connector4pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="2582.68" id="connector5pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="2482.68" id="connector6pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="2482.68" id="connector7pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="2382.68" id="connector8pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="2382.68" id="connector9pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="2282.68" id="connector10pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="2282.68" id="connector11pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="2182.68" id="connector12pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="2182.68" id="connector13pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="2082.68" id="connector14pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="2082.68" id="connector15pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1982.68" id="connector16pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1982.68" id="connector17pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1882.68" id="connector18pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1882.68" id="connector19pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1782.68" id="connector20pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1782.68" id="connector21pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1682.68" id="connector22pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1682.68" id="connector23pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1582.68" id="connector24pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1582.68" id="connector25pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1482.68" id="connector26pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1482.68" id="connector27pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1382.68" id="connector28pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1382.68" id="connector29pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1282.68" id="connector30pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1282.68" id="connector31pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1182.68" id="connector32pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1182.68" id="connector33pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="1082.68" id="connector34pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="1082.68" id="connector35pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="982.677" id="connector36pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="982.677" id="connector37pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="312.992" x="882.677" id="connector38pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="412.992" x="882.677" id="connector39pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="882.677" id="connector40pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="882.677" id="connector41pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="982.677" id="connector42pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="982.677" id="connector43pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1082.68" id="connector44pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1082.68" id="connector45pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1182.68" id="connector46pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1182.68" id="connector47pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1282.68" id="connector48pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1282.68" id="connector49pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1382.68" id="connector50pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1382.68" id="connector51pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1482.68" id="connector52pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1482.68" id="connector53pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1582.68" id="connector54pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1582.68" id="connector55pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1682.68" id="connector56pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1682.68" id="connector57pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1782.68" id="connector58pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1782.68" id="connector59pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1882.68" id="connector60pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1882.68" id="connector61pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="1982.68" id="connector62pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="1982.68" id="connector63pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="2082.68" id="connector64pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="2082.68" id="connector65pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="2182.68" id="connector66pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="2182.68" id="connector67pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="2282.68" id="connector68pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="2282.68" id="connector69pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="2382.68" id="connector70pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="2382.68" id="connector71pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="2482.68" id="connector72pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="2482.68" id="connector73pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="2582.68" id="connector74pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="2582.68" id="connector75pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="2682.68" id="connector76pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="2682.68" id="connector77pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1812.99" x="2782.68" id="connector78pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="1712.99" x="2782.68" id="connector79pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="66.9291" y="299.213" x="2768.9" stroke="#ffffff" height="66.9291" stroke-width="9.84252" fill="none"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="265.748" text-anchor="middle" x="2865.35" font-size="43.3071" font-family="Droid Sans" fill="#ffffff">J1 pin 1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="574.803" text-anchor="middle" x="1722.05" font-size="43.3071" font-family="Droid Sans" fill="#ffe680">J1 pin 23 = P17 SDA (outer row), pin 24 = P16 SCL (inner row)</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="637.795" text-anchor="middle" x="1722.05" font-size="51.1811" font-family="Droid Sans" fill="#ffffff">J1 (2x20 male)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="66.9291" y="1799.21" x="868.898" stroke="#ffffff" height="66.9291" stroke-width="9.84252" fill="none"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="1950.79" text-anchor="start" x="862.992" font-size="43.3071" font-family="Droid Sans" fill="#ffffff">J2 pin 1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1610.24" text-anchor="middle" x="1852.36" font-size="51.1811" font-family="Droid Sans" fill="#ffffff">J2 (2x20 male)</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1677.56" text-anchor="middle" x="1202.36" font-size="35.4331" font-family="Droid Sans" fill="#ffe680">VCC</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1677.56" text-anchor="middle" x="1302.36" font-size="35.4331" font-family="Droid Sans" fill="#ffe680">GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1677.56" text-anchor="middle" x="2002.36" font-size="35.4331" font-family="Droid Sans" fill="#ffe680">PD2</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1923.23" text-anchor="middle" x="2102.36" font-size="35.4331" font-family="Droid Sans" fill="#ffe680">PD1</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="1677.56" text-anchor="middle" x="2102.36" font-size="35.4331" font-family="Droid Sans" fill="#ffe680">PD0</text>
+</g>
+</g></g><g partID='10030'><g transform='translate(2806.78,2880.76)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" width="570.866" y="39.3701" x="49.2126" stroke="#0c2a52" rx="23.622" height="1023.62" stroke-width="9.84252" fill="#1b4a8c"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="385.827" y="433.071" x="141.732" stroke="#7a7d85" rx="15.748" height="275.591" stroke-width="7.87402" fill="#b9bcc2"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="559.055" text-anchor="middle" x="334.646" font-size="47.2441" font-family="Droid Sans" fill="#333333">ESP8266</text>
+ <polyline xmlns="http://www.w3.org/2000/svg" stroke="#e8c15a" stroke-width="19.685" points="118.11,779.528,236.22,779.528,236.22,826.772,118.11,826.772,118.11,874.016,236.22,874.016,236.22,921.26,118.11,921.26,118.11,968.504,551.181,968.504" fill="none"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="850.394" text-anchor="end" x="570.866" font-size="35.4331" font-family="Droid Sans" fill="#cfd8e8">antenna</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="653.543" text-anchor="middle" x="334.646" font-size="51.1811" font-family="Droid Sans" fill="#ffffff">ESP-01S</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="400" y="50" x="134.646" height="200" fill="#161616"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="80.315" x="164.961" id="connector7pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="80.315" x="264.961" id="connector6pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="80.315" x="364.961" id="connector5pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="80.315" x="464.961" id="connector4pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="180.315" x="164.961" id="connector3pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="180.315" x="264.961" id="connector2pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="180.315" x="364.961" id="connector1pin" height="39.3701" fill="#d4af37"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="39.3701" y="180.315" x="464.961" id="connector0pin" height="39.3701" fill="#d4af37"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="307.087" text-anchor="start" x="57.0866" font-size="24.4094" font-family="Droid Sans" fill="#ffe680">1st</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="362.205" text-anchor="start" x="57.0866" font-size="24.4094" font-family="Droid Sans" fill="#a8e0ff">2nd</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="307.087" text-anchor="middle" x="204.331" font-size="31.4961" font-family="Droid Sans" fill="#ffe680">3V3</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="307.087" text-anchor="middle" x="304.331" font-size="31.4961" font-family="Droid Sans" fill="#ffe680">RST</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="307.087" text-anchor="middle" x="404.331" font-size="31.4961" font-family="Droid Sans" fill="#ffe680">EN</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="307.087" text-anchor="middle" x="504.331" font-size="31.4961" font-family="Droid Sans" fill="#ffe680">TXD</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="362.205" text-anchor="middle" x="204.331" font-size="31.4961" font-family="Droid Sans" fill="#a8e0ff">RXD</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="362.205" text-anchor="middle" x="304.331" font-size="31.4961" font-family="Droid Sans" fill="#a8e0ff">GPIO0</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="362.205" text-anchor="middle" x="404.331" font-size="31.4961" font-family="Droid Sans" fill="#a8e0ff">GPIO2</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="362.205" text-anchor="middle" x="504.331" font-size="31.4961" font-family="Droid Sans" fill="#a8e0ff">GND</text>
+</g>
+</g></g><g partID='10040'><g transform='translate(0,1010.68)' ><g  id="breadboard">
+ <desc >
+  <referenceFile >stemmaqt_shift_breadboard.svg</referenceFile>
+ </desc>
+ <desc >Fritzing breadboard generated by brd2svg</desc>
+ <g >
+  <g  id="icon" gorn="0.2.0">
+   <path  d="M36.6973,100c0,-55.2278,44.7709,-100,100,-100c0,0,0,0,0,0l800.001,0c55.2278,0,100,44.7722,100,100l0,500c0,55.2278,-44.7709,100,-100,100l-800.001,0c-55.2292,0,-100,-44.7708,-100,-100c0,0,0,0,0,0L36.6973,100M267.013,600c0,10.8722,8.8139,19.6847,19.6847,19.6847c10.8722,0,19.6847,-8.81389,19.6847,-19.6847s-8.8139,-19.6847,-19.6847,-19.6847C275.827,580.315,267.013,589.128,267.013,600zM367.013,600c0,10.8722,8.8139,19.6847,19.6847,19.6847c10.8722,0,19.6847,-8.81389,19.6847,-19.6847s-8.8139,-19.6847,-19.6847,-19.6847C375.827,580.315,367.013,589.128,367.013,600zM467.013,600c0,10.8722,8.8139,19.6847,19.6847,19.6847s19.6847,-8.81389,19.6847,-19.6847s-8.8139,-19.6847,-19.6847,-19.6847C475.827,580.315,467.013,589.128,467.013,600zM567.013,600c0,10.8722,8.8139,19.6847,19.6847,19.6847s19.6847,-8.81389,19.6847,-19.6847s-8.8139,-19.6847,-19.6847,-19.6847S567.013,589.128,567.013,600zM667.013,600c0,10.8722,8.8139,19.6847,19.6847,19.6847c10.8722,0,19.6847,-8.81389,19.6847,-19.6847s-8.8139,-19.6847,-19.6847,-19.6847S667.013,589.128,667.013,600zM767.013,600c0,10.8722,8.8139,19.6847,19.6847,19.6847c10.8722,0,19.6847,-8.81389,19.6847,-19.6847s-8.8139,-19.6847,-19.6847,-19.6847S767.013,589.128,767.013,600zM87.4848,100c-0.0458334,27.1792,21.95,49.25,49.1292,49.2958s49.25,-21.95,49.2959,-49.1292c0,-0.0555556,0,-0.111111,0,-0.166667c0.0458334,-27.1792,-21.95,-49.25,-49.1306,-49.2958c-27.1792,-0.0458333,-49.25,21.95,-49.2959,49.1306C87.4848,99.8903,87.4848,99.9444,87.4848,100zM887.485,100c-0.0472223,27.1792,21.9472,49.2514,49.1264,49.2986s49.2514,-21.9472,49.2986,-49.1264c0,-0.0569444,0,-0.115278,0,-0.172222c0.0472223,-27.1792,-21.9472,-49.2514,-49.1264,-49.2986c-27.1792,-0.0472222,-49.2514,21.9472,-49.2986,49.1264C887.485,99.8847,887.485,99.9417,887.485,100zM87.4848,600c-0.0458334,27.1792,21.95,49.25,49.1292,49.2958c27.1792,0.0458333,49.25,-21.95,49.2959,-49.1292c0,-0.0555556,0,-0.111111,0,-0.166667c0.0458334,-27.1792,-21.95,-49.25,-49.1306,-49.2958s-49.25,21.95,-49.2959,49.1306C87.4848,599.89,87.4848,599.944,87.4848,600zM887.485,600c-0.0472223,27.1792,21.9472,49.2514,49.1264,49.2986s49.2514,-21.9472,49.2986,-49.1264c0,-0.0583333,0,-0.115278,0,-0.173611c0.0472223,-27.1792,-21.9472,-49.2514,-49.1264,-49.2986c-27.1792,-0.0472222,-49.2514,21.9472,-49.2986,49.1264C887.485,599.885,887.485,599.943,887.485,600z"/>
+   <g >
+    <g >
+     <g transform="matrix(1, 0, 0, 1, 236.377, 688.2)">
+      <g >
+       <g >
+        <text  font-size="37.12" font-family="'OCRA'" fill="#FFFFFF">VIN</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g transform="matrix(1, 0, 0, 1, 336.377, 558.2)">
+      <g >
+       <g >
+        <text  font-size="37.12" font-family="'OCRA'" fill="#FFFFFF">3Vo</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g transform="matrix(1, 0, 0, 1, 436.377, 688.2)">
+      <g >
+       <g >
+        <text  font-size="37.12" font-family="'OCRA'" fill="#FFFFFF">GND</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g transform="matrix(1, 0, 0, 1, 536.377, 558.2)">
+      <g >
+       <g >
+        <text  font-size="37.12" font-family="'OCRA'" fill="#FFFFFF">SCL</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g transform="matrix(1, 0, 0, 1, 641.377, 688.2)">
+      <g >
+       <g >
+        <text  font-size="37.12" font-family="'OCRA'" fill="#FFFFFF">SDA</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g transform="matrix(1, 0, 0, 1, 736.377, 558.2)">
+      <g >
+       <g >
+        <text  font-size="37.12" font-family="'OCRA'" fill="#FFFFFF">INT</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g transform="matrix(1, 0, 0, 1, 386.448, 88.6403)">
+      <g >
+       <g >
+        <text  font-size="53.8245" font-family="'OCRA'" fill="#FFFFFF">TSL2591</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g transform="matrix(1, 0, 0, 1, 398.963, 148.2)">
+      <g >
+       <g >
+        <text  font-size="37.12" font-family="'OCRA'" fill="#FFFFFF">Lux Sensor</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g transform="matrix(1, 0, 0, 1, 51.6973, 210)">
+      <g >
+       <g >
+        <text  font-size="37.12" font-family="'OCRA'" fill="#FFFFFF">on</text>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g >
+      <line  y1="459.251" y2="490.749" stroke="#FFFFFF" x2="501.698" stroke-width="12" x1="501.698" fill="none" stroke-linecap="round"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <line  y1="455" y2="495" stroke="#FFFFFF" x2="346.697" stroke-width="12" x1="346.697" fill="none" stroke-linecap="round"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <line  y1="200" y2="240" stroke="#FFFFFF" x2="356.697" stroke-width="12" x1="356.697" fill="none" stroke-linecap="round"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <line  y1="468.11" y2="468.11" stroke="#FFFFFF" x2="844.533" stroke-width="6" x1="946.895" fill="none" stroke-linecap="round"/>
+      <line  y1="468.11" y2="424.803" stroke="#FFFFFF" x2="844.533" stroke-width="6" x1="844.533" fill="none" stroke-linecap="round"/>
+      <line  y1="275.197" y2="227.953" stroke="#FFFFFF" x2="844.533" stroke-width="6" x1="844.533" fill="none" stroke-linecap="round"/>
+      <line  y1="227.953" y2="227.953" stroke="#FFFFFF" x2="946.895" stroke-width="6" x1="844.533" fill="none" stroke-linecap="round"/>
+      <line  y1="432.676" y2="267.324" stroke="#FFFFFF" x2="1013.82" stroke-width="6" x1="1013.82" fill="none" stroke-linecap="round"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <line  y1="231.89" y2="231.89" stroke="#FFFFFF" x2="228.863" stroke-width="6" x1="126.5" fill="none" stroke-linecap="round"/>
+      <line  y1="231.89" y2="275.197" stroke="#FFFFFF" x2="228.863" stroke-width="6" x1="228.863" fill="none" stroke-linecap="round"/>
+      <line  y1="424.803" y2="472.047" stroke="#FFFFFF" x2="228.863" stroke-width="6" x1="228.863" fill="none" stroke-linecap="round"/>
+      <line  y1="472.047" y2="472.047" stroke="#FFFFFF" x2="126.5" stroke-width="6" x1="228.863" fill="none" stroke-linecap="round"/>
+      <line  y1="267.324" y2="432.676" stroke="#FFFFFF" x2="59.5709" stroke-width="6" x1="59.5709" fill="none" stroke-linecap="round"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <g >
+       <path  d="M171.197,205l12.5,-10l0,20L171.197,205" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </g>
+      <g transform="matrix(0, -1, 1, 0, 132, 205)">
+       <g >
+        <g >
+         <g >
+          <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -36.6973, 36.6972)">
+           <g >
+            <g >
+             <rect  width="5" y="21.6972" x="-2.5" height="30" fill="#FFFFFF"/>
+            </g>
+           </g>
+          </g>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+    <g >
+     <g >
+      <line  y1="448.307" y2="448.307" stroke="#FFFFFF" x2="719.414" stroke-width="8.00001" x1="683.981" fill="none" stroke-linecap="round"/>
+      <line  y1="361.693" y2="361.693" stroke="#FFFFFF" x2="719.414" stroke-width="8.00001" x1="683.981" fill="none" stroke-linecap="round"/>
+      <circle  stroke="#FFFFFF" cx="715.478" r="3.9375" stroke-width="8.00001" cy="464.056" fill="none"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <line  y1="210" y2="210" stroke="#FFFFFF" x2="240.949" stroke-width="12" x1="272.446" fill="none" stroke-linecap="round"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <line  y1="305.118" y2="194.882" stroke="#FFFFFF" x2="636.895" stroke-width="8.00001" x1="636.895" fill="none" stroke-linecap="round"/>
+      <line  y1="194.882" y2="305.118" stroke="#FFFFFF" x2="786.501" stroke-width="8.00001" x1="786.501" fill="none" stroke-linecap="round"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <circle  stroke="#FFFFFF" cx="136.697" r="78.7403" stroke-width="8.00001" cy="100" fill="none"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <circle  stroke="#FFFFFF" cx="936.698" r="78.7403" stroke-width="8.00001" cy="100" fill="none"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <circle  stroke="#FFFFFF" cx="136.697" r="78.7403" stroke-width="8.00001" cy="600" fill="none"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <circle  stroke="#FFFFFF" cx="936.698" r="78.7403" stroke-width="8.00001" cy="600" fill="none"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <circle  stroke="#FFFFFF" cx="615.281" r="7.87362" stroke-width="8.00001" cy="390.592" fill="none"/>
+     </g>
+    </g>
+    <g >
+     <g >
+      <line  y1="323.504" y2="386.496" stroke="#FFFFFF" x2="291.736" stroke-width="8.00001" x1="291.736" fill="none" stroke-linecap="round"/>
+      <line  y1="323.504" y2="386.496" stroke="#FFFFFF" x2="421.659" stroke-width="8.00001" x1="421.659" fill="none" stroke-linecap="round"/>
+      <line  y1="313.661" y2="313.661" stroke="#FFFFFF" x2="372.446" stroke-width="8.00001" x1="340.949" fill="none" stroke-linecap="round"/>
+     </g>
+    </g>
+   </g>
+   <rect  width="42.3223" y="455.315" x="447.071" id="connector5pin" gorn="0.2.0.2" height="39.3694" fill="#9A916C"/>
+   <rect  width="42.3223" y="455.315" x="514" id="connector6pin" gorn="0.2.0.3" height="39.3694" fill="#9A916C"/>
+   <rect  width="48.8195" y="445.472" x="284.886" id="connector7pin" gorn="0.2.0.4" height="59.0556" fill="#9A916C"/>
+   <rect  width="48.8195" y="445.472" x="359.689" id="connector8pin" gorn="0.2.0.5" height="59.0556" fill="#9A916C"/>
+   <rect  width="48.8195" y="190.472" x="294.886" id="connector9pin" gorn="0.2.0.6" height="59.0556" fill="#9A916C"/>
+   <rect  width="48.8195" y="190.472" x="369.689" id="connector10pin" gorn="0.2.0.7" height="59.0556" fill="#9A916C"/>
+   <g transform="matrix(-1, 0, 0, -1, 1592.06, 818.11)">
+    <g >
+     <g >
+      <g >
+       <rect  width="61.0237" y="397.244" x="728.816" gorn="0.2.0.8.0.0.0" height="23.6222" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1592.06, 739.369)">
+    <g >
+     <g >
+      <g >
+       <rect  width="61.0237" y="357.874" x="728.816" gorn="0.2.0.9.0.0.0" height="23.6222" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1592.06, 660.631)">
+    <g >
+     <g >
+      <g >
+       <rect  width="61.0237" y="318.504" x="728.816" gorn="0.2.0.10.0.0.0" height="23.6222" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1592.06, 581.89)">
+    <g >
+     <g >
+      <g >
+       <rect  width="61.0237" y="279.133" x="728.816" gorn="0.2.0.11.0.0.0" height="23.6222" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1899.13, 920.472)">
+    <g >
+     <g >
+      <g >
+       <rect  width="70.8667" y="436.614" x="877.437" id="connector15pin" gorn="0.2.0.12.0.0.0" height="47.2444" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1899.13, 479.528)">
+    <g >
+     <g >
+      <g >
+       <rect  width="70.8667" y="216.142" x="877.437" id="connector16pin" gorn="0.2.0.13.0.0.0" height="47.2444" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <rect  width="61.0237" y="279.133" x="210.163" gorn="0.2.0.14" height="23.6222" fill="#9A916C"/>
+   <rect  width="61.0237" y="318.504" x="210.163" gorn="0.2.0.15" height="23.6222" fill="#9A916C"/>
+   <rect  width="61.0237" y="357.874" x="210.163" gorn="0.2.0.16" height="23.6222" fill="#9A916C"/>
+   <rect  width="61.0237" y="397.244" x="210.163" gorn="0.2.0.17" height="23.6222" fill="#9A916C"/>
+   <rect  width="70.8667" y="216.142" x="51.6973" id="connector21pin" gorn="0.2.0.18" height="47.2444" fill="#9A916C"/>
+   <rect  width="70.8667" y="436.614" x="51.6973" id="connector22pin" gorn="0.2.0.19" height="47.2444" fill="#9A916C"/>
+   <g transform="matrix(0, -1, 1, 0, -35.4724, 374.528)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -72.1681, 411.226)">
+        <g >
+         <g >
+          <rect  width="31.4959" y="225.949" x="153.781" id="connector23pin" gorn="0.2.0.20.0.0.0.0.0" height="31.4958" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(0, -1, 1, 0, -94.5277, 315.472)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -131.224, 352.169)">
+        <g >
+         <g >
+          <rect  width="31.4959" y="225.949" x="94.7251" id="connector24pin" gorn="0.2.0.21.0.0.0.0.0" height="31.4958" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <path  d="M241.697,490.315L241.697,490.315c10.8722,0,19.6847,8.81389,19.6847,19.6847l0,0c0,10.8722,-8.8139,19.6847,-19.6847,19.6847l0,0c-10.8722,0,-19.6847,-8.81389,-19.6847,-19.6847l0,0C222.013,499.129,230.827,490.315,241.697,490.315z" id="connector25pin" gorn="0.2.0.22" fill="#9A916C"/>
+   <path  d="M806.698,30.3153L806.698,30.3153c10.8722,0,19.6847,8.81389,19.6847,19.6847l0,0c0,10.8722,-8.8139,19.6847,-19.6847,19.6847l0,0c-10.8722,0,-19.6847,-8.81389,-19.6847,-19.6847l0,0C787.013,39.1278,795.827,30.3153,806.698,30.3153z" id="connector26pin" gorn="0.2.0.23" fill="#9A916C"/>
+   <circle  stroke="#9A916C" cx="286.697" r="27.3431" id="connector27pin" gorn="0.2.0.24" stroke-width="15.3153" cy="600" fill="none"/>
+   <circle  stroke="#9A916C" cx="386.698" r="27.3431" id="connector28pin" gorn="0.2.0.25" stroke-width="15.3153" cy="600" fill="none"/>
+   <circle  stroke="#9A916C" cx="486.698" r="27.3431" id="connector29pin" gorn="0.2.0.26" stroke-width="15.3153" cy="600" fill="none"/>
+   <circle  stroke="#9A916C" cx="586.698" r="27.3431" id="connector30pin" gorn="0.2.0.27" stroke-width="15.3153" cy="600" fill="none"/>
+   <circle  stroke="#9A916C" cx="686.698" r="27.3431" id="connector31pin" gorn="0.2.0.28" stroke-width="15.3153" cy="600" fill="none"/>
+   <circle  stroke="#9A916C" cx="786.698" r="27.3431" id="connector32pin" gorn="0.2.0.29" stroke-width="15.3153" cy="600" fill="none"/>
+   <g transform="matrix(0, -1, 1, 0, 265.906, 1134.96)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, 229.211, 1171.66)">
+        <g >
+         <g >
+          <rect  width="19.6847" y="461.382" x="690.592" id="connector33pin" gorn="0.2.0.30.0.0.0.0.0" height="19.6847" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(0, -1, 1, 0, 295.434, 1105.43)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, 258.738, 1142.13)">
+        <g >
+         <g >
+          <rect  width="19.6847" y="433.822" x="690.591" id="connector34pin" gorn="0.2.0.31.0.0.0.0.0" height="15.7486" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(0, -1, 1, 0, 324.961, 1075.91)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, 288.266, 1112.61)">
+        <g >
+         <g >
+          <rect  width="19.6847" y="402.328" x="690.592" id="connector35pin" gorn="0.2.0.32.0.0.0.0.0" height="19.6847" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(0, -1, 1, 0, 254.095, 1005.04)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, 217.397, 1041.74)">
+        <g >
+         <g >
+          <rect  width="19.6847" y="402.328" x="619.724" id="connector36pin" gorn="0.2.0.33.0.0.0.0.0" height="19.6847" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(0, -1, 1, 0, 224.567, 1034.57)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, 187.872, 1071.27)">
+        <g >
+         <g >
+          <rect  width="19.6847" y="433.822" x="619.725" id="connector37pin" gorn="0.2.0.34.0.0.0.0.0" height="15.7486" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(0, -1, 1, 0, 195.039, 1064.09)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, 158.343, 1100.79)">
+        <g >
+         <g >
+          <rect  width="19.6847" y="461.382" x="619.724" id="connector38pin" gorn="0.2.0.35.0.0.0.0.0" height="19.6847" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(0, 1, -1, 0, 396.535, -43.4646)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(2.53518e-06, 1, -1, 2.53518e-06, 359.838, -80.1625)">
+        <g >
+         <g >
+          <rect  width="39.3709" y="118.676" x="200.315" id="connector39pin" gorn="0.2.0.36.0.0.0.0.0" height="42.3222" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(0, 1, -1, 0, 463.466, 23.4646)">
+    <g >
+     <g >
+      <g >
+       <g transform="matrix(2.53518e-06, 1, -1, 2.53518e-06, 426.768, -13.2319)">
+        <g >
+         <g >
+          <rect  width="39.3709" y="185.607" x="200.315" id="connector40pin" gorn="0.2.0.37.0.0.0.0.0" height="42.3222" fill="#9A916C"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1452.36, 433.071)">
+    <g >
+     <g >
+      <g >
+       <rect  width="17.7167" y="198.819" x="680.627" id="connector41pin" gorn="0.2.0.38.0.0.0" height="35.4333" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1381.5, 433.071)">
+    <g >
+     <g >
+      <g >
+       <rect  width="17.7167" y="198.819" x="645.194" id="connector42pin" gorn="0.2.0.39.0.0.0" height="35.4333" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1318.5, 433.071)">
+    <g >
+     <g >
+      <g >
+       <rect  width="17.7167" y="198.819" x="613.698" id="connector43pin" gorn="0.2.0.40.0.0.0" height="35.4333" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1247.64, 433.071)">
+    <g >
+     <g >
+      <g >
+       <rect  width="17.7167" y="198.819" x="578.264" id="connector44pin" gorn="0.2.0.41.0.0.0" height="35.4333" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1247.64, 566.929)">
+    <g >
+     <g >
+      <g >
+       <rect  width="17.7167" y="265.749" x="578.264" id="connector45pin" gorn="0.2.0.42.0.0.0" height="35.4333" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1318.5, 566.929)">
+    <g >
+     <g >
+      <g >
+       <rect  width="17.7167" y="265.749" x="613.698" id="connector46pin" gorn="0.2.0.43.0.0.0" height="35.4333" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1381.5, 566.929)">
+    <g >
+     <g >
+      <g >
+       <rect  width="17.7167" y="265.749" x="645.194" id="connector47pin" gorn="0.2.0.44.0.0.0" height="35.4333" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1452.36, 566.929)">
+    <g >
+     <g >
+      <g >
+       <rect  width="17.7167" y="265.749" x="680.627" id="connector48pin" gorn="0.2.0.45.0.0.0" height="35.4333" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <circle  stroke="#9A916C" cx="136.697" r="59.2125" id="connector49pin" gorn="0.2.0.46" stroke-width="20" cy="100" fill="none"/>
+   <circle  stroke="#9A916C" cx="936.698" r="59.2125" id="connector50pin" gorn="0.2.0.47" stroke-width="20" cy="100" fill="none"/>
+   <circle  stroke="#9A916C" cx="136.697" r="59.2125" id="connector51pin" gorn="0.2.0.48" stroke-width="20" cy="600" fill="none"/>
+   <circle  stroke="#9A916C" cx="936.698" r="59.2125" id="connector52pin" gorn="0.2.0.49" stroke-width="20" cy="600" fill="none"/>
+   <g transform="matrix(-1, 0, 0, -1, 1062.99, 751.181)">
+    <g >
+     <g >
+      <g >
+       <rect  width="51.1806" y="367.717" x="469.209" id="connector53pin" gorn="0.2.0.50.0.0.0" height="15.7486" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1062.99, 700)">
+    <g >
+     <g >
+      <g >
+       <rect  width="51.1806" y="342.126" x="469.209" id="connector54pin" gorn="0.2.0.51.0.0.0" height="15.7486" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 1062.99, 648.819)">
+    <g >
+     <g >
+      <g >
+       <rect  width="51.1806" y="316.535" x="469.209" id="connector55pin" gorn="0.2.0.52.0.0.0" height="15.7486" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 937.009, 648.819)">
+    <g >
+     <g >
+      <g >
+       <rect  width="51.1806" y="316.535" x="406.216" id="connector56pin" gorn="0.2.0.53.0.0.0" height="15.7486" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 937.009, 700)">
+    <g >
+     <g >
+      <g >
+       <rect  width="51.1806" y="342.126" x="406.216" id="connector57pin" gorn="0.2.0.54.0.0.0" height="15.7486" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g transform="matrix(-1, 0, 0, -1, 937.009, 751.181)">
+    <g >
+     <g >
+      <g >
+       <rect  width="51.1806" y="367.717" x="406.216" id="connector58pin" gorn="0.2.0.55.0.0.0" height="15.7486" fill="#9A916C"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <rect  width="21.6528" y="382.562" x="308.47" id="connector59pin" gorn="0.2.0.56" height="47.2444" fill="#9A916C"/>
+   <rect  width="21.6528" y="382.562" x="345.871" id="connector60pin" gorn="0.2.0.57" height="47.2444" fill="#9A916C"/>
+   <rect  width="21.6528" y="382.562" x="383.273" id="connector61pin" gorn="0.2.0.58" height="47.2444" fill="#9A916C"/>
+   <rect  width="21.6528" y="280.193" x="383.273" id="connector62pin" gorn="0.2.0.59" height="47.2444" fill="#9A916C"/>
+   <rect  width="21.6528" y="280.193" x="308.47" id="connector63pin" gorn="0.2.0.60" height="47.2444" fill="#9A916C"/>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 433.507, 459.25)">
+   <g >
+    <g >
+     <g  id="_x30_603-cap" gorn="0.2.1.0.0">
+      <path  d="M95.6556,31.5l-54.9306,0c-2.22222,0,-4.02778,-1.80556,-4.02778,-4.04167L36.6973,4.02778c0,-2.22222,1.80556,-4.02778,4.02778,-4.02778l54.9306,0c2.22222,0,4.02778,1.80556,4.02778,4.02778l0,23.4306C99.6834,29.6944,97.8779,31.5,95.6556,31.5z" fill="#DCDCDC"/>
+      <rect  width="31.5" y="0" x="52.4473" height="31.5" fill="#6E554B"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 270.632, 450.396)">
+   <g >
+    <g >
+     <g  id="_x30_805-cap" gorn="0.2.2.0.0">
+      <path  d="M111.503,49.2083l-70.8751,0c-2.16667,0,-3.93056,-1.76389,-3.93056,-3.93056L36.6973,3.93056C36.6973,1.76389,38.4611,0,40.6278,0l70.8612,0c2.18056,0,3.93056,1.76389,3.93056,3.93056L115.42,45.2778C115.433,47.4444,113.67,49.2083,111.503,49.2083z" fill="#DCDCDC"/>
+      <rect  width="49.2084" y="0" x="51.4612" height="49.2083" fill="#6E554B"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 280.632, 195.396)">
+   <g >
+    <g >
+     <g  id="_x30_805-cap_1_" gorn="0.2.3.0.0">
+      <path  d="M111.503,49.2083l-70.8751,0c-2.16667,0,-3.93056,-1.76389,-3.93056,-3.93056L36.6973,3.93056C36.6973,1.76389,38.4611,0,40.6278,0l70.8612,0c2.18056,0,3.93056,1.76389,3.93056,3.93056L115.42,45.2778C115.433,47.4444,113.67,49.2083,111.503,49.2083z" fill="#DCDCDC"/>
+      <rect  width="49.2084" y="0" x="51.4612" height="49.2083" fill="#6E554B"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 752.813, 223.507)">
+   <g >
+    <g >
+     <g  id="jst_sh4" gorn="0.2.4.0.0">
+      <g transform="matrix(0, -1, 1, 0, -4.0495, 248.935)">
+       <g >
+        <g >
+         <g >
+          <path  d="M24.9639,102.411l197.045,-0.236111l0.0263889,19.8819l19.7014,-0.0236111l0.188889,139.178L5.48473,261.494L5.29445,122.317l19.6945,-0.0236111L24.9639,102.411z" nodetypes="ccccccccc" id="polygon5" gorn="0.2.4.0.0.0.0.0.0" fill="#666666"/>
+          <g transform="matrix(-0.0068, -1, 1, -0.0068, 33.0417, 374.189)">
+           <g >
+            <g >
+             <rect  width="60.7195" y="160.835" x="171.985" id="rect7" gorn="0.2.4.0.0.0.0.0.1.0.0" height="19.7014"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-0.0068, -1, 1, -0.0068, -126.69, 217.689)">
+           <g >
+            <g >
+             <rect  width="60.7195" y="161.908" x="14.4" id="rect9" gorn="0.2.4.0.0.0.0.0.2.0.0" height="19.7014"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-0.0068, -1, 1, -0.0068, 73.2209, 333.135)">
+           <g >
+            <g >
+             <rect  width="20.2417" y="120.356" x="191.925" id="rect11" gorn="0.2.4.0.0.0.0.0.3.0.0" height="19.7014" fill="#333333"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-0.0068, -1, 1, -0.0068, -86.5126, 176.635)">
+           <g >
+            <g >
+             <rect  width="20.2417" y="121.429" x="34.3403" id="rect13" gorn="0.2.4.0.0.0.0.0.4.0.0" height="19.7014" fill="#333333"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-0.0068, -1, 1, -0.0068, 88.4126, 277.65)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="88.025" x="156.788" id="rect19" gorn="0.2.4.0.0.0.0.0.5.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-0.0068, -1, 1, -0.0068, 48.482, 238.528)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="88.2944" x="117.393" id="rect21" gorn="0.2.4.0.0.0.0.0.6.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-0.0068, -1, 1, -0.0068, 48.482, 238.528)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="88.2944" x="117.393" id="rect4164" gorn="0.2.4.0.0.0.0.0.7.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-0.0068, -1, 1, -0.0068, 8.54723, 199.401)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="88.5625" x="77.9959" id="rect4188" gorn="0.2.4.0.0.0.0.0.8.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-0.0068, -1, 1, -0.0068, -31.3861, 160.275)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="88.8306" x="38.6" id="rect4143" gorn="0.2.4.0.0.0.0.0.9.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <path  d="M5.49028,193.619c0,-37.3083,-0.0597223,-68.5903,-0.131945,-69.5167L5.22639,122.419l9.92779,0l9.92779,0L25.082,112.421L25.082,102.422l15.8847,0l15.8833,0L56.9834,107.167c0.0736112,2.60972,0.134722,6.83333,0.134722,9.38611l0,4.64167l3.1125,0c1.71111,0,4.83334,-0.0611111,6.93751,-0.134722l3.82639,-0.133333L70.9945,111.675L70.9945,102.422l12.6195,0l12.6195,0l0.133333,3.21389C96.4404,107.404,96.5001,111.536,96.5015,114.819l0,5.96806l6.93889,0l6.93751,0L110.378,111.606L110.378,102.422l12.6514,0l12.6514,0l0.025,1.53056c0.0138889,0.841667,0.0486111,1.62222,0.0763889,1.73472c0.0277778,0.1125,0.0625,3.51111,0.0763889,7.55278l0.025,7.34861l6.95417,-0.0541667l6.95417,-0.0541667l-0.025,-9.02917l-0.025,-9.02917l12.6375,0c11.3361,0,12.65,0.0333333,12.7611,0.322222c0.0680556,0.177778,0.123611,4.21806,0.123611,8.97917l0,8.65556l4.25278,0c2.33889,0,5.48473,-0.0583333,6.98889,-0.130556l2.73611,-0.130556l-0.0611112,-8.95L189.125,102.218l16.4361,0l16.4361,0l0,9.99861l0,9.99861l9.76112,0l9.76112,0l0.136111,22.9903c0.0750001,12.6444,0.136111,43.9111,0.136111,69.4819l0,46.4917l-45.1486,0c-24.832,0,-77.9987,0.0611111,-118.15,0.136111l-73.0028,0.136111L5.49028,193.619zM54.875,197.972c0.00277778,-7.56944,-0.401389,-59.0847,-0.533334,-68.1833L54.2125,120.938L44.3917,121.087c-5.40139,0.0819444,-9.84723,0.173611,-9.87779,0.202778C34.4361,121.362,34.8403,180.551,35,192.565l0.127778,9.64167l9.87223,0l9.87223,0L54.875,197.972L54.875,197.972zM212.338,200.915c0.161111,-0.161111,-0.286111,-76.2208,-0.465278,-79.0708l-0.119445,-1.90139l-9.75834,0.0652778c-5.36667,0.0361111,-9.80279,0.111111,-9.85695,0.166667c-0.0930556,0.0958333,0.0625,26.1972,0.381945,64.2542l0.141667,16.8111l9.76806,-0.0930556C207.803,201.096,212.261,200.992,212.338,200.915z" id="path594" gorn="0.2.4.0.0.0.0.0.10"/>
+          <path  d="M34.5959,140.174c-0.0694445,-0.729167,-0.126389,-5.24167,-0.126389,-10.0278L34.4681,121.444l0.765278,-0.0986111c1.02222,-0.131944,6.66112,-0.233333,13.4347,-0.244444l5.52778,-0.00833333l0.126389,7.24444C54.3917,132.322,54.3931,136.889,54.3237,138.486l-0.125,2.90417l-9.7389,0.0555556l-9.7389,0.0555556L34.5959,140.174z" id="path596" gorn="0.2.4.0.0.0.0.0.11"/>
+          <path  d="M192.339,137.59c-0.0736112,-1.53333,-0.133333,-6.07778,-0.133333,-10.1014l0.00138889,-7.31389l1.47917,-0.0472222c0.81389,-0.0263889,5.22084,-0.0486111,9.79445,-0.0513889l8.3139,-0.00277778l0.0222222,1.32639c0.0125,0.729167,0.0361111,5.29722,0.0527778,10.1514l0.0305556,8.825l-9.71251,0l-9.71251,0L192.339,137.59z" id="path598" gorn="0.2.4.0.0.0.0.0.12"/>
+          <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -263.59, 325.615)">
+           <g >
+            <g >
+             <ellipse  cx="31.0125" rx="27.9542" ry="27.9542" id="connector11pin" gorn="0.2.4.0.0.0.0.0.13.0.0" cy="294.603"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -200.597, 388.608)">
+           <g >
+            <g >
+             <ellipse  cx="94.0042" rx="27.9542" ry="27.9542" id="connector12pin" gorn="0.2.4.0.0.0.0.0.14.0.0" cy="294.603" fill="#FF0000"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -137.606, 451.6)">
+           <g >
+            <g >
+             <ellipse  cx="156.997" rx="27.9542" ry="27.9542" id="connector13pin" gorn="0.2.4.0.0.0.0.0.15.0.0" cy="294.603" fill="#0000FF"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -74.6126, 514.592)">
+           <g >
+            <g >
+             <ellipse  cx="219.989" rx="27.9542" ry="27.9542" id="connector14pin" gorn="0.2.4.0.0.0.0.0.16.0.0" cy="294.603" fill="#FFFF00"/>
+            </g>
+           </g>
+          </g>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 2.30109, 223.507)">
+   <g >
+    <g >
+     <g  id="jst_sh4_1_" gorn="0.2.5.0.0">
+      <g transform="matrix(0, 1, -1, 0, 248.935, 4.0495)">
+       <g >
+        <g >
+         <g >
+          <path  d="M23.4361,29.0167l197.045,-0.236111l0.0263889,19.8819L240.209,48.6389l0.188889,139.178L3.95556,188.1L3.76667,48.9222l19.6945,-0.0236111L23.4361,29.0167z" nodetypes="ccccccccc" id="polygon5_1_" gorn="0.2.5.0.0.0.0.0.0" fill="#666666"/>
+          <g transform="matrix(0.0068, 1, -1, 0.0068, 296.735, -104.182)">
+           <g >
+            <g >
+             <rect  width="60.7195" y="87.4403" x="170.456" id="rect7_1_" gorn="0.2.5.0.0.0.0.0.1.0.0" height="19.7014"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(0.0068, 1, -1, 0.0068, 141.299, 54.4653)">
+           <g >
+            <g >
+             <rect  width="60.7195" y="88.5139" x="12.8708" id="rect9_1_" gorn="0.2.5.0.0.0.0.0.2.0.0" height="19.7014"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(0.0068, 1, -1, 0.0068, 255.96, -144.088)">
+           <g >
+            <g >
+             <rect  width="20.2417" y="46.9611" x="190.396" id="rect11_1_" gorn="0.2.5.0.0.0.0.0.3.0.0" height="19.7014" fill="#333333"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(0.0068, 1, -1, 0.0068, 100.524, 14.5597)">
+           <g >
+            <g >
+             <rect  width="20.2417" y="48.0347" x="32.8111" id="rect13_1_" gorn="0.2.5.0.0.0.0.0.4.0.0" height="19.7014" fill="#333333"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(0.0068, 1, -1, 0.0068, 200.853, -159.176)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="14.6306" x="155.258" id="rect19_1_" gorn="0.2.5.0.0.0.0.0.5.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(0.0068, 1, -1, 0.0068, 161.996, -119.518)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="14.9" x="115.864" id="rect21_1_" gorn="0.2.5.0.0.0.0.0.6.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(0.0068, 1, -1, 0.0068, 161.996, -119.518)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="14.9" x="115.864" id="rect4164_1_" gorn="0.2.5.0.0.0.0.0.7.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(0.0068, 1, -1, 0.0068, 123.135, -79.8542)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="15.1681" x="76.4667" id="rect4188_1_" gorn="0.2.5.0.0.0.0.0.8.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(0.0068, 1, -1, 0.0068, 84.2765, -40.1917)">
+           <g >
+            <g >
+             <rect  width="50.6014" y="15.4361" x="37.0709" id="rect4143_1_" gorn="0.2.5.0.0.0.0.0.9.0.0" height="13.7875" fill="#DCDCDC"/>
+            </g>
+           </g>
+          </g>
+          <path  d="M3.96111,120.225c0,-37.3083,-0.0597223,-68.5903,-0.131945,-69.5167L3.69723,49.0264L13.625,49.0264l9.92779,0L23.5528,39.0264L23.5528,29.0278l15.8847,0L55.3195,29.0278l0.134722,4.74444c0.0736112,2.60972,0.134722,6.83333,0.134722,9.38611l0,4.64167l3.1125,0c1.71111,0,4.83334,-0.0611111,6.93751,-0.134722l3.82639,-0.133333L69.4653,38.2806L69.4653,29.0278l12.6195,0l12.6195,0l0.133333,3.21389C94.9112,34.0097,94.9723,38.1417,94.9723,41.425l0,5.96806l6.93889,0l6.93751,0L108.849,38.2111L108.849,29.0278l12.6514,0L134.153,29.0278l0.025,1.53056c0.0138889,0.841667,0.0486111,1.62222,0.0763889,1.73472c0.0277778,0.1125,0.0625,3.51111,0.0763889,7.55278L134.357,47.1944l6.95417,-0.0541667l6.95417,-0.0541667l-0.025,-9.02917L148.217,29.0278l12.6375,0c11.3361,0,12.65,0.0333333,12.7611,0.322222c0.0680556,0.177778,0.123611,4.21806,0.123611,8.97917l0,8.65556l4.25278,0c2.33889,0,5.48473,-0.0583333,6.98889,-0.130556l2.73611,-0.130556l-0.0611112,-8.95l-0.0611112,-8.95l16.4361,0l16.4361,0l0,9.99861l0,9.99861l9.76112,0l9.76112,0l0.136111,22.9903c0.0750001,12.6444,0.136111,43.9111,0.136111,69.4819l0,46.4917l-45.1486,0c-24.832,0,-77.9987,0.0611111,-118.15,0.136111l-73.0028,0.136111L3.96111,120.225zM53.3459,124.578C53.3473,117.008,52.9445,65.4931,52.8125,56.3958L52.6834,47.5431L42.8625,47.6931c-5.40139,0.0819444,-9.84723,0.173611,-9.87779,0.202778C32.907,47.9681,33.3125,107.157,33.4709,119.171l0.127778,9.64167L43.4723,128.812l9.87223,0L53.3459,124.578L53.3459,124.578zM210.808,127.521c0.161111,-0.161111,-0.286111,-76.2208,-0.465278,-79.0708l-0.119445,-1.90139l-9.75834,0.0652778c-5.36667,0.0361111,-9.80279,0.111111,-9.85695,0.166667c-0.0930556,0.0958333,0.0625,26.1972,0.381945,64.2542l0.141667,16.8111l9.76806,-0.0930556C206.274,127.701,210.732,127.597,210.808,127.521z" id="path594_1_" gorn="0.2.5.0.0.0.0.0.10"/>
+          <path  d="M33.0667,66.7792c-0.0694445,-0.729167,-0.126389,-5.24167,-0.126389,-10.0278L32.9389,48.05l0.765278,-0.0986111C34.7264,47.8208,40.3653,47.7181,47.1389,47.7083l5.52778,-0.00833333l0.126389,7.24444c0.0694445,3.98472,0.0708334,8.55139,0.00138889,10.1486l-0.125,2.90417L42.9306,68.05l-9.7389,0.0555556L33.0667,66.7792z" id="path596_1_" gorn="0.2.5.0.0.0.0.0.11"/>
+          <path  d="M190.81,64.1958c-0.0736112,-1.53333,-0.133333,-6.07778,-0.133333,-10.1014l0.00138889,-7.31389l1.47917,-0.0472222c0.81389,-0.0263889,5.22084,-0.0486111,9.79445,-0.0513889l8.3139,-0.00277778l0.0222222,1.32639c0.0125,0.729167,0.0361111,5.29722,0.0527778,10.1514l0.0305556,8.825l-9.71251,0l-9.71251,0L190.81,64.1958z" id="path598_1_" gorn="0.2.5.0.0.0.0.0.12"/>
+          <g transform="matrix(2.53518e-06, 1, -1, 2.53518e-06, 250.692, 191.724)">
+           <g >
+            <g >
+             <ellipse  cx="29.4834" rx="27.9542" ry="27.9542" id="connector17pin" gorn="0.2.5.0.0.0.0.0.13.0.0" cy="221.208"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(2.53518e-06, 1, -1, 2.53518e-06, 313.684, 128.732)">
+           <g >
+            <g >
+             <ellipse  cx="92.4765" rx="27.9542" ry="27.9542" id="connector18pin" gorn="0.2.5.0.0.0.0.0.14.0.0" cy="221.208" fill="#FF0000"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(2.53518e-06, 1, -1, 2.53518e-06, 376.675, 65.7389)">
+           <g >
+            <g >
+             <ellipse  cx="155.468" rx="27.9542" ry="27.9542" id="connector19pin" gorn="0.2.5.0.0.0.0.0.15.0.0" cy="221.208" fill="#0000FF"/>
+            </g>
+           </g>
+          </g>
+          <g transform="matrix(2.53518e-06, 1, -1, 2.53518e-06, 439.667, 2.74722)">
+           <g >
+            <g >
+             <ellipse  cx="218.46" rx="27.9542" ry="27.9542" id="connector20pin" gorn="0.2.5.0.0.0.0.0.16.0.0" cy="221.208" fill="#FFFF00"/>
+            </g>
+           </g>
+          </g>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 124.25, 173.507)">
+   <g >
+    <g >
+     <g  id="_x30_603-led-green" gorn="0.2.6.0.0">
+      <g transform="matrix(0, -1, 1, 0, -15.7431, 47.2431)">
+       <g >
+        <g >
+         <g >
+          <path  d="M31.5,40.725l0,54.9306c0,2.22222,-1.80556,4.02778,-4.02778,4.02778L4.02778,99.6833c-2.22222,0,-4.02778,-1.80556,-4.02778,-4.02778l0,-54.9306c0,-2.22222,1.80556,-4.02778,4.02778,-4.02778l23.4306,0C29.6945,36.6972,31.5,38.5028,31.5,40.725z" fill="#DCDCDC"/>
+          <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -52.4403, 83.9431)">
+           <g >
+            <g >
+             <rect  width="31.5" y="52.4417" x="0.00138889" height="31.5" fill="#00FF00"/>
+            </g>
+           </g>
+          </g>
+          <circle  cx="15.75" r="4.91667" cy="68.1972" fill="#00B400"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 615.785, 373.501)">
+   <g >
+    <g >
+     <g  id="sot363" gorn="0.2.7.0.0">
+      <g transform="matrix(0, -1, 1, 0, 7.87501, 90.5556)">
+       <g >
+        <g >
+         <g >
+          <g >
+           <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -18.975, 137.1)">
+            <g >
+             <g >
+              <rect  width="82.6806" y="73.1139" x="17.7222" height="9.84722" fill="#DCDCDC"/>
+             </g>
+            </g>
+           </g>
+           <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, 6.62223, 162.697)">
+            <g >
+             <g >
+              <rect  width="82.6806" y="73.1139" x="43.3195" height="9.84722" fill="#DCDCDC"/>
+             </g>
+            </g>
+           </g>
+           <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -44.5584, 111.517)">
+            <g >
+             <g >
+              <rect  width="82.6806" y="73.1139" x="-7.86112" height="9.84722" fill="#DCDCDC"/>
+             </g>
+            </g>
+           </g>
+           <g transform="matrix(-2.53518e-06, -1, 1, -2.53518e-06, -18.975, 137.1)">
+            <g >
+             <g >
+              <rect  width="49.2084" y="38.6694" x="34.4584" height="78.7361" fill="#303030"/>
+             </g>
+            </g>
+           </g>
+          </g>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 188.507, 194.25)">
+   <g >
+    <g >
+     <g  id="_x30_603-res" gorn="0.2.8.0.0">
+      <g transform="matrix(0, 1, -1, 0, 47.2431, -15.7431)">
+       <g >
+        <g >
+         <g >
+          <path  d="M58.9584,-5.19722L4.02778,-5.19722c-2.22222,0,-4.02778,-1.80556,-4.02778,-4.04167l0,-23.4306c0,-2.22222,1.80556,-4.02778,4.02778,-4.02778l54.9306,0c2.22222,0,4.02778,1.80556,4.02778,4.02778l0,23.4306C62.9862,-7.00278,61.1806,-5.19722,58.9584,-5.19722z" fill="#DCDCDC"/>
+          <g transform="matrix(2.53518e-06, 1, -1, 2.53518e-06, 10.5528, -52.4472)">
+           <g >
+            <g >
+             <rect  width="31.5" y="-36.6972" x="15.75" height="31.5" fill="#333333"/>
+            </g>
+           </g>
+          </g>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 612.007, 218.507)">
+   <g >
+    <g >
+     <g  id="respack_4x0603" gorn="0.2.9.0.0">
+      <g transform="matrix(-1, 0, 0, -1, 125.986, 62.9861)">
+       <g >
+        <g >
+         <g >
+          <g >
+           <rect  width="25.5972" y="0" x="-36.6973" height="62.9861" fill="#DCDCDC"/>
+           <rect  width="19.6806" y="0" x="0.705556" height="62.9861" fill="#DCDCDC"/>
+           <rect  width="19.6806" y="0" x="32.2056" height="62.9861" fill="#DCDCDC"/>
+           <rect  width="25.5972" y="0" x="63.6917" height="62.9861" fill="#DCDCDC"/>
+           <rect  width="125.986" y="11.8056" x="-36.6973" height="39.375" fill="#303030"/>
+          </g>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 166.771, 37.4169)">
+   <g >
+    <g >
+     <g  id="adafruit_3.5mm" gorn="0.2.10.0.0">
+      <path  d="M209.131,36.8694c-0.444445,-2.77778,-1.95833,-3.56944,-5.59723,-4.73611c-2.76389,-0.888889,-21.2917,-6.79167,-21.2917,-6.79167s-12.9167,-4.875,-22.4861,2.02778c-1.29167,0.916667,-2.625,1.98611,-3.97223,3.11111c1.13889,-1.34722,2.19445,-2.68056,3.11111,-3.97222c6.87501,-9.58333,1.98611,-22.4861,1.98611,-22.4861s-5.93056,-18.5278,-6.83334,-21.2917c-1.18056,-3.63889,-1.97222,-5.13889,-4.75,-5.58333c-2.77778,-0.444444,-4,0.75,-6.23612,3.84722c-1.69445,2.36111,-13.0417,18.1528,-13.0417,18.1528s-8.62501,10.7917,-5.01389,22.0278c0.472223,1.51389,1.06945,3.11111,1.73611,4.73611c-0.930556,-1.5,-1.875,-2.90278,-2.81945,-4.19444c-6.98612,-9.5,-20.7778,-8.83333,-20.7778,-8.83333s-19.4445,-0.0833333,-22.3611,-0.0833333c-3.81945,-0.0138889,-5.5,0.277778,-6.77778,2.79167c-1.26389,2.51389,-0.513889,4.04167,1.75,7.125c1.72222,2.34722,13.2361,18.0139,13.2361,18.0139s7.58334,11.5278,19.375,11.5833c1.58333,0,3.27778,-0.0694444,5.02778,-0.194444c-1.69445,0.416667,-3.33334,0.888889,-4.83334,1.38889c-11.1945,3.70833,-14.8195,17.0278,-14.8195,17.0278s-6.08334,18.4722,-6.98612,21.2361c-1.19445,3.625,-1.43056,5.31944,0.555556,7.30556c2,1.98611,3.68056,1.75,7.30556,0.555556c2.76389,-0.902778,21.2222,-7.02778,21.2222,-7.02778s13.3056,-3.65278,17,-14.8611c0.5,-1.5,0.958334,-3.125,1.38889,-4.83333c-0.125,1.75,-0.194445,3.44444,-0.180556,5.02778c0.0694445,11.7917,11.6111,19.3611,11.6111,19.3611s15.6945,11.4861,18.0278,13.2083c3.09722,2.25,4.625,3,7.13889,1.72222c2.51389,-1.27778,2.79167,-2.95833,2.77778,-6.77778c-0.0138889,-2.91667,-0.125,-22.3611,-0.125,-22.3611s0.652778,-13.7917,-8.87501,-20.7639c-1.27778,-0.930556,-2.69445,-1.875,-4.18056,-2.80556c1.625,0.652778,3.22222,1.25,4.72223,1.72222c11.25,3.58333,22,-5.05556,22,-5.05556s15.7778,-11.375,18.1389,-13.0694C208.381,40.8833,209.575,39.6611,209.131,36.8694zM142.158,22.55c2.11111,0.333333,3.16667,4.84722,2.34722,10.0833s-3.20834,9.19444,-5.33334,8.86111s-3.18056,-4.84722,-2.34722,-10.0694C137.645,26.1889,140.033,22.2167,142.158,22.55zM114.992,36.425c0.972223,-1.91667,5.58334,-1.52778,10.3056,0.875c4.72223,2.40278,7.75001,5.90278,6.77778,7.81944c-0.972223,1.91667,-5.58334,1.52778,-10.3056,-0.875C117.047,41.8417,114.02,38.3417,114.992,36.425zM129.311,62.5083c-3.73611,3.75,-8.0139,5.55556,-9.52779,4.04167c-1.51389,-1.51389,0.277778,-5.77778,4.02778,-9.52778c3.73611,-3.75,8.00001,-5.55556,9.52779,-4.04167C134.853,54.4944,133.047,58.7583,129.311,62.5083zM149.922,71.3c-1.91667,0.972222,-5.41667,-2.05556,-7.81945,-6.76389c-2.41667,-4.72222,-2.81945,-9.34722,-0.902778,-10.3194c1.91667,-0.972222,5.41667,2.05556,7.81945,6.76389C151.422,65.7028,151.825,70.3139,149.922,71.3zM154.881,49.4528c-5.23612,0.833333,-9.73612,-0.208333,-10.0833,-2.33333c-0.333334,-2.125,3.63889,-4.51389,8.86112,-5.34722c5.23612,-0.833333,9.73612,0.208333,10.0833,2.33333C164.075,46.2306,160.117,48.6194,154.881,49.4528z" fill="#DCDCDC"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 476.316, 315.176)">
+   <g >
+    <g >
+     <g  id="dfn6_taos" gorn="0.2.11.0.0">
+      <g transform="matrix(-1, 0, 0, -1, 78.7402, 78.7401)">
+       <g >
+        <g >
+         <g >
+          <rect  width="78.7403" y="1.43333" x="-21.7625" enable-background="new    " opacity="0.699" id="rect4978" gorn="0.2.11.0.0.0.0.0.0" height="84.1875" fill="#D4AA00"/>
+          <path  d="M-21.7181,75.3181L-21.7181,63.6708l5.425,0L-16.2931,61.5819l29.9472,0L13.6542,77.6389l-29.9917,0L-16.3375,75.3181L-21.7181,75.3181z" clip-rule="evenodd" id="path4904" gorn="0.2.11.0.0.0.0.0.1" fill="#B3B3B3" fill-rule="evenodd"/>
+          <path  d="M-21.7709,49.8514L-21.7709,38.2042l5.425,0L-16.3458,36.1153l29.9472,0l0,16.0569L-16.3889,52.1722L-16.3889,49.8514L-21.7709,49.8514z" clip-rule="evenodd" id="path4904-1" gorn="0.2.11.0.0.0.0.0.2" fill="#B3B3B3" fill-rule="evenodd"/>
+          <path  d="M56.6917,75.3153L56.6917,63.6681L51.2667,63.6681L51.2667,61.5792L21.3181,61.5792l0,16.0569l29.9917,0L51.3098,75.3153L56.6917,75.3153z" clip-rule="evenodd" id="path4904-1-6" gorn="0.2.11.0.0.0.0.0.3" fill="#B3B3B3" fill-rule="evenodd"/>
+          <path  d="M56.6917,49.7208L56.6917,38.0736L51.2667,38.0736L51.2667,35.9847L21.3181,35.9847L21.3181,52.0417l29.9917,0L51.3098,49.7208L56.6917,49.7208z" clip-rule="evenodd" id="path4904-1-6-7" gorn="0.2.11.0.0.0.0.0.4" fill="#B3B3B3" fill-rule="evenodd"/>
+          <path  d="M56.5695,24.1264L56.5695,12.4778L51.1431,12.4778L51.1431,10.3903L21.1958,10.3903l0,16.0569l29.9917,0L51.1875,24.1264L56.5695,24.1264z" clip-rule="evenodd" id="path4904-1-6-77" gorn="0.2.11.0.0.0.0.0.5" fill="#B3B3B3" fill-rule="evenodd"/>
+          <path  d="M-21.3778,24.1264L-21.3778,12.4778l5.425,0L-15.9528,10.3903l29.9472,0l0,16.0569l-29.9917,0L-15.9972,24.1264L-21.3778,24.1264z" clip-rule="evenodd" id="path4904-1-8" gorn="0.2.11.0.0.0.0.0.6" fill="#B3B3B3" fill-rule="evenodd"/>
+          <path  d="M38.3986,9.97361l-42.0431,0L-3.64445,79.9583l42.0431,0C38.3986,79.9583,38.3986,9.97361,38.3986,9.97361z" stroke="#000000" stroke-miterlimit="10" id="path3791" gorn="0.2.11.0.0.0.0.0.7" stroke-width="0.379167" fill="#9E5500" stroke-linecap="round" stroke-linejoin="round"/>
+          <path  d="M9.32501,35.725l17.6111,0L26.9361,14.6583l-17.6111,0C9.32501,14.6583,9.32501,35.725,9.32501,35.725z" id="path3793" gorn="0.2.11.0.0.0.0.0.8" fill="#D4AA00"/>
+         </g>
+        </g>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g transform="matrix(1, 0, 0, 1, 262.917, 301.847)">
+   <g >
+    <g >
+     <g  id="sot23-5" gorn="0.2.12.0.0">
+      <g >
+       <rect  width="15.75" y="0" x="48.5028" height="106.306" fill="#DCDCDC"/>
+       <rect  width="15.75" y="0" x="123.308" height="106.306" fill="#DCDCDC"/>
+       <rect  width="15.75" y="62.9861" x="85.9056" height="43.3056" fill="#DCDCDC"/>
+       <rect  width="114.167" y="21.6528" x="36.6973" height="62.9861" fill="#303030"/>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+</g></g><g partID='10070'><line stroke-linecap='round' stroke='#8c0000' x1='3012.68' y1='1957.53' x2='3062.68' y2='1957.53' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='3012.68' y1='1957.53' x2='3062.68' y2='1957.53' stroke-width='14' /></g><g partID='10080'><line stroke-linecap='round' stroke='#8c0000' x1='3062.68' y1='1957.53' x2='3062.68' y2='2823.28' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='3062.68' y1='1957.53' x2='3062.68' y2='2823.28' stroke-width='14' /></g><g partID='10090'><line stroke-linecap='round' stroke='#8c0000' x1='3062.68' y1='2823.28' x2='2991.42' y2='2823.28' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='3062.68' y1='2823.28' x2='2991.42' y2='2823.28' stroke-width='14' /></g><g partID='10100'><line stroke-linecap='round' stroke='#8c0000' x1='2991.42' y1='2823.28' x2='2991.42' y2='2980.76' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='2991.42' y1='2823.28' x2='2991.42' y2='2980.76' stroke-width='14' /></g><g partID='10110'><line stroke-linecap='round' stroke='#303030' x1='3112.68' y1='1957.53' x2='3162.68' y2='1957.53' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='3112.68' y1='1957.53' x2='3162.68' y2='1957.53' stroke-width='14' /></g><g partID='10120'><line stroke-linecap='round' stroke='#303030' x1='3162.68' y1='1957.53' x2='3162.68' y2='2705.17' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='3162.68' y1='1957.53' x2='3162.68' y2='2705.17' stroke-width='14' /></g><g partID='10130'><line stroke-linecap='round' stroke='#303030' x1='3162.68' y1='2705.17' x2='3448.9' y2='2705.17' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='3162.68' y1='2705.17' x2='3448.9' y2='2705.17' stroke-width='14' /></g><g partID='10140'><line stroke-linecap='round' stroke='#303030' x1='3448.9' y1='2705.17' x2='3448.9' y2='3080.76' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='3448.9' y1='2705.17' x2='3448.9' y2='3080.76' stroke-width='14' /></g><g partID='10150'><line stroke-linecap='round' stroke='#303030' x1='3448.9' y1='3080.76' x2='3291.42' y2='3080.76' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='3448.9' y1='3080.76' x2='3291.42' y2='3080.76' stroke-width='14' /></g><g partID='10160'><line stroke-linecap='round' stroke='#9a9a9a' x1='3812.68' y1='1957.53' x2='3762.68' y2='1957.53' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#9a9a9a' x1='3812.68' y1='1957.53' x2='3762.68' y2='1957.53' stroke-width='14' /></g><g partID='10170'><line stroke-linecap='round' stroke='#9a9a9a' x1='3762.68' y1='1957.53' x2='3762.68' y2='2587.06' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#9a9a9a' x1='3762.68' y1='1957.53' x2='3762.68' y2='2587.06' stroke-width='14' /></g><g partID='10180'><line stroke-linecap='round' stroke='#9a9a9a' x1='3762.68' y1='2587.06' x2='3091.42' y2='2587.06' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#9a9a9a' x1='3762.68' y1='2587.06' x2='3091.42' y2='2587.06' stroke-width='14' /></g><g partID='10190'><line stroke-linecap='round' stroke='#9a9a9a' x1='3091.42' y1='2587.06' x2='3091.42' y2='2980.76' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#9a9a9a' x1='3091.42' y1='2587.06' x2='3091.42' y2='2980.76' stroke-width='14' /></g><g partID='10200'><line stroke-linecap='round' stroke='#2a6fdb' x1='3291.42' y1='2980.76' x2='3291.42' y2='2646.11' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='3291.42' y1='2980.76' x2='3291.42' y2='2646.11' stroke-width='14' /></g><g partID='10210'><line stroke-linecap='round' stroke='#2a6fdb' x1='3291.42' y1='2646.11' x2='3862.68' y2='2646.11' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='3291.42' y1='2646.11' x2='3862.68' y2='2646.11' stroke-width='14' /></g><g partID='10220'><line stroke-linecap='round' stroke='#2a6fdb' x1='3862.68' y1='2646.11' x2='3862.68' y2='2057.53' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='3862.68' y1='2646.11' x2='3862.68' y2='2057.53' stroke-width='14' /></g><g partID='10230'><line stroke-linecap='round' stroke='#2a6fdb' x1='3862.68' y1='2057.53' x2='3912.68' y2='2057.53' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='3862.68' y1='2057.53' x2='3912.68' y2='2057.53' stroke-width='14' /></g><g partID='10240'><line stroke-linecap='round' stroke='#ad6a38' x1='3912.68' y1='1957.53' x2='3962.68' y2='1957.53' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='3912.68' y1='1957.53' x2='3962.68' y2='1957.53' stroke-width='14' /></g><g partID='10250'><line stroke-linecap='round' stroke='#ad6a38' x1='3962.68' y1='1957.53' x2='3962.68' y2='2508.32' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='3962.68' y1='1957.53' x2='3962.68' y2='2508.32' stroke-width='14' /></g><g partID='10260'><line stroke-linecap='round' stroke='#ad6a38' x1='3962.68' y1='2508.31' x2='2833.94' y2='2508.31' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='3962.68' y1='2508.31' x2='2833.94' y2='2508.31' stroke-width='14' /></g><g partID='10270'><line stroke-linecap='round' stroke='#ad6a38' x1='2833.94' y1='2508.31' x2='2833.94' y2='3080.76' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='2833.94' y1='2508.31' x2='2833.94' y2='3080.76' stroke-width='14' /></g><g partID='10280'><line stroke-linecap='round' stroke='#ad6a38' x1='2833.94' y1='3080.76' x2='2991.42' y2='3080.76' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='2833.94' y1='3080.76' x2='2991.42' y2='3080.76' stroke-width='14' /></g><g partID='10290'><line stroke-linecap='round' stroke='#d6d63a' x1='3512.68' y1='557.528' x2='3512.68' y2='28' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#fff800' x1='3512.68' y1='557.528' x2='3512.68' y2='28' stroke-width='14' /></g><g partID='10300'><line stroke-linecap='round' stroke='#d6d63a' x1='3512.68' y1='28' x2='1337.88' y2='28' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#fff800' x1='3512.68' y1='28' x2='1337.88' y2='28' stroke-width='14' /></g><g partID='10310'><line stroke-linecap='round' stroke='#d6d63a' x1='1337.88' y1='28' x2='1337.88' y2='2075.24' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#fff800' x1='1337.88' y1='28' x2='1337.88' y2='2075.24' stroke-width='14' /></g><g partID='10320'><line stroke-linecap='round' stroke='#d6d63a' x1='1337.88' y1='2075.24' x2='686.698' y2='2075.24' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#fff800' x1='1337.88' y1='2075.24' x2='686.698' y2='2075.24' stroke-width='14' /></g><g partID='10330'><line stroke-linecap='round' stroke='#d6d63a' x1='686.698' y1='2075.24' x2='686.698' y2='1610.68' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#fff800' x1='686.698' y1='2075.24' x2='686.698' y2='1610.68' stroke-width='14' /></g><g partID='10340'><line stroke-linecap='round' stroke='#00a527' x1='3512.68' y1='657.528' x2='3462.68' y2='657.528' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#25cc35' x1='3512.68' y1='657.528' x2='3462.68' y2='657.528' stroke-width='14' /></g><g partID='10350'><line stroke-linecap='round' stroke='#00a527' x1='3462.68' y1='657.528' x2='3462.68' y2='106.74' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#25cc35' x1='3462.68' y1='657.528' x2='3462.68' y2='106.74' stroke-width='14' /></g><g partID='10360'><line stroke-linecap='round' stroke='#00a527' x1='3462.68' y1='106.74' x2='1416.62' y2='106.74' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#25cc35' x1='3462.68' y1='106.74' x2='1416.62' y2='106.74' stroke-width='14' /></g><g partID='10370'><line stroke-linecap='round' stroke='#00a527' x1='1416.62' y1='106.74' x2='1416.62' y2='2173.67' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#25cc35' x1='1416.62' y1='106.74' x2='1416.62' y2='2173.67' stroke-width='14' /></g><g partID='10380'><line stroke-linecap='round' stroke='#00a527' x1='1416.62' y1='2173.67' x2='586.698' y2='2173.67' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#25cc35' x1='1416.62' y1='2173.67' x2='586.698' y2='2173.67' stroke-width='14' /></g><g partID='10390'><line stroke-linecap='round' stroke='#00a527' x1='586.698' y1='2173.67' x2='586.698' y2='1610.68' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#25cc35' x1='586.698' y1='2173.67' x2='586.698' y2='1610.68' stroke-width='14' /></g><g partID='10400'><line stroke-linecap='round' stroke='#303030' x1='3532.37' y1='2257.53' x2='3532.37' y2='2358.71' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='3532.37' y1='2257.53' x2='3532.37' y2='2358.71' stroke-width='14' /></g><g partID='10410'><line stroke-linecap='round' stroke='#303030' x1='3532.37' y1='2358.71' x2='486.698' y2='2358.71' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='3532.37' y1='2358.71' x2='486.698' y2='2358.71' stroke-width='14' /></g><g partID='10420'><line stroke-linecap='round' stroke='#303030' x1='486.698' y1='2358.71' x2='486.698' y2='1610.68' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='486.698' y1='2358.71' x2='486.698' y2='1610.68' stroke-width='14' /></g><g partID='10430'><line stroke-linecap='round' stroke='#8c0000' x1='3332.37' y1='2257.53' x2='3332.37' y2='2453.2' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='3332.37' y1='2257.53' x2='3332.37' y2='2453.2' stroke-width='14' /></g><g partID='10440'><line stroke-linecap='round' stroke='#8c0000' x1='3332.37' y1='2453.2' x2='286.698' y2='2453.2' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='3332.37' y1='2453.2' x2='286.698' y2='2453.2' stroke-width='14' /></g><g partID='10450'><line stroke-linecap='round' stroke='#8c0000' x1='286.698' y1='2453.2' x2='286.698' y2='1610.68' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='286.698' y1='2453.2' x2='286.698' y2='1610.68' stroke-width='14' /></g></svg>

@@ -165,6 +165,31 @@ The MQ-2 (LPG, propane, methane, smoke, hydrogen, alcohol) drifts, needs a 24-48
 Mount it on the wall near but not above the stove (no steam or grease), away from the extractor hood. The heater is hot: keep flammables and water away. The AO divider (R1 10 k / R2 20 k) brings the 0..5 V output to 0..3.33 V; never connect AO directly to J2-33.
 The MQ-2 parts stay in the design (optional); the TSL2591 sits on the opposite side of the shield from the ESP-01S antenna and, via wires, away from the MQ-2 heater.
 
+## Jumper-wire version (no stripboard, no capacitor, no resistor, no MQ-2)
+
+What the user wires now for the first test: FPB-RX140 + ESP-01S + Adafruit TSL2591 joined with Dupont wires only. Files in `wiring/`
+(the stripboard design above is untouched): `FPB_RX140_bathroom_wiring.fzz` (Fritzing 0.9.3b), `images/FPB_RX140_bathroom_wiring_breadboard.png|svg`,
+`images/FPB_RX140_bathroom_wiring_schematic.png|svg`, `gen_wiring.py` (generator), `check_wiring.py` (netlist check, `--selftest` = mutation test),
+`render_wiring.py` (batch export with the installed Fritzing, like `tools/render_previews.py`). PCB view: parts placed, no traces (not used).
+
+| From | To | Wire | Colour |
+|---|---|---|---|
+| FPB J2 pin 8 (VCC 3V3) | ESP-01S 3V3 | female-female | red |
+| FPB J2 pin 10 (GND) | ESP-01S GND | female-female | black |
+| FPB J2 pin 26 (PD0 TXD6) | ESP-01S RXD | female-female | orange |
+| ESP-01S TXD | FPB J2 pin 25 (PD1 RXD6) | female-female | blue |
+| FPB J2 pin 24 (PD2), optional | ESP-01S RST | female-female | grey |
+| FPB J1 pin 23 (P17, SDA) | TSL2591 SDA | female-female | yellow |
+| FPB J1 pin 24 (P16, SCL) | TSL2591 SCL | female-female | green |
+| Arduino J9-4 (3.3 V) | TSL2591 VIN | male-to-female | red |
+| Arduino J9-6 (GND) | TSL2591 GND | male-to-female | black |
+
+ESP-01S EN, GPIO0, GPIO2 and TSL2591 3Vo, INT stay open (the ESP-01S has on-board pull-ups). J2 VCC/GND are taken by the ESP-01S, hence the TSL2591 power comes
+from the female Arduino header J9. **No capacitor is needed for the test; if the ESP-01S keeps resetting, add 100-470 uF across its 3V3/GND.**
+J1 P16/P17 (pins 24/23) and the J9 pin order (NC IOREF RESET 3V3 5V GND GND VIN) are inferred like the J2 pins: check P17 beeps to Arduino J10-9 (SDA), P16 to J10-10 (SCL)
+before powering. `wiring/parts/` holds three part copies made for this diagram (FPB with J9-4/J9-6 connectors, ESP-01S standalone, notes box).
+Check: `python3 wiring/check_wiring.py` (geometry + XML netlist, breadboard and schematic) and `python3 wiring/check_wiring.py --selftest`.
+
 ## Routed PCB version (unchanged design, renamed)
 
 Same 56 x 44 mm outline, J1/J2 2x20 sockets, ESP-01S in the left corner with antenna keep-out, J3/J4 headers on the right, 0 vias, 2 layers (min clearance 0.27 mm).

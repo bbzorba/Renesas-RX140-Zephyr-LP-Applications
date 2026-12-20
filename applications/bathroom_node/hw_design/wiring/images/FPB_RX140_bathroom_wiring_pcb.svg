@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<!-- Created with Fritzing (http://www.fritzing.org/) -->
+<svg xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' version='1.2' baseProfile='tiny' x='0in' y='0in' width='3.93701in' height='3.93701in' viewBox='0 0 3937.01 3937.01' >
+<g partID='10060'><g xmlns="http://www.w3.org/2000/svg" id="board">
+ <rect xmlns="http://www.w3.org/2000/svg" width="3929.01" y="4" x="4" stroke="#111111" fill-opacity="0.5" id="boardoutline" stroke-width="8" height="3929.01" fill="#ffffff"/>
+</g>
+</g><g partID='10062'><g xmlns="http://www.w3.org/2000/svg" id="silkscreen0">
+ <rect xmlns="http://www.w3.org/2000/svg" width="3929.01" y="4" x="4" stroke="#000000" stroke-width="8" height="3929.01" fill="none"/>
+</g>
+</g><g partID='10030'><g transform='translate(984.252,2755.91)' ><g xmlns="http://www.w3.org/2000/svg" id="copper0">
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="874.409" r="26.5748" id="connector0pin" cy="506.299" stroke-width="13.7795" fill="none"/>
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="874.409" r="26.5748" id="connector1pin" cy="406.299" stroke-width="13.7795" fill="none"/>
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="874.409" r="26.5748" id="connector2pin" cy="306.299" stroke-width="13.7795" fill="none"/>
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="874.409" r="26.5748" id="connector3pin" cy="206.299" stroke-width="13.7795" fill="none"/>
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="974.409" r="26.5748" id="connector4pin" cy="506.299" stroke-width="13.7795" fill="none"/>
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="974.409" r="26.5748" id="connector5pin" cy="406.299" stroke-width="13.7795" fill="none"/>
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="974.409" r="26.5748" id="connector6pin" cy="306.299" stroke-width="13.7795" fill="none"/>
+ <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="974.409" r="26.5748" id="connector7pin" cy="206.299" stroke-width="13.7795" fill="none"/>
+</g>
+</g></g><g partID='10032'><g transform='translate(984.252,2755.91)' ><g xmlns="http://www.w3.org/2000/svg" id="copper1">
+ <g xmlns="http://www.w3.org/2000/svg" id="copper0">
+  <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="874.409" r="26.5748" id="connector0pin" cy="506.299" stroke-width="13.7795" fill="none"/>
+  <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="874.409" r="26.5748" id="connector1pin" cy="406.299" stroke-width="13.7795" fill="none"/>
+  <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="874.409" r="26.5748" id="connector2pin" cy="306.299" stroke-width="13.7795" fill="none"/>
+  <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="874.409" r="26.5748" id="connector3pin" cy="206.299" stroke-width="13.7795" fill="none"/>
+  <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="974.409" r="26.5748" id="connector4pin" cy="506.299" stroke-width="13.7795" fill="none"/>
+  <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="974.409" r="26.5748" id="connector5pin" cy="406.299" stroke-width="13.7795" fill="none"/>
+  <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="974.409" r="26.5748" id="connector6pin" cy="306.299" stroke-width="13.7795" fill="none"/>
+  <circle xmlns="http://www.w3.org/2000/svg" stroke="#F7BD13" cx="974.409" r="26.5748" id="connector7pin" cy="206.299" stroke-width="13.7795" fill="none"/>
+ </g>
+</g>
+</g></g><g partID='10031'><g transform='translate(984.252,2755.91)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <rect xmlns="http://www.w3.org/2000/svg" width="974.409" y="70.8661" x="70.8661" stroke="#000000" height="570.866" stroke-width="7.87402" fill="none"/>
+ <rect xmlns="http://www.w3.org/2000/svg" width="464.567" y="11.811" x="11.811" stroke="#000000" height="688.976" stroke-width="5.90551" fill="none" stroke-dasharray="0.8,0.6"/>
+ <path xmlns="http://www.w3.org/2000/svg" d="M11.811,11.811L476.378,700.787M11.811,700.787L476.378,11.811" stroke="#000000" stroke-width="5.90551"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="297.244" text-anchor="middle" x="244.094" font-size="35.4331" font-family="OCRA" fill="#000000">NO COPPER</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="344.488" text-anchor="middle" x="244.094" font-size="35.4331" font-family="OCRA" fill="#000000">ANTENNA</text>
+ <path xmlns="http://www.w3.org/2000/svg" d="M417.323,11.811L417.323,700.787" stroke="#000000" stroke-width="11.811"/>
+ <text xmlns="http://www.w3.org/2000/svg" y="51.1811" text-anchor="start" x="433.071" font-size="23.622" font-family="OCRA" fill="#000000">board edge</text>
+ <text xmlns="http://www.w3.org/2000/svg" y="110.236" text-anchor="end" x="994.094" font-size="27.5591" font-family="OCRA" fill="#000000">M1 ESP-01S (2x4 socket, TOP side, antenna left)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" width="74.8031" y="168.898" x="837.008" stroke="#000000" height="74.8031" stroke-width="7.87402" fill="none"/>
+</g>
+</g></g><g partID='10020'><g transform='translate(196.851,196.851)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <text xmlns="http://www.w3.org/2000/svg" y="47.2441" text-anchor="start" x="0" font-size="31.4961" font-family="OCRA" fill="#000000">FPB-RX140 v1 (reference only, not part of the shield PCB)</text>
+</g>
+</g></g><g partID='10061'><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
+ <rect xmlns="http://www.w3.org/2000/svg" width="3929.01" y="4" x="4" stroke="#000000" stroke-width="8" height="3929.01" fill="none"/>
+</g>
+</g></svg>
