@@ -122,6 +122,13 @@ int gas_build_json(char *out, size_t cap, const struct gas_json_in *in)
 			return -1;
 		}
 		n += m;
+		if (in->lux_diag != NULL) {
+			m = snprintf(out + n, cap - (size_t)n, ",\"lux_diag\":\"%s\"", in->lux_diag);
+			if (m < 0 || (size_t)m >= cap - (size_t)n) {
+				return -1;
+			}
+			n += m;
+		}
 	}
 	if ((size_t)n + 2 > cap) {
 		return -1;

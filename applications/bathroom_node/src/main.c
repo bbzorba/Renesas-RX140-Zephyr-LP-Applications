@@ -130,7 +130,7 @@ static void lux_led_start(void)
 
 	(void)lux_src_init();
 	lux_window = true;
-	lux_cycle_at = now;
+	lux_cycle_at = now + 2000; /* first result after the worker probed */
 	lux_window_end = now + APP_LUX_LED_WINDOW_MS;
 }
 
@@ -291,6 +291,7 @@ static int publish_state(void)
 #if defined(CONFIG_APP_LUX_ENABLED)
 	in.lux_enabled = 1;
 	in.lux_dl = lux_src_read_dl();
+	in.lux_diag = lux_src_diag();
 #endif
 	n = gas_build_json(json, sizeof(json), &in);
 	if (n <= 0) {

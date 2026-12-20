@@ -53,6 +53,7 @@ struct gas_json_in {
 	const struct gas *g;
 	int lux_enabled; /* 1: append "lux" */
 	int lux_dl;      /* deci-lux, LUX_NA (-1) = N/A */
+	const char *lux_diag; /* NULL = omitted, else "lux_diag":"..." (I2C/sensor state) */
 };
 
 /* Returns the length, or -1 if it does not fit (buffer is then not usable). */

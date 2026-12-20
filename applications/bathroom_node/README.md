@@ -107,6 +107,14 @@ mV).
    flash. Check against a harmless test (a lighter's unlit gas) that it rises; check that cooking steam and fumes
    do not trigger it falsely, otherwise raise the threshold.
 
+
+**1.4.0 (2026-12-20):** the TSL2591 I2C work runs in its own low-priority thread. The Zephyr v4.4.0 RX RIIC
+driver (DTC mode) spins while the bus is busy and waits for the end interrupt without a timeout; on the board
+the first probe hung main() before Wi-Fi (no LED2 pattern, no MQTT). State JSON adds `"lux_diag"`:
+`ok | no_ack | id_0xNN | init_fail | bus_hung | probing` + ` sda<0|1> scl<0|1>` (P17/P16 line levels).
+**Warning:** the ESP-01S got very hot when wired per the J2 table (pins inferred, never measured): measure
+J2 3V3/GND with a meter before plugging the ESP-01S in again; it may be damaged.
+
 ## Topics and payload
 
 | Topic | Content |
