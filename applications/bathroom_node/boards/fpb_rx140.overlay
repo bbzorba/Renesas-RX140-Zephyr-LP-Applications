@@ -1,13 +1,11 @@
 /*
  * FPB-RX140 overlay for bathroom_node.
  *
- * ESP-01S on the J2 breakout header (2x20 male, bottom of the board). Column c = 1..20 from
- * the left (J2 pin 1 = square pad, outer row, left end); outer row pin 2c-1, inner row pin 2c.
- * Pin identity is inferred from the silkscreen + RX140 package order, verify with a meter (README):
- *   J2 col 13 inner = PD0 TXD6 -> ESP RXD     (same net as Arduino J12-2 / D1)
- *   J2 col 13 outer = PD1 RXD6 <- ESP TXD     (same net as Arduino J12-1 / D0)
- *   J2 col 12 inner = PD2      -> ESP RST (open drain, active low)
- *   J2 col 4 inner  = VCC 3.3 V -> ESP 3V3 and EN, J2 col 5 inner = GND
+ * ESP-01S on the Arduino Uno header (FPB-RX140 v1 User's Manual R20UT5376EG0100, Table 8):
+ *   J12-2 D1/TX = PD0 TXD6 -> ESP RX
+ *   J12-1 D0/RX = PD1 RXD6 <- ESP TX
+ *   J12-5 D4    = P21      -> ESP EN (CH_PD), push-pull, high = run, low = chip off (hard reset)
+ *   J9-4 3.3V -> ESP 3V3, J9-6 GND -> ESP GND; ESP RST, IO0, IO2 not connected.
  * Console/log stays on uart5 (SCI5, Pmod 1 PA4/PA3).
  * LED1 = led0 (P20), LED2 = led1 (P32), SW1 = sw0 (P30) come from the board dts.
  *
@@ -50,8 +48,8 @@
 
 / {
 	zephyr,user {
-		/* logical 1 = ESP in reset (pin driven low) */
-		esp-reset-gpios = <&ioportd 2 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+		/* ESP EN on P21 (Arduino D4): logical 1 = ESP off (EN low); push-pull, EN needs a real high */
+		esp-reset-gpios = <&ioport2 1 GPIO_ACTIVE_LOW>;
 	};
 };
 

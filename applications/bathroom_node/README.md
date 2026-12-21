@@ -122,15 +122,15 @@ Drawing: `hw_design/wiring/images/FPB_RX140_ESP01S_arduino_header.png` (`hw_desi
 | ESP-01S (label on module) | FPB-RX140 | MCU |
 |---|---|---|
 | 3V3 | J9-4 "3.3V" | 3.3 V regulator (E24 closed) |
-| EN (CH_PD) | J9-4 "3.3V" | - |
+| EN (CH_PD) | J12-5 "D4" | P21, firmware output (high = run, low = ESP off; used as the hard reset) |
 | GND | J9-6 or J9-7 "GND" | GND |
 | TX | J12-1 "D0/RX" | PD1 RXD6 |
 | RX | J12-2 "D1/TX" | PD0 TXD6 |
-| RST, IO0, IO2 | not connected | (PD2 reaches J9-3 only with E27 closed; firmware falls back to AT+RST) |
+| RST, IO0, IO2 | not connected | (1.4.1: the hard reset pulses EN on P21 instead of RST on PD2) |
 
 Before connecting: jumper J7 on pins 1-2 (Board_VCC = 3.3 V, else the MCU I/O and D1/TX are 5 V); J9-5 "5V" stays
 unused (open at shipping, E23). The old ESP-01S overheated: first measure its 3V3-GND resistance (a few ohms = damaged),
-then power it alone (3V3, EN, GND only) for 10 s and check it stays cool before adding TX/RX. The `.fzz` wiring and the
+then power it alone (3V3 and GND, EN to J9-4 3.3V for this test) for 10 s and check it stays cool before adding TX/RX. The `.fzz` wiring and the
 J2 table above use inferred J2 pins and are superseded.
 
 ## Topics and payload
