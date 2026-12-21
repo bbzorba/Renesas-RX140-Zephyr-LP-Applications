@@ -2,48 +2,48 @@
 <!-- Created with Fritzing (http://www.fritzing.org/) -->
 <svg xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' version='1.2' baseProfile='tiny' x='0in' y='0in' width='3.93701in' height='3.93701in' viewBox='0 0 3937.01 3937.01' >
 <g partID='10050'><g xmlns="http://www.w3.org/2000/svg" id="board">
- <rect xmlns="http://www.w3.org/2000/svg" height="3929.01" fill="#ffffff" width="3929.01" y="4" x="4" id="boardoutline" fill-opacity="0.5" stroke="#111111" stroke-width="8"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#ffffff" stroke-width="8" height="3929.01" y="4" fill-opacity="0.5" stroke="#111111" id="boardoutline" width="3929.01" x="4"/>
 </g>
 </g><g partID='10052'><g xmlns="http://www.w3.org/2000/svg" id="silkscreen0">
- <rect xmlns="http://www.w3.org/2000/svg" height="3929.01" fill="none" width="3929.01" y="4" x="4" stroke="#000000" stroke-width="8"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="8" height="3929.01" y="4" stroke="#000000" width="3929.01" x="4"/>
 </g>
 </g><g partID='10030'><g transform='translate(984.252,2755.91)' ><g xmlns="http://www.w3.org/2000/svg" id="copper0">
- <circle xmlns="http://www.w3.org/2000/svg" cx="874.409" r="26.5748" cy="506.299" fill="none" id="connector0pin" stroke="#F7BD13" stroke-width="13.7795"/>
- <circle xmlns="http://www.w3.org/2000/svg" cx="874.409" r="26.5748" cy="406.299" fill="none" id="connector1pin" stroke="#F7BD13" stroke-width="13.7795"/>
- <circle xmlns="http://www.w3.org/2000/svg" cx="874.409" r="26.5748" cy="306.299" fill="none" id="connector2pin" stroke="#F7BD13" stroke-width="13.7795"/>
- <circle xmlns="http://www.w3.org/2000/svg" cx="874.409" r="26.5748" cy="206.299" fill="none" id="connector3pin" stroke="#F7BD13" stroke-width="13.7795"/>
- <circle xmlns="http://www.w3.org/2000/svg" cx="974.409" r="26.5748" cy="506.299" fill="none" id="connector4pin" stroke="#F7BD13" stroke-width="13.7795"/>
- <circle xmlns="http://www.w3.org/2000/svg" cx="974.409" r="26.5748" cy="406.299" fill="none" id="connector5pin" stroke="#F7BD13" stroke-width="13.7795"/>
- <circle xmlns="http://www.w3.org/2000/svg" cx="974.409" r="26.5748" cy="306.299" fill="none" id="connector6pin" stroke="#F7BD13" stroke-width="13.7795"/>
- <circle xmlns="http://www.w3.org/2000/svg" cx="974.409" r="26.5748" cy="206.299" fill="none" id="connector7pin" stroke="#F7BD13" stroke-width="13.7795"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="506.299" r="26.5748" fill="none" stroke-width="13.7795" cx="874.409" stroke="#F7BD13" id="connector0pin"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="406.299" r="26.5748" fill="none" stroke-width="13.7795" cx="874.409" stroke="#F7BD13" id="connector1pin"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="306.299" r="26.5748" fill="none" stroke-width="13.7795" cx="874.409" stroke="#F7BD13" id="connector2pin"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="206.299" r="26.5748" fill="none" stroke-width="13.7795" cx="874.409" stroke="#F7BD13" id="connector3pin"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="506.299" r="26.5748" fill="none" stroke-width="13.7795" cx="974.409" stroke="#F7BD13" id="connector4pin"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="406.299" r="26.5748" fill="none" stroke-width="13.7795" cx="974.409" stroke="#F7BD13" id="connector5pin"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="306.299" r="26.5748" fill="none" stroke-width="13.7795" cx="974.409" stroke="#F7BD13" id="connector6pin"/>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="206.299" r="26.5748" fill="none" stroke-width="13.7795" cx="974.409" stroke="#F7BD13" id="connector7pin"/>
 </g>
 </g></g><g partID='10032'><g transform='translate(984.252,2755.91)' ><g xmlns="http://www.w3.org/2000/svg" id="copper1">
  <g xmlns="http://www.w3.org/2000/svg" id="copper0">
-  <circle xmlns="http://www.w3.org/2000/svg" cx="874.409" r="26.5748" cy="506.299" fill="none" id="connector0pin" stroke="#F7BD13" stroke-width="13.7795"/>
-  <circle xmlns="http://www.w3.org/2000/svg" cx="874.409" r="26.5748" cy="406.299" fill="none" id="connector1pin" stroke="#F7BD13" stroke-width="13.7795"/>
-  <circle xmlns="http://www.w3.org/2000/svg" cx="874.409" r="26.5748" cy="306.299" fill="none" id="connector2pin" stroke="#F7BD13" stroke-width="13.7795"/>
-  <circle xmlns="http://www.w3.org/2000/svg" cx="874.409" r="26.5748" cy="206.299" fill="none" id="connector3pin" stroke="#F7BD13" stroke-width="13.7795"/>
-  <circle xmlns="http://www.w3.org/2000/svg" cx="974.409" r="26.5748" cy="506.299" fill="none" id="connector4pin" stroke="#F7BD13" stroke-width="13.7795"/>
-  <circle xmlns="http://www.w3.org/2000/svg" cx="974.409" r="26.5748" cy="406.299" fill="none" id="connector5pin" stroke="#F7BD13" stroke-width="13.7795"/>
-  <circle xmlns="http://www.w3.org/2000/svg" cx="974.409" r="26.5748" cy="306.299" fill="none" id="connector6pin" stroke="#F7BD13" stroke-width="13.7795"/>
-  <circle xmlns="http://www.w3.org/2000/svg" cx="974.409" r="26.5748" cy="206.299" fill="none" id="connector7pin" stroke="#F7BD13" stroke-width="13.7795"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cy="506.299" r="26.5748" fill="none" stroke-width="13.7795" cx="874.409" stroke="#F7BD13" id="connector0pin"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cy="406.299" r="26.5748" fill="none" stroke-width="13.7795" cx="874.409" stroke="#F7BD13" id="connector1pin"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cy="306.299" r="26.5748" fill="none" stroke-width="13.7795" cx="874.409" stroke="#F7BD13" id="connector2pin"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cy="206.299" r="26.5748" fill="none" stroke-width="13.7795" cx="874.409" stroke="#F7BD13" id="connector3pin"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cy="506.299" r="26.5748" fill="none" stroke-width="13.7795" cx="974.409" stroke="#F7BD13" id="connector4pin"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cy="406.299" r="26.5748" fill="none" stroke-width="13.7795" cx="974.409" stroke="#F7BD13" id="connector5pin"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cy="306.299" r="26.5748" fill="none" stroke-width="13.7795" cx="974.409" stroke="#F7BD13" id="connector6pin"/>
+  <circle xmlns="http://www.w3.org/2000/svg" cy="206.299" r="26.5748" fill="none" stroke-width="13.7795" cx="974.409" stroke="#F7BD13" id="connector7pin"/>
  </g>
 </g>
 </g></g><g partID='10031'><g transform='translate(984.252,2755.91)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
- <rect xmlns="http://www.w3.org/2000/svg" height="570.866" fill="none" y="70.8661" width="974.409" x="70.8661" stroke="#000000" stroke-width="7.87402"/>
- <rect xmlns="http://www.w3.org/2000/svg" stroke-dasharray="0.8,0.6" height="688.976" fill="none" y="11.811" width="464.567" x="11.811" stroke="#000000" stroke-width="5.90551"/>
- <path xmlns="http://www.w3.org/2000/svg" d="M11.811,11.811L476.378,700.787M11.811,700.787L476.378,11.811" stroke="#000000" stroke-width="5.90551"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" text-anchor="middle" fill="#000000" y="297.244" x="244.094" font-size="35.4331">NO COPPER</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" text-anchor="middle" fill="#000000" y="344.488" x="244.094" font-size="35.4331">ANTENNA</text>
- <path xmlns="http://www.w3.org/2000/svg" d="M417.323,11.811L417.323,700.787" stroke="#000000" stroke-width="11.811"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" text-anchor="start" fill="#000000" y="51.1811" x="433.071" font-size="23.622">board edge</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" text-anchor="end" fill="#000000" y="110.236" x="994.094" font-size="27.5591">M1 ESP-01S (2x4 socket, TOP side, antenna left)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="74.8031" fill="none" y="168.898" width="74.8031" x="837.008" stroke="#000000" stroke-width="7.87402"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="none" y="70.8661" height="570.866" stroke-width="7.87402" stroke="#000000" x="70.8661" width="974.409"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="none" y="11.811" height="688.976" stroke-width="5.90551" stroke-dasharray="0.8,0.6" stroke="#000000" x="11.811" width="464.567"/>
+ <path xmlns="http://www.w3.org/2000/svg" stroke-width="5.90551" stroke="#000000" d="M11.811,11.811L476.378,700.787M11.811,700.787L476.378,11.811"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" fill="#000000" y="297.244" font-size="35.4331" text-anchor="middle" x="244.094">NO COPPER</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" fill="#000000" y="344.488" font-size="35.4331" text-anchor="middle" x="244.094">ANTENNA</text>
+ <path xmlns="http://www.w3.org/2000/svg" stroke-width="11.811" stroke="#000000" d="M417.323,11.811L417.323,700.787"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" fill="#000000" y="51.1811" font-size="23.622" text-anchor="start" x="433.071">board edge</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" fill="#000000" y="110.236" font-size="27.5591" text-anchor="end" x="994.094">M1 ESP-01S (2x4 socket, TOP side, antenna left)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="none" y="168.898" height="74.8031" stroke-width="7.87402" stroke="#000000" x="837.008" width="74.8031"/>
 </g>
 </g></g><g partID='10020'><g transform='translate(196.851,196.851)' ><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
- <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" text-anchor="start" fill="#000000" y="47.2441" x="0" font-size="31.4961">FPB-RX140 v1 (reference only, not part of the shield PCB)</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="OCRA" fill="#000000" y="47.2441" font-size="31.4961" text-anchor="start" x="0">FPB-RX140 v1 (reference only, not part of the shield PCB)</text>
 </g>
 </g></g><g partID='10051'><g xmlns="http://www.w3.org/2000/svg" id="silkscreen">
- <rect xmlns="http://www.w3.org/2000/svg" height="3929.01" fill="none" width="3929.01" y="4" x="4" stroke="#000000" stroke-width="8"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="8" height="3929.01" y="4" stroke="#000000" width="3929.01" x="4"/>
 </g>
 </g></svg>

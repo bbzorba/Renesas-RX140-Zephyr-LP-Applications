@@ -119,7 +119,7 @@ J2 3V3/GND with a meter before plugging the ESP-01S in again; it may be damaged.
 **ESP-01S wiring (2026-12-21, replaces the J2 table): Arduino Uno header, pins from the FPB-RX140 v1 User's Manual
 (R20UT5376EG0100, Table 8), not inferred.** Same MCU pins as before (SCI6), so the firmware is unchanged.
 Drawings: Fritzing `hw_design/wiring/FPB_RX140_bathroom_wiring.fzz`, breadboard view
-`hw_design/wiring/images/FPB_RX140_bathroom_wiring_breadboard.png` (ESP-01S wired directly; J12 is drawn next to J9), and
+`hw_design/wiring/images/FPB_RX140_bathroom_wiring_breadboard.png` (ESP-01S wired directly; Arduino headers at their real positions, UM Figure 17), and
 `hw_design/wiring/images/FPB_RX140_ESP01S_arduino_header.png` (`hw_design/wiring/draw_esp01s_arduino.py`).
 
 | ESP-01S (label on module) | FPB-RX140 | MCU |

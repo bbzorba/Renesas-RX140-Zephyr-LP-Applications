@@ -1,222 +1,269 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <!-- Created with Fritzing (http://www.fritzing.org/) -->
-<svg xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' version='1.2' baseProfile='tiny' x='0in' y='0in' width='7.83465in' height='3.87638in' viewBox='0 0 7834.65 3876.38' >
-<g partID='10010'><g transform='translate(3897.64,0)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
- <rect xmlns="http://www.w3.org/2000/svg" height="2417.32" rx="39.3701" fill="#ffffff" y="11.811" width="3913.39" x="11.811" fill-opacity="0.9" stroke="#555555" stroke-width="9.84252"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" font-weight="bold" fill="#000000" y="236.22" x="118.11" font-size="118.11">Bathroom node: FPB-RX140 + ESP-01S, Dupont wires</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="62.9921" rx="15.748" fill="#cc1414" y="409.449" width="275.591" x="118.11" stroke="#000000" stroke-width="4.72441"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#000000" y="472.441" x="472.441" font-size="94.4882">ESP-01S 3V3  ->  J9-4 "3.3V"</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="62.9921" rx="15.748" fill="#303030" y="566.929" width="275.591" x="118.11" stroke="#000000" stroke-width="4.72441"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#000000" y="629.921" x="472.441" font-size="94.4882">ESP-01S GND  ->  J9-6 "GND"</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="62.9921" rx="15.748" fill="#ef6100" y="724.409" width="275.591" x="118.11" stroke="#000000" stroke-width="4.72441"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#000000" y="787.402" x="472.441" font-size="94.4882">ESP-01S EN  ->  J12-5 "D4" (P21, driven high; low = hard reset)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="62.9921" rx="15.748" fill="#1f9d4d" y="881.89" width="275.591" x="118.11" stroke="#000000" stroke-width="4.72441"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#000000" y="944.882" x="472.441" font-size="94.4882">ESP-01S TX  ->  J12-1 "D0/RX" (PD1 RXD6)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="62.9921" rx="15.748" fill="#2a6fdb" y="1039.37" width="275.591" x="118.11" stroke="#000000" stroke-width="4.72441"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#000000" y="1102.36" x="472.441" font-size="94.4882">ESP-01S RX  &lt;-  J12-2 "D1/TX" (PD0 TXD6)</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#7a1010" y="1318.9" x="118.11" font-size="90.5512">Pins: FPB-RX140 v1 User's Manual R20UT5376EG0100, Table 8.</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#7a1010" y="1460.63" x="118.11" font-size="90.5512">Jumper J7 on pins 1-2 (Board_VCC = 3.3 V).</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#7a1010" y="1602.36" x="118.11" font-size="90.5512">Never connect 5 V to the ESP-01S.</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#7a1010" y="1744.09" x="118.11" font-size="90.5512">ESP-01S RST, IO0, IO2: not connected.</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#7a1010" y="1885.83" x="118.11" font-size="90.5512">Firmware: bathroom_node 1.4.1 (SCI6, 115200 baud).</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#7a1010" y="2027.56" x="118.11" font-size="90.5512">J12 is drawn next to J9 for readability; on the board it is</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#7a1010" y="2169.29" x="118.11" font-size="90.5512">on the opposite long side. Follow the silkscreen.</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#7a1010" y="2311.02" x="118.11" font-size="90.5512">Power the board off while wiring.</text>
+<svg xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' version='1.2' baseProfile='tiny' x='0in' y='0in' width='8.22835in' height='4.27008in' viewBox='0 0 8228.35 4270.08' >
+<g partID='10010'><g transform='translate(4291.34,0)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" rx="39.3701" fill="#ffffff" y="11.811" height="2417.32" stroke-width="9.84252" fill-opacity="0.9" stroke="#555555" x="11.811" width="3913.39"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#000000" y="236.22" font-size="118.11" font-weight="bold" text-anchor="start" x="118.11">Bathroom node: FPB-RX140 + ESP-01S, Dupont wires</text>
+ <rect xmlns="http://www.w3.org/2000/svg" rx="15.748" fill="#cc1414" y="409.449" height="62.9921" stroke-width="4.72441" stroke="#000000" x="118.11" width="275.591"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#000000" y="472.441" font-size="94.4882" text-anchor="start" x="472.441">ESP-01S 3V3  ->  J9-4 "3.3V"</text>
+ <rect xmlns="http://www.w3.org/2000/svg" rx="15.748" fill="#303030" y="566.929" height="62.9921" stroke-width="4.72441" stroke="#000000" x="118.11" width="275.591"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#000000" y="629.921" font-size="94.4882" text-anchor="start" x="472.441">ESP-01S GND  ->  J9-6 "GND"</text>
+ <rect xmlns="http://www.w3.org/2000/svg" rx="15.748" fill="#ef6100" y="724.409" height="62.9921" stroke-width="4.72441" stroke="#000000" x="118.11" width="275.591"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#000000" y="787.402" font-size="94.4882" text-anchor="start" x="472.441">ESP-01S EN  ->  J12-5 "D4" (P21, driven high; low = hard reset)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" rx="15.748" fill="#1f9d4d" y="881.89" height="62.9921" stroke-width="4.72441" stroke="#000000" x="118.11" width="275.591"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#000000" y="944.882" font-size="94.4882" text-anchor="start" x="472.441">ESP-01S TX  ->  J12-1 "D0/RX" (PD1 RXD6)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" rx="15.748" fill="#2a6fdb" y="1039.37" height="62.9921" stroke-width="4.72441" stroke="#000000" x="118.11" width="275.591"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#000000" y="1102.36" font-size="94.4882" text-anchor="start" x="472.441">ESP-01S RX  &lt;-  J12-2 "D1/TX" (PD0 TXD6)</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#7a1010" y="1318.9" font-size="90.5512" text-anchor="start" x="118.11">Pins: FPB-RX140 v1 User's Manual R20UT5376EG0100, Table 8.</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#7a1010" y="1460.63" font-size="90.5512" text-anchor="start" x="118.11">Jumper J7 on pins 1-2 (Board_VCC = 3.3 V).</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#7a1010" y="1602.36" font-size="90.5512" text-anchor="start" x="118.11">Never connect 5 V to the ESP-01S.</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#7a1010" y="1744.09" font-size="90.5512" text-anchor="start" x="118.11">ESP-01S RST, IO0, IO2: not connected.</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#7a1010" y="1885.83" font-size="90.5512" text-anchor="start" x="118.11">Firmware: bathroom_node 1.4.1 (SCI6, 115200 baud).</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#7a1010" y="2027.56" font-size="90.5512" text-anchor="start" x="118.11">Arduino headers at their real positions (UM Figure 17).</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#7a1010" y="2169.29" font-size="90.5512" text-anchor="start" x="118.11">Power the board off while wiring.</text>
 </g>
-</g></g><g partID='10020'><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
- <rect xmlns="http://www.w3.org/2000/svg" height="2165.35" rx="59.0551" fill="#1b4a8c" y="0" width="3740.16" x="0" stroke="#0c2a52" stroke-width="11.811"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="100" fill="#101010" y="82.6772" width="968.504" x="763.78"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffd0d0" y="65.748" x="1248.03" font-size="43.3071">J10 (Arduino, NOT used)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="100" fill="#101010" y="82.6772" width="807.087" x="1830.71"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffd0d0" y="65.748" x="2234.25" font-size="43.3071">J12 real position (drawn below, next to J9)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="100" fill="#101010" y="1982.68" width="800" x="1172.05"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="1202.36"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="1222.05" font-size="27.5591">NC</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="1222.05" font-size="31.4961">1</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="1302.36"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="1322.05" font-size="27.5591">IOR</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="1322.05" font-size="31.4961">2</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="1402.36"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="1422.05" font-size="27.5591">RST</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="1422.05" font-size="31.4961">3</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="2012.99" width="39.3701" x="1502.36" id="connector81pin"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1964.57" x="1522.05" font-size="27.5591">3V3</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1925.2" x="1522.05" font-size="31.4961">4</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="1602.36"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="1622.05" font-size="27.5591">5V</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="1622.05" font-size="31.4961">5</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="2012.99" width="39.3701" x="1702.36" id="connector82pin"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1964.57" x="1722.05" font-size="27.5591">GND</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1925.2" x="1722.05" font-size="31.4961">6</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="1802.36"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="1822.05" font-size="27.5591">GND</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="1822.05" font-size="31.4961">7</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="1902.36"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="1922.05" font-size="27.5591">VIN</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="1922.05" font-size="31.4961">8</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="end" fill="#ffffff" y="2055.12" x="1151.18" font-size="55.1181">J9 (Arduino power)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="100" fill="#101010" y="1982.68" width="800" x="2115.35"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="2012.99" width="39.3701" x="2145.67" id="connector83pin"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1964.57" x="2165.35" font-size="27.5591">D0/RX</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1925.2" x="2165.35" font-size="31.4961">1</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="2012.99" width="39.3701" x="2245.67" id="connector84pin"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1964.57" x="2265.35" font-size="27.5591">D1/TX</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1925.2" x="2265.35" font-size="31.4961">2</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="2345.67"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="2365.35" font-size="27.5591">D2</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="2365.35" font-size="31.4961">3</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="2445.67"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="2465.35" font-size="27.5591">D3</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="2465.35" font-size="31.4961">4</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="2012.99" width="39.3701" x="2545.67" id="connector85pin"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1964.57" x="2565.35" font-size="27.5591">D4</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="1925.2" x="2565.35" font-size="31.4961">5</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="2645.67"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="2665.35" font-size="27.5591">D5</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="2665.35" font-size="31.4961">6</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="2745.67"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="2765.35" font-size="27.5591">D6</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="2765.35" font-size="31.4961">7</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#4a4a4a" y="2012.99" width="39.3701" x="2845.67"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1964.57" x="2865.35" font-size="27.5591">D7</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#cfd8e8" y="1925.2" x="2865.35" font-size="31.4961">8</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#ffffff" y="2055.12" x="2936.22" font-size="55.1181">J12 (Arduino digital)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="669.291" rx="39.3701" fill="#1a1a1a" y="748.031" width="669.291" x="1496.06" stroke="#444" stroke-width="7.87402"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#dddddd" y="1110.24" x="1830.71" font-size="86.6142">RX140</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#ffffff" y="1062.99" x="551.181" font-size="94.4882">FPB-RX140 v1</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#cfd8e8" y="1157.48" x="551.181" font-size="47.2441">(approximate drawing)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="275.591" fill="#b0b0b0" y="925.197" width="334.646" x="3405.51" stroke="#707070" stroke-width="7.87402"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#ffffff" y="897.638" x="3464.57" font-size="47.2441">DEBUG1 USB</text>
- <circle xmlns="http://www.w3.org/2000/svg" cx="3484.25" r="86.6142" cy="1456.69" fill="#3f78c4" stroke="#0c2a52" stroke-width="11.811"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="end" fill="#ffffff" y="1476.38" x="3366.14" font-size="43.3071">S1</text>
- <circle xmlns="http://www.w3.org/2000/svg" cx="3484.25" r="86.6142" cy="1811.02" fill="#3f78c4" stroke="#0c2a52" stroke-width="11.811"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="end" fill="#ffffff" y="1830.71" x="3366.14" font-size="43.3071">RESET S2</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="47.2441" fill="#d4af37" y="291.339" width="47.2441" x="3322.83"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="47.2441" fill="#d4af37" y="291.339" width="47.2441" x="3422.83"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="47.2441" fill="#d4af37" y="291.339" width="47.2441" x="3522.83"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="94.4882" rx="11.811" fill="#202020" y="267.717" width="220.472" x="3291.34" stroke="#f2c600" stroke-width="9.84252"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="295.276" width="39.3701" x="3526.77" id="connector80pin"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ff9090" y="393.701" x="3546.46" font-size="35.4331">5 V</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#ffffff" y="236.22" x="3291.34" font-size="55.1181">J7</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#ffe680" y="433.071" x="3291.34" font-size="39.3701">shunt on 1-2 = 3.3 V</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="649.606" fill="#141414" y="57.874" width="322.835" x="0" stroke="#000" stroke-width="7.87402"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#ffffff" y="152.362" x="393.701" font-size="47.2441">J14 PMOD2 (not used)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="649.606" fill="#141414" y="1457.87" width="322.835" x="0" stroke="#000" stroke-width="7.87402"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#ffffff" y="1552.36" x="393.701" font-size="47.2441">J13 PMOD1 (not used)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="210.236" fill="#101010" y="277.559" width="2010.24" x="847.244" stroke="#000" stroke-width="7.87402"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="210.236" fill="#101010" y="1677.56" width="2010.24" x="847.244" stroke="#000" stroke-width="7.87402"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="2782.68" id="connector0pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="2782.68" id="connector1pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="2682.68" id="connector2pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="2682.68" id="connector3pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="2582.68" id="connector4pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="2582.68" id="connector5pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="2482.68" id="connector6pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="2482.68" id="connector7pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="2382.68" id="connector8pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="2382.68" id="connector9pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="2282.68" id="connector10pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="2282.68" id="connector11pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="2182.68" id="connector12pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="2182.68" id="connector13pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="2082.68" id="connector14pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="2082.68" id="connector15pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1982.68" id="connector16pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1982.68" id="connector17pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1882.68" id="connector18pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1882.68" id="connector19pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1782.68" id="connector20pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1782.68" id="connector21pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1682.68" id="connector22pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1682.68" id="connector23pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1582.68" id="connector24pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1582.68" id="connector25pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1482.68" id="connector26pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1482.68" id="connector27pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1382.68" id="connector28pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1382.68" id="connector29pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1282.68" id="connector30pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1282.68" id="connector31pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1182.68" id="connector32pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1182.68" id="connector33pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="1082.68" id="connector34pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="1082.68" id="connector35pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="982.677" id="connector36pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="982.677" id="connector37pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="312.992" width="39.3701" x="882.677" id="connector38pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="412.992" width="39.3701" x="882.677" id="connector39pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="882.677" id="connector40pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="882.677" id="connector41pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="982.677" id="connector42pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="982.677" id="connector43pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1082.68" id="connector44pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1082.68" id="connector45pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1182.68" id="connector46pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1182.68" id="connector47pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1282.68" id="connector48pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1282.68" id="connector49pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1382.68" id="connector50pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1382.68" id="connector51pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1482.68" id="connector52pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1482.68" id="connector53pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1582.68" id="connector54pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1582.68" id="connector55pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1682.68" id="connector56pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1682.68" id="connector57pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1782.68" id="connector58pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1782.68" id="connector59pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1882.68" id="connector60pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1882.68" id="connector61pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="1982.68" id="connector62pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="1982.68" id="connector63pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="2082.68" id="connector64pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="2082.68" id="connector65pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="2182.68" id="connector66pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="2182.68" id="connector67pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="2282.68" id="connector68pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="2282.68" id="connector69pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="2382.68" id="connector70pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="2382.68" id="connector71pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="2482.68" id="connector72pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="2482.68" id="connector73pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="2582.68" id="connector74pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="2582.68" id="connector75pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="2682.68" id="connector76pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="2682.68" id="connector77pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1812.99" width="39.3701" x="2782.68" id="connector78pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="1712.99" width="39.3701" x="2782.68" id="connector79pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="66.9291" fill="none" y="299.213" width="66.9291" x="2768.9" stroke="#ffffff" stroke-width="9.84252"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffffff" y="265.748" x="2865.35" font-size="43.3071">J1 pin 1</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffffff" y="246.063" x="1852.36" font-size="51.1811">J1 (2x20 male, unused)</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="66.9291" fill="none" y="1799.21" width="66.9291" x="868.898" stroke="#ffffff" stroke-width="9.84252"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#ffffff" y="1950.79" x="862.992" font-size="43.3071">J2 pin 1</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffffff" y="1610.24" x="1852.36" font-size="51.1811">J2 (2x20 male, unused)</text>
+</g></g><g partID='10020'><g transform='translate(0,393.7)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" rx="59.0551" fill="#1b4a8c" y="0" height="2165.35" stroke-width="11.811" stroke="#0c2a52" x="0" width="3740.16"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#101010" y="82.6772" height="100" x="952.362" width="1000"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="982.677" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1002.36">SCL</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1002.36">10</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="1082.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1102.36">SDA</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1102.36">9</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="1182.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1202.36">AREF</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1202.36">8</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="1282.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1302.36">GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1302.36">7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="1382.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1402.36">D13</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1402.36">6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="1482.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1502.36">D12</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1502.36">5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="1582.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1602.36">D11</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1602.36">4</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="1682.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1702.36">D10</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1702.36">3</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="1782.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1802.36">D9</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1802.36">2</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="1882.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="1902.36">D8</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="1902.36">1</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="59.0551" font-size="47.2441" text-anchor="middle" x="1452.36">J10 (Arduino, not used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#101010" y="82.6772" height="100" x="2052.36" width="800"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="2082.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="2102.36">D7</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="2102.36">8</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="2182.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="2202.36">D6</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="2202.36">7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="2282.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="2302.36">D5</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="2302.36">6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="112.992" height="39.3701" id="connector85pin" x="2382.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="220.472" font-size="27.5591" text-anchor="middle" x="2402.36">D4</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="259.843" font-size="31.4961" text-anchor="middle" x="2402.36">5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="2482.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="2502.36">D3</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="2502.36">4</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="112.992" height="39.3701" x="2582.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="220.472" font-size="27.5591" text-anchor="middle" x="2602.36">D2</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="259.843" font-size="31.4961" text-anchor="middle" x="2602.36">3</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="112.992" height="39.3701" id="connector84pin" x="2682.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="220.472" font-size="27.5591" text-anchor="middle" x="2702.36">D1/TX</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="259.843" font-size="31.4961" text-anchor="middle" x="2702.36">2</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="112.992" height="39.3701" id="connector83pin" x="2782.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="220.472" font-size="27.5591" text-anchor="middle" x="2802.36">D0/RX</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="259.843" font-size="31.4961" text-anchor="middle" x="2802.36">1</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="153.543" font-size="55.1181" text-anchor="start" x="2873.23">J12 (Arduino digital)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#101010" y="1982.68" height="100" x="1152.36" width="800"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="1182.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="1202.36">NC</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="1202.36">1</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="1282.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="1302.36">IOR</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="1302.36">2</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="1382.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="1402.36">RST</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="1402.36">3</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="2012.99" height="39.3701" id="connector81pin" x="1482.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="1964.57" font-size="27.5591" text-anchor="middle" x="1502.36">3V3</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="1925.2" font-size="31.4961" text-anchor="middle" x="1502.36">4</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="1582.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="1602.36">5V</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="1602.36">5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="2012.99" height="39.3701" id="connector82pin" x="1682.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="1964.57" font-size="27.5591" text-anchor="middle" x="1702.36">GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="1925.2" font-size="31.4961" text-anchor="middle" x="1702.36">6</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="1782.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="1802.36">GND</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="1802.36">7</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="1882.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="1902.36">VIN</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="1902.36">8</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="2055.12" font-size="55.1181" text-anchor="end" x="1131.5">J9 (Arduino power)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#101010" y="1982.68" height="100" x="2052.36" width="600"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="2082.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="2102.36">A0</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="2102.36">1</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="2182.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="2202.36">A1</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="2202.36">2</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="2282.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="2302.36">A2</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="2302.36">3</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="2382.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="2402.36">A3</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="2402.36">4</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="2482.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="2502.36">A4</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="2502.36">5</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#4a4a4a" y="2012.99" height="39.3701" x="2582.68" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1964.57" font-size="27.5591" text-anchor="middle" x="2602.36">A5</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1925.2" font-size="31.4961" text-anchor="middle" x="2602.36">6</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="2051.18" font-size="43.3071" text-anchor="start" x="2673.23">J11 (Arduino analog A0-A5, not used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" rx="39.3701" fill="#1a1a1a" y="748.031" height="669.291" stroke-width="7.87402" stroke="#444" x="1496.06" width="669.291"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#dddddd" y="1110.24" font-size="86.6142" text-anchor="middle" x="1830.71">RX140</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="1062.99" font-size="94.4882" text-anchor="start" x="551.181">FPB-RX140 v1</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="1157.48" font-size="47.2441" text-anchor="start" x="551.181">(approximate drawing)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#b0b0b0" y="925.197" height="275.591" stroke-width="7.87402" stroke="#707070" x="3405.51" width="334.646"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="897.638" font-size="47.2441" text-anchor="start" x="3464.57">DEBUG1 USB</text>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1456.69" r="86.6142" fill="#3f78c4" stroke-width="11.811" cx="3484.25" stroke="#0c2a52"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="1476.38" font-size="43.3071" text-anchor="end" x="3366.14">S1</text>
+ <circle xmlns="http://www.w3.org/2000/svg" cy="1811.02" r="86.6142" fill="#3f78c4" stroke-width="11.811" cx="3484.25" stroke="#0c2a52"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="1830.71" font-size="43.3071" text-anchor="end" x="3366.14">RESET S2</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="291.339" height="47.2441" x="3322.83" width="47.2441"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="291.339" height="47.2441" x="3422.83" width="47.2441"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="291.339" height="47.2441" x="3522.83" width="47.2441"/>
+ <rect xmlns="http://www.w3.org/2000/svg" rx="11.811" fill="#202020" y="267.717" height="94.4882" stroke-width="9.84252" stroke="#f2c600" x="3291.34" width="220.472"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="295.276" height="39.3701" id="connector80pin" x="3526.77" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ff9090" y="393.701" font-size="35.4331" text-anchor="middle" x="3546.46">5 V</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="236.22" font-size="55.1181" text-anchor="start" x="3291.34">J7</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="433.071" font-size="39.3701" text-anchor="start" x="3291.34">shunt on 1-2 = 3.3 V</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#141414" y="57.874" height="649.606" stroke-width="7.87402" stroke="#000" x="0" width="322.835"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="152.362" font-size="47.2441" text-anchor="start" x="393.701">J14 PMOD2 (not used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#141414" y="1457.87" height="649.606" stroke-width="7.87402" stroke="#000" x="0" width="322.835"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="1552.36" font-size="47.2441" text-anchor="start" x="393.701">J13 PMOD1 (not used)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#101010" y="277.559" height="210.236" stroke-width="7.87402" stroke="#000" x="847.244" width="2010.24"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#101010" y="1677.56" height="210.236" stroke-width="7.87402" stroke="#000" x="847.244" width="2010.24"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector0pin" x="2782.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector1pin" x="2782.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector2pin" x="2682.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector3pin" x="2682.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector4pin" x="2582.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector5pin" x="2582.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector6pin" x="2482.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector7pin" x="2482.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector8pin" x="2382.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector9pin" x="2382.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector10pin" x="2282.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector11pin" x="2282.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector12pin" x="2182.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector13pin" x="2182.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector14pin" x="2082.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector15pin" x="2082.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector16pin" x="1982.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector17pin" x="1982.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector18pin" x="1882.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector19pin" x="1882.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector20pin" x="1782.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector21pin" x="1782.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector22pin" x="1682.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector23pin" x="1682.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector24pin" x="1582.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector25pin" x="1582.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector26pin" x="1482.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector27pin" x="1482.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector28pin" x="1382.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector29pin" x="1382.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector30pin" x="1282.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector31pin" x="1282.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector32pin" x="1182.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector33pin" x="1182.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector34pin" x="1082.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector35pin" x="1082.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector36pin" x="982.677" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector37pin" x="982.677" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="312.992" height="39.3701" id="connector38pin" x="882.677" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="412.992" height="39.3701" id="connector39pin" x="882.677" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector40pin" x="882.677" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector41pin" x="882.677" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector42pin" x="982.677" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector43pin" x="982.677" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector44pin" x="1082.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector45pin" x="1082.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector46pin" x="1182.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector47pin" x="1182.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector48pin" x="1282.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector49pin" x="1282.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector50pin" x="1382.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector51pin" x="1382.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector52pin" x="1482.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector53pin" x="1482.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector54pin" x="1582.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector55pin" x="1582.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector56pin" x="1682.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector57pin" x="1682.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector58pin" x="1782.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector59pin" x="1782.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector60pin" x="1882.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector61pin" x="1882.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector62pin" x="1982.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector63pin" x="1982.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector64pin" x="2082.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector65pin" x="2082.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector66pin" x="2182.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector67pin" x="2182.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector68pin" x="2282.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector69pin" x="2282.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector70pin" x="2382.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector71pin" x="2382.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector72pin" x="2482.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector73pin" x="2482.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector74pin" x="2582.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector75pin" x="2582.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector76pin" x="2682.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector77pin" x="2682.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1812.99" height="39.3701" id="connector78pin" x="2782.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="1712.99" height="39.3701" id="connector79pin" x="2782.68" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="none" y="299.213" height="66.9291" stroke-width="9.84252" stroke="#ffffff" x="2768.9" width="66.9291"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="385.827" font-size="43.3071" text-anchor="start" x="2881.89">J1 pin 1</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="566.929" font-size="51.1811" text-anchor="middle" x="1852.36">J1 (2x20 male, unused)</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="none" y="1799.21" height="66.9291" stroke-width="9.84252" stroke="#ffffff" x="868.898" width="66.9291"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="1950.79" font-size="43.3071" text-anchor="start" x="862.992">J2 pin 1</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="1610.24" font-size="51.1811" text-anchor="middle" x="1852.36">J2 (2x20 male, unused)</text>
 </g>
-</g><g partID='10030'><g transform='translate(1626.38,2734.65)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
- <rect xmlns="http://www.w3.org/2000/svg" height="1023.62" rx="23.622" fill="#1b4a8c" y="39.3701" width="570.866" x="49.2126" stroke="#0c2a52" stroke-width="9.84252"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="275.591" rx="15.748" fill="#b9bcc2" y="433.071" width="385.827" x="141.732" stroke="#7a7d85" stroke-width="7.87402"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#333333" y="559.055" x="334.646" font-size="47.2441">ESP8266</text>
- <polyline xmlns="http://www.w3.org/2000/svg" fill="none" points="118.11,779.528,236.22,779.528,236.22,826.772,118.11,826.772,118.11,874.016,236.22,874.016,236.22,921.26,118.11,921.26,118.11,968.504,551.181,968.504" stroke="#e8c15a" stroke-width="19.685"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="end" fill="#cfd8e8" y="850.394" x="570.866" font-size="35.4331">antenna</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffffff" y="653.543" x="334.646" font-size="51.1811">ESP-01S</text>
- <rect xmlns="http://www.w3.org/2000/svg" height="200" fill="#161616" y="50" width="400" x="134.646"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="80.315" width="39.3701" x="164.961" id="connector7pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="80.315" width="39.3701" x="264.961" id="connector6pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="80.315" width="39.3701" x="364.961" id="connector5pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="80.315" width="39.3701" x="464.961" id="connector4pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="180.315" width="39.3701" x="164.961" id="connector3pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="180.315" width="39.3701" x="264.961" id="connector2pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="180.315" width="39.3701" x="364.961" id="connector1pin"/>
- <rect xmlns="http://www.w3.org/2000/svg" height="39.3701" fill="#d4af37" y="180.315" width="39.3701" x="464.961" id="connector0pin"/>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#ffe680" y="307.087" x="57.0866" font-size="24.4094">1st</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="start" fill="#a8e0ff" y="362.205" x="57.0866" font-size="24.4094">2nd</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="307.087" x="204.331" font-size="31.4961">3V3</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="307.087" x="304.331" font-size="31.4961">RST</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="307.087" x="404.331" font-size="31.4961">EN</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#ffe680" y="307.087" x="504.331" font-size="31.4961">TXD</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#a8e0ff" y="362.205" x="204.331" font-size="31.4961">RXD</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#a8e0ff" y="362.205" x="304.331" font-size="31.4961">GPIO0</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#a8e0ff" y="362.205" x="404.331" font-size="31.4961">GPIO2</text>
- <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" text-anchor="middle" fill="#a8e0ff" y="362.205" x="504.331" font-size="31.4961">GND</text>
+</g></g><g partID='10030'><g transform='translate(1626.38,3128.35)' ><g xmlns="http://www.w3.org/2000/svg" id="breadboard">
+ <rect xmlns="http://www.w3.org/2000/svg" rx="23.622" fill="#1b4a8c" y="39.3701" height="1023.62" stroke-width="9.84252" stroke="#0c2a52" x="49.2126" width="570.866"/>
+ <rect xmlns="http://www.w3.org/2000/svg" rx="15.748" fill="#b9bcc2" y="433.071" height="275.591" stroke-width="7.87402" stroke="#7a7d85" x="141.732" width="385.827"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#333333" y="559.055" font-size="47.2441" text-anchor="middle" x="334.646">ESP8266</text>
+ <polyline xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="19.685" points="118.11,779.528,236.22,779.528,236.22,826.772,118.11,826.772,118.11,874.016,236.22,874.016,236.22,921.26,118.11,921.26,118.11,968.504,551.181,968.504" stroke="#e8c15a"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#cfd8e8" y="850.394" font-size="35.4331" text-anchor="end" x="570.866">antenna</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffffff" y="653.543" font-size="51.1811" text-anchor="middle" x="334.646">ESP-01S</text>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#161616" y="50" height="200" x="134.646" width="400"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="80.315" height="39.3701" id="connector7pin" x="164.961" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="80.315" height="39.3701" id="connector6pin" x="264.961" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="80.315" height="39.3701" id="connector5pin" x="364.961" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="80.315" height="39.3701" id="connector4pin" x="464.961" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="180.315" height="39.3701" id="connector3pin" x="164.961" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="180.315" height="39.3701" id="connector2pin" x="264.961" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="180.315" height="39.3701" id="connector1pin" x="364.961" width="39.3701"/>
+ <rect xmlns="http://www.w3.org/2000/svg" fill="#d4af37" y="180.315" height="39.3701" id="connector0pin" x="464.961" width="39.3701"/>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="307.087" font-size="24.4094" text-anchor="start" x="57.0866">1st</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#a8e0ff" y="362.205" font-size="24.4094" text-anchor="start" x="57.0866">2nd</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="307.087" font-size="31.4961" text-anchor="middle" x="204.331">3V3</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="307.087" font-size="31.4961" text-anchor="middle" x="304.331">RST</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="307.087" font-size="31.4961" text-anchor="middle" x="404.331">EN</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#ffe680" y="307.087" font-size="31.4961" text-anchor="middle" x="504.331">TXD</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#a8e0ff" y="362.205" font-size="31.4961" text-anchor="middle" x="204.331">RXD</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#a8e0ff" y="362.205" font-size="31.4961" text-anchor="middle" x="304.331">GPIO0</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#a8e0ff" y="362.205" font-size="31.4961" text-anchor="middle" x="404.331">GPIO2</text>
+ <text xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" fill="#a8e0ff" y="362.205" font-size="31.4961" text-anchor="middle" x="504.331">GND</text>
 </g>
-</g></g><g partID='10060'><line stroke-linecap='round' stroke='#8c0000' x1='1522.05' y1='2032.68' x2='1522.05' y2='2322.84' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='1522.05' y1='2032.68' x2='1522.05' y2='2322.84' stroke-width='14' /></g><g partID='10070'><line stroke-linecap='round' stroke='#8c0000' x1='1522.05' y1='2322.83' x2='1811.02' y2='2322.83' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='1522.05' y1='2322.83' x2='1811.02' y2='2322.83' stroke-width='14' /></g><g partID='10080'><line stroke-linecap='round' stroke='#8c0000' x1='1811.02' y1='2322.83' x2='1811.02' y2='2834.65' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='1811.02' y1='2322.83' x2='1811.02' y2='2834.65' stroke-width='14' /></g><g partID='10090'><line stroke-linecap='round' stroke='#303030' x1='1722.05' y1='2032.68' x2='1722.05' y2='2244.1' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='1722.05' y1='2032.68' x2='1722.05' y2='2244.1' stroke-width='14' /></g><g partID='10100'><line stroke-linecap='round' stroke='#303030' x1='1722.05' y1='2244.09' x2='2755.9' y2='2244.09' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='1722.05' y1='2244.09' x2='2755.9' y2='2244.09' stroke-width='14' /></g><g partID='10110'><line stroke-linecap='round' stroke='#303030' x1='2755.91' y1='2244.09' x2='2755.91' y2='2934.65' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='2755.91' y1='2244.09' x2='2755.91' y2='2934.65' stroke-width='14' /></g><g partID='10120'><line stroke-linecap='round' stroke='#303030' x1='2755.91' y1='2934.65' x2='2111.02' y2='2934.65' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='2755.91' y1='2934.65' x2='2111.02' y2='2934.65' stroke-width='14' /></g><g partID='10130'><line stroke-linecap='round' stroke='#ad6a38' x1='2565.35' y1='2032.68' x2='2565.35' y2='2480.32' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='2565.35' y1='2032.68' x2='2565.35' y2='2480.32' stroke-width='14' /></g><g partID='10140'><line stroke-linecap='round' stroke='#ad6a38' x1='2565.35' y1='2480.32' x2='2011.02' y2='2480.32' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='2565.35' y1='2480.32' x2='2011.02' y2='2480.32' stroke-width='14' /></g><g partID='10150'><line stroke-linecap='round' stroke='#ad6a38' x1='2011.02' y1='2480.32' x2='2011.02' y2='2834.65' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='2011.02' y1='2480.32' x2='2011.02' y2='2834.65' stroke-width='14' /></g><g partID='10160'><line stroke-linecap='round' stroke='#1f9d4d' x1='2111.02' y1='2834.65' x2='2111.02' y2='2559.06' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#1f9d4d' x1='2111.02' y1='2834.65' x2='2111.02' y2='2559.06' stroke-width='14' /></g><g partID='10170'><line stroke-linecap='round' stroke='#1f9d4d' x1='2111.02' y1='2559.06' x2='2165.35' y2='2559.06' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#1f9d4d' x1='2111.02' y1='2559.06' x2='2165.35' y2='2559.06' stroke-width='14' /></g><g partID='10180'><line stroke-linecap='round' stroke='#1f9d4d' x1='2165.35' y1='2559.06' x2='2165.35' y2='2032.68' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#1f9d4d' x1='2165.35' y1='2559.06' x2='2165.35' y2='2032.68' stroke-width='14' /></g><g partID='10190'><line stroke-linecap='round' stroke='#2a6fdb' x1='2265.35' y1='2032.68' x2='2265.35' y2='2401.58' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='2265.35' y1='2032.68' x2='2265.35' y2='2401.58' stroke-width='14' /></g><g partID='10200'><line stroke-linecap='round' stroke='#2a6fdb' x1='2265.35' y1='2401.58' x2='1574.8' y2='2401.58' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='2265.35' y1='2401.58' x2='1574.8' y2='2401.58' stroke-width='14' /></g><g partID='10210'><line stroke-linecap='round' stroke='#2a6fdb' x1='1574.8' y1='2401.58' x2='1574.8' y2='2934.65' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='1574.8' y1='2401.58' x2='1574.8' y2='2934.65' stroke-width='14' /></g><g partID='10220'><line stroke-linecap='round' stroke='#2a6fdb' x1='1574.8' y1='2934.65' x2='1811.02' y2='2934.65' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='1574.8' y1='2934.65' x2='1811.02' y2='2934.65' stroke-width='14' /></g></svg>
+</g></g><g partID='10060'><line stroke-linecap='round' stroke='#8c0000' x1='1502.36' y1='2426.38' x2='1502.36' y2='2716.54' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='1502.36' y1='2426.38' x2='1502.36' y2='2716.54' stroke-width='14' /></g><g partID='10070'><line stroke-linecap='round' stroke='#8c0000' x1='1502.36' y1='2716.53' x2='1811.02' y2='2716.53' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='1502.36' y1='2716.53' x2='1811.02' y2='2716.53' stroke-width='14' /></g><g partID='10080'><line stroke-linecap='round' stroke='#8c0000' x1='1811.02' y1='2716.53' x2='1811.02' y2='3228.35' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#cc1414' x1='1811.02' y1='2716.53' x2='1811.02' y2='3228.35' stroke-width='14' /></g><g partID='10090'><line stroke-linecap='round' stroke='#303030' x1='1702.36' y1='2426.38' x2='1702.36' y2='2637.8' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='1702.36' y1='2426.38' x2='1702.36' y2='2637.8' stroke-width='14' /></g><g partID='10100'><line stroke-linecap='round' stroke='#303030' x1='1702.36' y1='2637.79' x2='2440.94' y2='2637.79' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='1702.36' y1='2637.79' x2='2440.94' y2='2637.79' stroke-width='14' /></g><g partID='10110'><line stroke-linecap='round' stroke='#303030' x1='2440.94' y1='2637.79' x2='2440.94' y2='3328.35' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='2440.94' y1='2637.79' x2='2440.94' y2='3328.35' stroke-width='14' /></g><g partID='10120'><line stroke-linecap='round' stroke='#303030' x1='2440.94' y1='3328.35' x2='2111.02' y2='3328.35' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#303030' x1='2440.94' y1='3328.35' x2='2111.02' y2='3328.35' stroke-width='14' /></g><g partID='10130'><line stroke-linecap='round' stroke='#ad6a38' x1='2402.36' y1='526.378' x2='2402.36' y2='78.74' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='2402.36' y1='526.378' x2='2402.36' y2='78.74' stroke-width='14' /></g><g partID='10140'><line stroke-linecap='round' stroke='#ad6a38' x1='2402.36' y1='78.74' x2='4094.49' y2='78.74' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='2402.36' y1='78.74' x2='4094.49' y2='78.74' stroke-width='14' /></g><g partID='10150'><line stroke-linecap='round' stroke='#ad6a38' x1='4094.49' y1='78.74' x2='4094.49' y2='2874.02' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='4094.49' y1='78.74' x2='4094.49' y2='2874.02' stroke-width='14' /></g><g partID='10160'><line stroke-linecap='round' stroke='#ad6a38' x1='4094.49' y1='2874.02' x2='2011.02' y2='2874.02' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='4094.49' y1='2874.02' x2='2011.02' y2='2874.02' stroke-width='14' /></g><g partID='10170'><line stroke-linecap='round' stroke='#ad6a38' x1='2011.02' y1='2874.02' x2='2011.02' y2='3228.35' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#ef6100' x1='2011.02' y1='2874.02' x2='2011.02' y2='3228.35' stroke-width='14' /></g><g partID='10180'><line stroke-linecap='round' stroke='#1f9d4d' x1='2111.02' y1='3228.35' x2='2111.02' y2='2952.76' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#1f9d4d' x1='2111.02' y1='3228.35' x2='2111.02' y2='2952.76' stroke-width='14' /></g><g partID='10190'><line stroke-linecap='round' stroke='#1f9d4d' x1='2111.02' y1='2952.76' x2='3858.27' y2='2952.76' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#1f9d4d' x1='2111.02' y1='2952.76' x2='3858.27' y2='2952.76' stroke-width='14' /></g><g partID='10200'><line stroke-linecap='round' stroke='#1f9d4d' x1='3858.27' y1='2952.76' x2='3858.27' y2='314.96' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#1f9d4d' x1='3858.27' y1='2952.76' x2='3858.27' y2='314.96' stroke-width='14' /></g><g partID='10210'><line stroke-linecap='round' stroke='#1f9d4d' x1='3858.27' y1='314.96' x2='2802.36' y2='314.96' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#1f9d4d' x1='3858.27' y1='314.96' x2='2802.36' y2='314.96' stroke-width='14' /></g><g partID='10220'><line stroke-linecap='round' stroke='#1f9d4d' x1='2802.36' y1='314.96' x2='2802.36' y2='526.378' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#1f9d4d' x1='2802.36' y1='314.96' x2='2802.36' y2='526.378' stroke-width='14' /></g><g partID='10230'><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='526.378' x2='2702.36' y2='196.85' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='526.378' x2='2702.36' y2='196.85' stroke-width='14' /></g><g partID='10240'><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='196.85' x2='3976.38' y2='196.85' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='2702.36' y1='196.85' x2='3976.38' y2='196.85' stroke-width='14' /></g><g partID='10250'><line stroke-linecap='round' stroke='#2a6fdb' x1='3976.38' y1='196.85' x2='3976.38' y2='2795.28' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='3976.38' y1='196.85' x2='3976.38' y2='2795.28' stroke-width='14' /></g><g partID='10260'><line stroke-linecap='round' stroke='#2a6fdb' x1='3976.38' y1='2795.28' x2='1574.8' y2='2795.28' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='3976.38' y1='2795.28' x2='1574.8' y2='2795.28' stroke-width='14' /></g><g partID='10270'><line stroke-linecap='round' stroke='#2a6fdb' x1='1574.8' y1='2795.28' x2='1574.8' y2='3328.35' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='1574.8' y1='2795.28' x2='1574.8' y2='3328.35' stroke-width='14' /></g><g partID='10280'><line stroke-linecap='round' stroke='#2a6fdb' x1='1574.8' y1='3328.35' x2='1811.02' y2='3328.35' stroke-width='36.2222' /><line stroke-linecap='round' stroke='#2a6fdb' x1='1574.8' y1='3328.35' x2='1811.02' y2='3328.35' stroke-width='14' /></g></svg>
