@@ -112,6 +112,48 @@ static int pat_blinks, pat_on_ms;
 static int64_t pat_next_ms, lux_cycle_at, lux_window_end;
 #endif
 
+/*
+ * Stage blink codes on LED1 while not connected (own thread, so they run even while main() is stuck in an ESP call):
+ * N short blinks, then a 1.5 s pause, repeated.  1 = ESP does not answer AT (power, EN, TX/RX swapped, baud),
+ * 2 = ESP answers, Wi-Fi join (SSID/password/2.4 GHz), 3 = Wi-Fi up, TLS to the broker, 4 = TLS up, MQTT CONNECT,
+ * 5 = ESP UART/EN GPIO not ready, 6 = no SSID in wifi.conf.  0 = connected: LED1 back to publish/alarm, LED2 on.
+ */
+enum { ST_RUN = 0, ST_ESP = 1, ST_WIFI = 2, ST_TLS = 3, ST_MQTT = 4, ST_HW = 5, ST_NOSSID = 6 };
+static volatile uint8_t stage = ST_ESP;
+
+static void set_stage(uint8_t st)
+{
+	if (st != stage) {
+		LOG_INF("stage %u", st);
+	}
+	stage = st;
+}
+
+static void stage_led_fn(void *a, void *b, void *c)
+{
+	ARG_UNUSED(a);
+	ARG_UNUSED(b);
+	ARG_UNUSED(c);
+	for (;;) {
+		uint8_t n = stage;
+
+		if (n == ST_RUN) {
+			k_msleep(200);
+			continue;
+		}
+		for (uint8_t i = 0; i < n && stage != ST_RUN; i++) {
+			gpio_pin_set_dt(&led1, 1);
+			k_msleep(200);
+			gpio_pin_set_dt(&led1, 0);
+			k_msleep(300);
+		}
+		k_msleep(1500);
+	}
+}
+
+/* cooperative (above main): starts after main() configured the LEDs */
+K_THREAD_DEFINE(stage_led, 512, stage_led_fn, NULL, NULL, NULL, -1, 0, 1500);
+
 static void set_mqtt_led(bool up)
 {
 	mqtt_up = up;
@@ -187,6 +229,9 @@ static void poll_inputs(void)
 #if defined(CONFIG_APP_LUX_ENABLED)
 	lux_led_tick(now);
 #endif
+	if (stage != ST_RUN) {
+		return; /* LED1 shows the stage code */
+	}
 	if (gas.alarm) {
 		/* fast blink while alarm */
 		if (now >= led1_toggle_at) {
@@ -410,9 +455,12 @@ int main(void)
 	if (!gpio_is_ready_dt(&led1) || !gpio_is_ready_dt(&led2) || !gpio_is_ready_dt(&sw1)) {
 		return 0;
 	}
-	gpio_pin_configure_dt(&led1, GPIO_OUTPUT_INACTIVE);
-	gpio_pin_configure_dt(&led2, GPIO_OUTPUT_INACTIVE);
+	gpio_pin_configure_dt(&led1, GPIO_OUTPUT_ACTIVE);
+	gpio_pin_configure_dt(&led2, GPIO_OUTPUT_ACTIVE);
 	gpio_pin_configure_dt(&sw1, GPIO_INPUT);
+	k_msleep(1000); /* power-up sign: LED1 + LED2 on for 1 s = firmware runs */
+	gpio_pin_set_dt(&led1, 0);
+	gpio_pin_set_dt(&led2, 0);
 	gas_init(&gas, CONFIG_APP_GAS_WARMUP_S, CONFIG_APP_GAS_ALARM_MV, CONFIG_APP_GAS_HYST_MV);
 	if (gas_src_init() != 0) {
 		LOG_ERR("gas source init failed, reporting gas_mv -1");
@@ -424,7 +472,10 @@ int main(void)
 
 	if (esp_at_init() != 0) {
 		LOG_ERR("ESP UART/reset GPIO not ready");
-		return 0;
+		set_stage(ST_HW);
+		for (;;) {
+			k_msleep(1000);
+		}
 	}
 	esp_at_set_rx_handler(on_rx_byte);
 	if (CONFIG_APP_WIFI_SSID[0] == '\0') {
@@ -435,10 +486,12 @@ int main(void)
 		int ret = 0;
 
 		if (CONFIG_APP_WIFI_SSID[0] == '\0') {
+			set_stage(ST_NOSSID);
 			idle_ms(5000);
 			continue;
 		}
 		if (!configured) {
+			set_stage(ST_ESP);
 			ret = esp_at_hw_reset();
 			if (ret == 0) {
 				ret = esp_at_basic_init(mac_tail, sizeof(mac_tail));
@@ -454,6 +507,7 @@ int main(void)
 			}
 		}
 		if (ret == 0 && (!joined || esp_at_wifi_lost())) {
+			set_stage(ST_WIFI);
 			ret = esp_at_join(CONFIG_APP_WIFI_SSID, CONFIG_APP_WIFI_PSK);
 			joined = ret == 0;
 			if (ret) {
@@ -461,6 +515,7 @@ int main(void)
 			}
 		}
 		if (ret == 0) {
+			set_stage(ST_TLS);
 			ret = esp_at_tcp_open_ssl(CONFIG_APP_MQTT_BROKER,
 						  CONFIG_APP_MQTT_BROKER_PORT);
 			if (ret) {
@@ -468,18 +523,22 @@ int main(void)
 			}
 		}
 		if (ret == 0) {
+			set_stage(ST_MQTT);
 			ret = mqtt_connect();
 			if (ret) {
 				esp_at_tcp_close();
 			}
 		}
 		if (ret == 0) {
+			set_stage(ST_RUN);
+			gpio_pin_set_dt(&led1, 0);
 			set_mqtt_led(true);
 			LOG_INF("MQTT connected as %s", client_id);
 			fails = 0;
 			backoff = APP_BACKOFF_MIN_S;
 			session();
 			set_mqtt_led(false);
+			set_stage(ST_TLS);
 			esp_at_tcp_close();
 			LOG_WRN("MQTT session ended");
 		} else {

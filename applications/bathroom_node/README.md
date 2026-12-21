@@ -85,6 +85,15 @@ open-drain lines): the boot LED shows "not found", then swap the wires.
   resetting. Otherwise LED2 keeps its normal meaning (lit = MQTT connected). LED1 (gas alarm / publish blink) is unchanged.
 - Disable with `CONFIG_APP_LUX_ENABLED=n` (and `CONFIG_TSL2591=n` to drop the driver).
 
+## Status LEDs (1.4.2)
+
+- Power-up: LED1 + LED2 on for 1 s = firmware runs. No flash at all = the RX140 does not start (check that the ESP is
+  not pulling 3.3 V down: unplug the ESP 3V3 wire and press RESET).
+- While not connected, LED1 repeats N short blinks + 1.5 s pause: **1** ESP does not answer AT (power, EN, TX/RX swapped,
+  baud), **2** Wi-Fi join (SSID/password, 2.4 GHz), **3** TLS to the broker, **4** MQTT CONNECT, **5** ESP UART/EN GPIO
+  not ready, **6** no SSID in wifi.conf. Connected: LED2 on, LED1 back to publish blink / gas alarm.
+- Logs (every stage change): console UART5 on Pmod 1 (J13), 115200 baud, needs a 3.3 V USB-UART adapter.
+
 ## Behaviour
 
 - Sample every 2 s (`APP_GAS_SAMPLE_PERIOD_MS`), moving average of 8 samples.
