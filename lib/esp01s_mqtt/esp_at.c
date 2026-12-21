@@ -48,6 +48,16 @@ static char *cap_out;
 static size_t cap_size;
 static bool cap_done;
 
+/*
+ * RX guard: a receive line that is held low or floats (ESP unpowered, in reset or broken) gives a framing error every
+ * character time; the error interrupt then starves every thread (LEDs freeze). Any line error stops RX interrupts for
+ * RX_OFF_MS; drain() turns them back on. Costs a few bytes of the ESP boot noise (74880 baud), nothing else.
+ */
+#define RX_OFF_MS 10U
+static volatile bool rx_off;
+static volatile uint32_t rx_off_at;
+static volatile uint32_t rx_err_count;
+
 static void uart_isr(const struct device *dev, void *user)
 {
 	ARG_UNUSED(user);
@@ -57,6 +67,12 @@ static void uart_isr(const struct device *dev, void *user)
 
 		if (uart_err_check(dev) != 0) {
 			rx_lost = true;
+			rx_err_count++;
+			uart_irq_rx_disable(dev);
+			rx_off_at = k_uptime_get_32();
+			rx_off = true;
+			k_sem_give(&rx_sem);
+			break;
 		}
 		if (uart_irq_rx_ready(dev)) {
 			int n = uart_fifo_read(dev, buf, sizeof(buf));
@@ -141,6 +157,16 @@ static void drain(void)
 {
 	uint8_t buf[32];
 	uint32_t n;
+
+	if (rx_off && (k_uptime_get_32() - rx_off_at) >= RX_OFF_MS) {
+		uint8_t junk;
+
+		(void)uart_err_check(uart);
+		while (uart_fifo_read(uart, &junk, 1) > 0) {
+		}
+		rx_off = false;
+		uart_irq_rx_enable(uart);
+	}
 
 	while ((n = ring_buf_get(&rx_ring, buf, sizeof(buf))) > 0) {
 		for (uint32_t i = 0; i < n; i++) {

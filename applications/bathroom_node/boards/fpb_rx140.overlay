@@ -21,8 +21,12 @@
 &pinctrl {
 	sci6_default: sci6_default {
 		group1 {
-			psels = <RX_PSEL(RX_PSEL_SCI_6, 13, 0)>, /* PD0 TXD6 */
-				<RX_PSEL(RX_PSEL_SCI_6, 13, 1)>; /* PD1 RXD6 */
+			psels = <RX_PSEL(RX_PSEL_SCI_6, 13, 0)>; /* PD0 TXD6 */
+		};
+		group2 {
+			psels = <RX_PSEL(RX_PSEL_SCI_6, 13, 1)>; /* PD1 RXD6 */
+			/* idle high while the ESP TX is not driven (ESP in reset / unplugged) */
+			bias-pull-up;
 		};
 	};
 };
