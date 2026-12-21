@@ -115,6 +115,24 @@ the first probe hung main() before Wi-Fi (no LED2 pattern, no MQTT). State JSON 
 **Warning:** the ESP-01S got very hot when wired per the J2 table (pins inferred, never measured): measure
 J2 3V3/GND with a meter before plugging the ESP-01S in again; it may be damaged.
 
+**ESP-01S wiring (2026-12-21, replaces the J2 table): Arduino Uno header, pins from the FPB-RX140 v1 User's Manual
+(R20UT5376EG0100, Table 8), not inferred.** Same MCU pins as before (SCI6), so the firmware is unchanged.
+Drawing: `hw_design/wiring/images/FPB_RX140_ESP01S_arduino_header.png` (`hw_design/wiring/draw_esp01s_arduino.py`).
+
+| ESP-01S (label on module) | FPB-RX140 | MCU |
+|---|---|---|
+| 3V3 | J9-4 "3.3V" | 3.3 V regulator (E24 closed) |
+| EN (CH_PD) | J9-4 "3.3V" | - |
+| GND | J9-6 or J9-7 "GND" | GND |
+| TX | J12-1 "D0/RX" | PD1 RXD6 |
+| RX | J12-2 "D1/TX" | PD0 TXD6 |
+| RST, IO0, IO2 | not connected | (PD2 reaches J9-3 only with E27 closed; firmware falls back to AT+RST) |
+
+Before connecting: jumper J7 on pins 1-2 (Board_VCC = 3.3 V, else the MCU I/O and D1/TX are 5 V); J9-5 "5V" stays
+unused (open at shipping, E23). The old ESP-01S overheated: first measure its 3V3-GND resistance (a few ohms = damaged),
+then power it alone (3V3, EN, GND only) for 10 s and check it stays cool before adding TX/RX. The `.fzz` wiring and the
+J2 table above use inferred J2 pins and are superseded.
+
 ## Topics and payload
 
 | Topic | Content |
