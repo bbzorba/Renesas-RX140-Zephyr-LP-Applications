@@ -7,7 +7,7 @@ For breadboard and schematic view:
     (nothing extra connected, nothing missing),
   * the connections stored in the .fz XML (<connects>) must give the same nets as the geometry.
 PCB view: parts placed, no wires (the PCB view is not used).
-Also: no capacitor / resistor / stripboard / MQ part in the sketch.
+Also: no capacitor / resistor / stripboard / MQ / TSL part in the sketch.
 Usage: check_wiring.py [file.fzz]      check_wiring.py --selftest   (mutation test: moving one wire end must make the check FAIL)
 """
 import os
@@ -27,17 +27,13 @@ VIEWS = {'breadboardView': 'breadboardWire', 'schematicView': 'schematicTrace'}
 
 # expected nets: (instance title, connector NAME)
 EXPECTED = {
-    '3V3': {('FPB1', 'J2-8'), ('U1', '3V3')},
-    'GND': {('FPB1', 'J2-10'), ('U1', 'GND')},
-    'ESP_TX': {('U1', 'TXD'), ('FPB1', 'J2-25')},
-    'ESP_RX': {('FPB1', 'J2-26'), ('U1', 'RXD')},
-    'ESP_RST': {('FPB1', 'J2-24'), ('U1', 'RST')},
-    'I2C_SDA': {('FPB1', 'J1-23'), ('TSL1', 'SDA')},
-    'I2C_SCL': {('FPB1', 'J1-24'), ('TSL1', 'SCL')},
-    'TSL_VIN': {('FPB1', 'J9-4'), ('TSL1', 'VIN')},
-    'TSL_GND': {('FPB1', 'J9-6'), ('TSL1', 'GND')},
+    '3V3': {('FPB1', 'J9-4'), ('U1', '3V3')},
+    'GND': {('FPB1', 'J9-6'), ('U1', 'GND')},
+    'ESP_EN': {('FPB1', 'J12-5'), ('U1', 'EN')},
+    'ESP_TX': {('U1', 'TXD'), ('FPB1', 'J12-1')},
+    'ESP_RX': {('FPB1', 'J12-2'), ('U1', 'RXD')},
 }
-FORBIDDEN_MODULE_WORDS = ('Cap_', 'Res_', 'Stripboard', 'MQ_', 'capacitor', 'resistor', 'ceramic', 'Resistor')
+FORBIDDEN_MODULE_WORDS = ('Cap_', 'Res_', 'Stripboard', 'MQ_', 'TSL', 'capacitor', 'resistor', 'ceramic', 'Resistor')
 
 
 class UF:
@@ -111,7 +107,7 @@ def check(fzz, verbose=True):
             if w in m:
                 err('forbidden part in the sketch: %s' % m)
     titles = sorted(t for t, _ in parts.values())
-    if titles != sorted(['FPB1', 'U1', 'TSL1', 'NOTES1']):
+    if titles != sorted(['FPB1', 'U1', 'NOTES1']):
         err('unexpected part list: %s' % titles)
     for view, layer in VIEWS.items():
         ws = [w for w in wires if w['view'] == view and w['layer'] == layer]
@@ -244,7 +240,7 @@ def main():
     if errors:
         print('FAIL: %d error(s)' % len(errors))
         return 1
-    print('PASS: breadboard + schematic netlists match the expected 9 nets exactly (%s)' % os.path.basename(fzz))
+    print('PASS: breadboard + schematic netlists match the expected %d nets exactly (%s)' % (len(EXPECTED), os.path.basename(fzz)))
     return 0
 
 

@@ -55,7 +55,8 @@ build steps, continuity checks).
 
 ### Optional light sensor TSL2591 (Adafruit breakout, I2C 0x29)
 
-**Jumper-wire test (no stripboard, no capacitor):** FPB-RX140 + ESP-01S + TSL2591 with Dupont wires only, wire table and Fritzing diagram in `hw_design/README.md` (section "Jumper-wire version") and `hw_design/wiring/images/`.
+**Jumper-wire test (no stripboard, no capacitor):** Dupont wires only. The Fritzing diagram in `hw_design/wiring/` shows only the ESP-01S
+(Arduino-header table under "ESP-01S wiring" below); the TSL2591 is not drawn yet, use the table here.
 
 The I2C pins are taken from the **male breakout header J1** (silkscreen labels P17 and P16, about the 9th column counted
 from the LEFT end of J1; J1 pin 1 = square pad at the right end of the outer row; each silkscreen label sits between two
@@ -72,7 +73,7 @@ resistors.
 | SDA | J1 pin labelled **P17** (beeps to Arduino J10-9, SDA0) |
 | 3Vo, INT | not connected |
 
-ESP-01S wiring on J2 is unchanged. Power the board off while wiring. A wrong I2C pin is harmless (3.3 V logic,
+For the ESP-01S wiring see the Arduino-header table below. Power the board off while wiring. A wrong I2C pin is harmless (3.3 V logic,
 open-drain lines): the boot LED shows "not found", then swap the wires.
 
 - Medium gain (25x), 100 ms integration: about 0.16 lux per count, saturates near 10 klux (read as N/A, e.g. direct sun).
@@ -117,7 +118,9 @@ J2 3V3/GND with a meter before plugging the ESP-01S in again; it may be damaged.
 
 **ESP-01S wiring (2026-12-21, replaces the J2 table): Arduino Uno header, pins from the FPB-RX140 v1 User's Manual
 (R20UT5376EG0100, Table 8), not inferred.** Same MCU pins as before (SCI6), so the firmware is unchanged.
-Drawing: `hw_design/wiring/images/FPB_RX140_ESP01S_arduino_header.png` (`hw_design/wiring/draw_esp01s_arduino.py`).
+Drawings: Fritzing `hw_design/wiring/FPB_RX140_bathroom_wiring.fzz`, breadboard view
+`hw_design/wiring/images/FPB_RX140_bathroom_wiring_breadboard.png` (ESP-01S wired directly; J12 is drawn next to J9), and
+`hw_design/wiring/images/FPB_RX140_ESP01S_arduino_header.png` (`hw_design/wiring/draw_esp01s_arduino.py`).
 
 | ESP-01S (label on module) | FPB-RX140 | MCU |
 |---|---|---|
@@ -130,8 +133,8 @@ Drawing: `hw_design/wiring/images/FPB_RX140_ESP01S_arduino_header.png` (`hw_desi
 
 Before connecting: jumper J7 on pins 1-2 (Board_VCC = 3.3 V, else the MCU I/O and D1/TX are 5 V); J9-5 "5V" stays
 unused (open at shipping, E23). The old ESP-01S overheated: first measure its 3V3-GND resistance (a few ohms = damaged),
-then power it alone (3V3 and GND, EN to J9-4 3.3V for this test) for 10 s and check it stays cool before adding TX/RX. The `.fzz` wiring and the
-J2 table above use inferred J2 pins and are superseded.
+then power it alone (3V3 and GND, EN to J9-4 3.3V for this test) for 10 s and check it stays cool before adding TX/RX. The J2 table above
+uses inferred J2 pins and is superseded.
 
 ## Topics and payload
 
