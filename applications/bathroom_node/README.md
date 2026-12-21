@@ -121,6 +121,7 @@ J2 3V3/GND with a meter before plugging the ESP-01S in again; it may be damaged.
 Drawings: Fritzing `hw_design/wiring/FPB_RX140_bathroom_wiring.fzz`, breadboard view
 `hw_design/wiring/images/FPB_RX140_bathroom_wiring_breadboard.png` (ESP-01S wired directly; Arduino headers at their real positions, UM Figure 17), and
 `hw_design/wiring/images/FPB_RX140_ESP01S_arduino_header.png` (`hw_design/wiring/draw_esp01s_arduino.py`).
+Board photo with the 5 sockets marked: `hw_design/wiring/images/FPB_RX140_ESP01S_on_board_photo.jpg` (J12 = top-right 8-socket header, pin 1 D0/RX at the right end next to J7; J9 = bottom-left 8-socket header, pin 1 NC at the left end; the J9 silk triangle sits between sockets 1 and 2, as in UM Figure 17).
 
 | ESP-01S (label on module) | FPB-RX140 | MCU |
 |---|---|---|
