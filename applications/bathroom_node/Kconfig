@@ -55,6 +55,9 @@ config APP_GAS_SRC_INTERNAL_ADC
 	bool "Internal RX140 12-bit ADC (S12AD)"
 	select ADC
 
+config APP_GAS_SRC_NONE
+	bool "No gas sensor fitted: gas_mv is always -1, never an alarm"
+
 config APP_GAS_SRC_EXT_I2C_ADC
 	bool "External I2C ADC (NOT IMPLEMENTED, TODO hook in src/gas_src_ext.c)"
 

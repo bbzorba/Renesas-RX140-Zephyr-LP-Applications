@@ -122,7 +122,7 @@ Steps:
 3. **WSL instead:** `usbipd list`, then once in an **admin** PowerShell `usbipd bind --busid <id>`, then
    `usbipd attach --wsl --busid <id>`; in WSL `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200`
    (some bridges appear as `/dev/ttyACM0`). Detach with `usbipd detach --busid <id>`.
-4. Press RESET to see the boot messages.
+4. Press RESET to see the boot messages (J4 closed; with J4 open a reset enters boot mode and nothing runs).
 
 To listen to the ESP-01S instead (what it answers to the RX140), move the adapter RXD to the ESP TX line: **J2-25**,
 label `PD1` (13th column, outer row; same net as J12-1, check with a meter). Leave the ESP wires as they are.
@@ -137,7 +137,7 @@ label `PD1` (13th column, outer row; same net as J12-1, check with a meter). Lea
 - SW1 = publish now, `sw1` + 1, and acknowledges the alarm (`ack:1` until the alarm clears).
 - ADC read fails: `gas_mv:-1`, `gas_alarm:0`, logged once.
 
-Gas source (Kconfig choice `APP_GAS_SRC`): only **internal ADC** is implemented (`src/gas_src_adc.c`, channel
+Gas source (Kconfig choice `APP_GAS_SRC`): `prj.conf` selects **none** (no sensor fitted: `gas_mv:-1`, never an alarm). For a sensor only **internal ADC** is implemented (`src/gas_src_adc.c`, channel
 `APP_GAS_ADC_CHANNEL` = 1 = AN001, reference AVCC0 3.3 V). **TODO** hook for an external I2C ADC: `src/gas_src_ext.c`
 (returns -ENOTSUP now; needs an I2C node in the overlay, the address and the read function that returns the AO voltage in
 mV).
@@ -219,6 +219,11 @@ powershell.exe -NoProfile -Command "& '$RFP' -d RX100 -t e2l -if fine -noquery -
 rm /mnt/f/dev/workspace_backups/rx140/flash-tmp.mot   # the image contains the Wi-Fi password
 ```
 
+**Connecting rfp-cli without programming ERASES the chip** (tested 2026-12-23: after `-sig -run` the board is blank and
+dark). With ID protection off the RX140 wipes itself when the boot mode is entered, so `-read` backups are always all
+FF. Always use `-a -run <mot>`; the backup is the built image. **J4 open** = debug mode: the program starts only after
+`-a -run`, not after a USB replug or a reset. **Close J4** for normal use.
+
 Kconfig: see `Kconfig` (`APP_NODE_ID` bathroom, `APP_GAS_*`, plus the MQTT/Wi-Fi options of `mqtt_node_ESP01S`).
 TLS/security notes: same as `mqtt_node_ESP01S/README.md` (ESP8266 does TLS, server not verified by default).
 
@@ -226,4 +231,5 @@ TLS/security notes: same as `mqtt_node_ESP01S/README.md` (ESP8266 does TLS, serv
 
 `make -C applications/bathroom_node/tests` (divider scaling, moving average, warm-up/alarm/hysteresis/ack state machine,
 error handling, JSON size; gcc `-Wall -Wextra -Werror` + ASan/UBSan). Shared lib tests: `make -C lib/esp01s_mqtt/tests`.
-The ADC path, the sensor, the TSL2591 and the ESP link are untested on hardware.
+The ESP link (AT 1.7.4, Wi-Fi, TLS, MQTT) runs on hardware since 1.4.4. The ADC path, the MQ-2 and the TSL2591 are
+untested on this board.

@@ -353,6 +353,11 @@ static void t_fields(void)
 	CHECK(at_parse_rssi("+CWJAP_CUR:\"s\",\"b\",1,-12345", &r) == -1);
 	CHECK(at_parse_rssi("+CWJAP_CUR:\"s\",\"b\",1,x", &r) == -1);
 	CHECK(at_parse_rssi("nocomma", &r) == -1);
+	/* AT 1.7.4 adds fields after the rssi */
+	r = 1;
+	CHECK(at_parse_rssi("+CWJAP_CUR:\"a\",\"aa:bb:cc:dd:ee:ff\",11,-61,0,0", &r) == 0 && r == -61);
+	CHECK(at_parse_rssi("+CWJAP_CUR:\"a\",\"aa:bb:cc:dd:ee:ff\",11", &r) == -1);
+	CHECK(at_parse_rssi("+CWJAP_CUR:\"a\",\"aa:bb:cc:dd:ee:ff\"", &r) == -1);
 
 	CHECK(at_parse_mac_tail("+CIPSTAMAC_CUR:\"5c:cf:7f:12:AB:09\"", m, sizeof(m)) == 0 &&
 	      strcmp(m, "12ab09") == 0);

@@ -44,7 +44,7 @@ enum esp_ev esp_parser_feed(struct esp_parser *p, uint8_t b);
 /* Escape \ " , with a backslash. Output is NUL terminated. Returns length or -1 (does not fit / NULL). */
 int at_escape(char *out, size_t cap, const char *in);
 
-/* "+CWJAP_CUR:...,<rssi>" -> rssi (last field). 0 ok, -1 malformed. */
+/* "+CWJAP_CUR:...,<rssi>" -> rssi (2nd number after the BSSID). 0 ok, -1 malformed. */
 int at_parse_rssi(const char *line, int *rssi);
 
 /* '+CIPSTAMAC_CUR:"aa:bb:cc:dd:ee:ff"' -> "ddeeff" (needs cap >= 7). 0 ok, -1 malformed. */

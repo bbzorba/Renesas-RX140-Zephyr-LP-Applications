@@ -132,11 +132,16 @@ int at_escape(char *out, size_t cap, const char *in)
 
 int at_parse_rssi(const char *line, int *rssi)
 {
-	const char *last = strrchr(line, ',');
+	/* rssi is the 2nd number after the quoted BSSID; AT 1.7.4 appends more fields */
+	const char *last = strrchr(line, '"');
 	int sign = 1;
 	int v = 0;
 	unsigned int digits = 0;
 
+	if (last == NULL || last[1] != ',') {
+		return -1;
+	}
+	last = strchr(last + 2, ',');
 	if (last == NULL) {
 		return -1;
 	}
@@ -151,7 +156,7 @@ int at_parse_rssi(const char *line, int *rssi)
 		}
 		v = v * 10 + (*last - '0');
 	}
-	if (digits == 0 || (*last != '\0' && *last != ' ')) {
+	if (digits == 0 || (*last != '\0' && *last != ' ' && *last != ',')) {
 		return -1;
 	}
 	*rssi = sign * v;

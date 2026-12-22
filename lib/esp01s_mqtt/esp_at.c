@@ -50,39 +50,54 @@ static bool cap_done;
 
 /*
  * RX guard: a receive line that is held low or floats (ESP unpowered, in reset or broken) gives a framing error every
- * character time; the error interrupt then starves every thread (LEDs freeze). Any line error stops RX interrupts for
- * RX_OFF_MS; drain() turns them back on. Costs a few bytes of the ESP boot noise (74880 baud), nothing else.
+ * character time; the error interrupt could then starve every thread. RX_ERR_STREAK errors without a good byte stop the
+ * RX interrupts for RX_OFF_MS; drain() turns them back on. Single errors only drop that byte: the ESP gives one when it
+ * switches from 74880 to 115200 baud, right before it prints "ready".
  */
+#define RX_ERR_STREAK 24U
 #define RX_OFF_MS 10U
+#define RX_PER_IRQ 16 /* bound of the receive loop in the ISR */
 static volatile bool rx_off;
 static volatile uint32_t rx_off_at;
 static volatile uint32_t rx_err_count;
+static uint32_t err_streak; /* ISR only */
 
 static void uart_isr(const struct device *dev, void *user)
 {
 	ARG_UNUSED(user);
 
-	while (uart_irq_update(dev) && uart_irq_is_pending(dev)) {
+	/* Not uart_irq_is_pending(): the RX SCI driver also reports an idle transmitter there (see esp_at_init()),
+	 * which made this loop endless and froze the MCU on the first received byte. */
+	for (int i = 0; i < RX_PER_IRQ && uart_irq_update(dev); i++) {
 		uint8_t buf[16];
+		int n;
 
 		if (uart_err_check(dev) != 0) {
+			uint8_t junk;
+
 			rx_lost = true;
 			rx_err_count++;
+			(void)uart_fifo_read(dev, &junk, 1);
+			if (++err_streak < RX_ERR_STREAK) {
+				break;
+			}
+			err_streak = 0;
 			uart_irq_rx_disable(dev);
 			rx_off_at = k_uptime_get_32();
 			rx_off = true;
 			k_sem_give(&rx_sem);
 			break;
 		}
-		if (uart_irq_rx_ready(dev)) {
-			int n = uart_fifo_read(dev, buf, sizeof(buf));
-
-			if (n > 0) {
-				if (ring_buf_put(&rx_ring, buf, (uint32_t)n) < (uint32_t)n) {
-					rx_lost = true;
-				}
-				k_sem_give(&rx_sem);
+		if (!uart_irq_rx_ready(dev)) {
+			break;
+		}
+		n = uart_fifo_read(dev, buf, sizeof(buf));
+		if (n > 0) {
+			err_streak = 0;
+			if (ring_buf_put(&rx_ring, buf, (uint32_t)n) < (uint32_t)n) {
+				rx_lost = true;
 			}
+			k_sem_give(&rx_sem);
 		}
 	}
 }
@@ -97,8 +112,11 @@ int esp_at_init(void)
 	if (gpio_pin_configure_dt(&rst, GPIO_OUTPUT_INACTIVE) != 0) {
 		return -EIO;
 	}
+	/* Zephyr v4.4.0's RX SCI driver leaves the TX interrupts enabled after init; TX is polled here */
+	uart_irq_tx_disable(uart);
 	uart_irq_callback_user_data_set(uart, uart_isr, NULL);
 	uart_irq_rx_enable(uart);
+	uart_irq_err_enable(uart); /* rx_enable() alone does not: an unseen error would block reception */
 	return 0;
 }
 
@@ -327,6 +345,10 @@ int esp_at_join(const char *ssid, const char *psk)
 	n = cmd(c, NULL, NULL, 0, 25000);
 	memset(c, 0, sizeof(c));
 	memset(ep, 0, sizeof(ep));
+	if (n == 0) {
+		/* the join itself reports "WIFI DISCONNECT" when the ESP was already on an AP */
+		wifi_lost = false;
+	}
 	return n;
 }
 
