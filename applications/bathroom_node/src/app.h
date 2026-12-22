@@ -3,6 +3,7 @@
 
 #define APP_TOPIC_STATUS CONFIG_APP_MQTT_TOPIC_PREFIX "/" CONFIG_APP_NODE_ID "/status"
 #define APP_TOPIC_STATE  CONFIG_APP_MQTT_TOPIC_PREFIX "/" CONFIG_APP_NODE_ID "/state"
+#define APP_TOPIC_LOG    CONFIG_APP_MQTT_TOPIC_PREFIX "/" CONFIG_APP_NODE_ID "/log"
 
 #define APP_KEEPALIVE_S      120
 #define APP_CONNACK_WAIT_MS  10000
@@ -11,6 +12,8 @@
 #define APP_BACKOFF_MAX_S    300
 #define APP_RESET_AFTER_FAIL 3
 #define APP_TIME_RESYNC_S    3600
+#define APP_LOG_CHUNK        700  /* max log text per message */
+#define APP_LOG_PERIOD_MS    1000 /* min time between log messages */
 #define APP_LED_BLINK_MS     80
 #define APP_LED_ALARM_MS     150
 

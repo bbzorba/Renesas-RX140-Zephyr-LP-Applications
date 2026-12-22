@@ -7,6 +7,7 @@
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/sys/printk-hooks.h>
 #include <app_version.h>
 
 #include "app.h"
@@ -14,6 +15,7 @@
 #include "esp_at_util.h"
 #include "gas_logic.h"
 #include "gas_src.h"
+#include "log_ring.h"
 #include "lux_logic.h"
 #if defined(CONFIG_APP_LUX_ENABLED)
 #include "lux_src.h"
@@ -32,7 +34,7 @@ static const struct gpio_dt_spec led1 = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
 static const struct gpio_dt_spec led2 = GPIO_DT_SPEC_GET(DT_ALIAS(led1), gpios);
 static const struct gpio_dt_spec sw1 = GPIO_DT_SPEC_GET(DT_ALIAS(sw0), gpios);
 
-static uint8_t tx_buf[400];
+static uint8_t tx_buf[APP_LOG_CHUNK + 100];
 static char json[240];
 static char client_id[48];
 
@@ -314,6 +316,42 @@ static int publish(const char *topic, const char *msg, size_t len)
 	return esp_at_send(tx_buf, (size_t)n);
 }
 
+/*
+ * Log over MQTT: everything the console prints (LOG_*, printk) is also kept in a RAM ring and sent to
+ * <prefix>/<node>/log while a session is up. Output from before the session (boot, failed joins) waits in the ring.
+ * The broker is public: never log credentials, the SSID or the client id (it can be used to take over the session).
+ */
+static struct log_ring log_ring;
+static printk_hook_fn_t console_out;
+
+static int log_hook(int c)
+{
+	log_ring_put(&log_ring, (char)c, (uint32_t)(k_uptime_get() / 100));
+	return console_out(c);
+}
+
+static void log_start(void)
+{
+	if (IS_ENABLED(CONFIG_APP_LOG_MQTT)) {
+		console_out = __printk_get_hook();
+		__printk_hook_install(log_hook);
+	}
+}
+
+/* 0 = sent or nothing to send */
+static int publish_log(bool retain)
+{
+	static char chunk[APP_LOG_CHUNK];
+	size_t len = log_ring_take(&log_ring, chunk, sizeof(chunk));
+	int n;
+
+	if (len == 0) {
+		return 0;
+	}
+	n = mqtt_build_publish(tx_buf, sizeof(tx_buf), APP_TOPIC_LOG, (const uint8_t *)chunk, len, retain);
+	return n < 0 ? 0 : esp_at_send(tx_buf, (size_t)n);
+}
+
 static int publish_state(void)
 {
 	int rssi = 0;
@@ -404,6 +442,8 @@ static void session(void)
 	int64_t next_state = now; /* publish at once */
 	int64_t last_tx = now;
 	int64_t ping_deadline = 0;
+	int64_t next_log = now;
+	bool first_log = true; /* retained: how this connection came up, readable at any time */
 
 	sw1_event = false;
 	for (;;) {
@@ -440,6 +480,13 @@ static void session(void)
 			}
 			last_tx = k_uptime_get();
 			ping_deadline = last_tx + APP_PINGRESP_WAIT_MS;
+		} else if (now >= next_log && log_ring.lines != 0) {
+			/* does not touch last_tx: keep-alive works as without the log */
+			if (publish_log(first_log) != 0) {
+				return;
+			}
+			first_log = false;
+			next_log = k_uptime_get() + APP_LOG_PERIOD_MS;
 		}
 	}
 }
@@ -458,6 +505,7 @@ int main(void)
 	gpio_pin_configure_dt(&led1, GPIO_OUTPUT_ACTIVE);
 	gpio_pin_configure_dt(&led2, GPIO_OUTPUT_ACTIVE);
 	gpio_pin_configure_dt(&sw1, GPIO_INPUT);
+	log_start();
 	k_msleep(1000); /* power-up sign: LED1 + LED2 on for 1 s = firmware runs */
 	gpio_pin_set_dt(&led1, 0);
 	gpio_pin_set_dt(&led2, 0);
@@ -533,7 +581,7 @@ int main(void)
 			set_stage(ST_RUN);
 			gpio_pin_set_dt(&led1, 0);
 			set_mqtt_led(true);
-			LOG_INF("MQTT connected as %s", client_id);
+			LOG_INF("MQTT connected");
 			fails = 0;
 			backoff = APP_BACKOFF_MIN_S;
 			session();

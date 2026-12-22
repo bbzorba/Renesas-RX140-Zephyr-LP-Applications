@@ -92,7 +92,7 @@ open-drain lines): the boot LED shows "not found", then swap the wires.
 - While not connected, LED1 repeats N short blinks + 1.5 s pause: **1** ESP does not answer AT (power, EN, TX/RX swapped,
   baud), **2** Wi-Fi join (SSID/password, 2.4 GHz), **3** TLS to the broker, **4** MQTT CONNECT, **5** ESP UART/EN GPIO
   not ready, **6** no SSID in wifi.conf. Connected: LED2 on, LED1 back to publish blink / gas alarm.
-- Logs (every stage change): console UART5, 115200 baud, needs a 3.3 V USB-UART adapter (see below).
+- Logs (every stage change): console UART5, 115200 baud, needs a 3.3 V USB-UART adapter (see below); or over Wi-Fi, see "Log over Wi-Fi".
 
 ## Serial console (3.3 V USB-UART bridge)
 
@@ -185,16 +185,55 @@ uses inferred J2 pins and is superseded.
 |---|---|
 | `bbzorba/home-hub/v1/bathroom/status` | retained `online` after connecting (repeated after every state); Last Will retained `offline` |
 | `bbzorba/home-hub/v1/bathroom/state` | retained JSON every `APP_MQTT_STATE_INTERVAL_S` (60 s) and on alarm change / SW1 |
+| `bbzorba/home-hub/v1/bathroom/log` | console log as text, max one message per second; the first message of each connection is retained |
+
+## Log over Wi-Fi (1.5.0)
 
 ```
-{"node":"bathroom","fw":"1.3.0","uptime_s":123,"ts":1797681600,"rssi":-57,"gas_mv":850,"gas_alarm":0,"warmup":0,"ack":0,"sw1":2,"lux":123.4}
+tools/bathroom_log.sh
+```
+
+Everything the console prints (`LOG_*`, `printk`) also goes to the `log` topic, each line with the uptime in seconds. To
+debug a sensor, print its values with `LOG_INF()` and read them there. Output from before the connection (boot, failed
+joins) waits in a 1 KB ring (`src/log_ring.c`, newest kept, "N bytes lost" when it overflowed). Off:
+`CONFIG_APP_LOG_MQTT=n`.
+
+- **The broker is public, anyone can read the log.** Never log credentials, the SSID or the MQTT client id.
+- One way only: the node takes no commands.
+- Not visible over Wi-Fi: a crash or a hang, or a node that never gets online. Use the LED codes first, then the UART
+  console (USB-UART adapter).
+- New firmware still needs the board's own USB port with J4 open.
+
+## Connection state machine (reference design, reuse for new nodes)
+
+`main()` in `src/main.c`; every step has a stage number (LED1 blink code + log line). Measured: MQTT up 6 s after power-on.
+
+```
+ESP reset + AT init (1) -> Wi-Fi join (2) -> TLS to broker (3) -> MQTT CONNECT (4) -> session (0)
+        ^                      ^                 ^                                       |
+        | every 3rd failure    | Wi-Fi lost      | link lost, no PINGRESP, stream error  |
+        +----------------------+-----------------+---------------------------------------+
+```
+
+- **Only the broken layer is redone:** a dropped TLS link does not rejoin Wi-Fi, a Wi-Fi loss does not reset the ESP. The ESP
+  is reset by its EN pin only after 3 failures in a row.
+- **Every wait ends:** each AT command, CONNACK and PINGRESP has a time limit, and "ready" / "OK" / "CLOSED" end a wait at
+  once, so no fixed delays are needed.
+- **Backoff 5 s, doubled up to 300 s**, back to 5 s after a good connection.
+- **State is published at once** after connecting, then every 60 s; `online` is repeated after each state because the last
+  will of the old session can arrive late.
+- Pitfalls solved in 1.4.4: clear the "Wi-Fi lost" flag after a successful join (the join itself reports a disconnect);
+  never loop on `uart_irq_is_pending()` in the ISR; one line error must not switch the receiver off.
+
+```
+{"node":"bathroom","fw":"1.5.0","uptime_s":123,"ts":1797681600,"rssi":-57,"gas_mv":850,"gas_alarm":0,"warmup":0,"ack":0,"sw1":2,"lux":123.4}
 ```
 
 | Field | Meaning |
 |---|---|
 | `ts` | unix time (ESP SNTP), omitted until valid |
 | `rssi` | Wi-Fi dBm, 0 if unreadable |
-| `gas_mv` | moving average, mV at the module AO (-1 = ADC error) |
+| `gas_mv` | moving average, mV at the module AO (-1 = no sensor or ADC error) |
 | `gas_alarm` | 1 = alarm |
 | `warmup` | 1 = still warming up |
 | `ack` | 1 = SW1 pressed during this alarm |

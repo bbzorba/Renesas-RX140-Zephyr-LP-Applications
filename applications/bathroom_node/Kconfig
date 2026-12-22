@@ -120,6 +120,13 @@ config APP_SNTP_SERVER
 	string "SNTP server for the \"ts\" field"
 	default "pool.ntp.org"
 
+config APP_LOG_MQTT
+	bool "Send the console log to <prefix>/<node>/log"
+	default y
+	help
+	  Debug output (LOG_*, printk) without a USB-UART adapter. On a public broker
+	  anyone can read it: never log credentials.
+
 config APP_MQTT_USER
 	string "MQTT user name (optional)"
 	default ""

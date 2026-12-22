@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "gas_logic.h"
+#include "log_ring.h"
 #include "lux_logic.h"
 
 static int fails, checks;
@@ -220,6 +221,71 @@ static void t_json(void)
 	CHECK(gas_build_json(b, sizeof(b), &in) > 0 && strstr(b, "\"gas_mv\":-1") != NULL);
 }
 
+static void put_str(struct log_ring *r, const char *s, uint32_t ds)
+{
+	while (*s != '\0') {
+		log_ring_put(r, *s++, ds);
+	}
+}
+
+static void t_log(void)
+{
+	static struct log_ring r;
+	char o[701], line[80];
+	size_t n, total = 0;
+	int next = -1, bad = 0;
+
+	CHECK(log_ring_take(&r, o, 700) == 0);
+	put_str(&r, "I: hello\r\n", 14);
+	n = log_ring_take(&r, o, 700);
+	o[n] = '\0';
+	CHECK(strcmp(o, "1.4 I: hello\n") == 0);
+	CHECK(log_ring_take(&r, o, 700) == 0 && r.len == 0);
+	put_str(&r, "half", 4294967295U); /* not sent before the line is complete */
+	CHECK(log_ring_take(&r, o, 700) == 0);
+	put_str(&r, " line\n\n", 0);
+	n = log_ring_take(&r, o, 700);
+	o[n] = '\0';
+	CHECK(strcmp(o, "429496729.5 half line\n\n") == 0);
+	CHECK(log_ring_take(&r, o, 10) == 0); /* too small a buffer */
+
+	/* overflow: newest lines kept, whole and in order, loss reported */
+	for (int i = 0; i < 200; i++) {
+		snprintf(line, sizeof(line), "line %d\n", i);
+		put_str(&r, line, 10);
+	}
+	CHECK(r.len <= LOG_RING_SIZE && r.lost > 0);
+	n = log_ring_take(&r, o, 700);
+	o[n] = '\0';
+	CHECK(strstr(o, " bytes lost\n1.0 line ") != NULL && o[n - 1] == '\n');
+	sscanf(strchr(o, '\n') + 1, "1.0 line %d", &next);
+	CHECK(next > 0);
+	for (char *p = strchr(o, '\n') + 1; n > 0; p = o) {
+		for (; *p != '\0'; p = strchr(p, '\n') + 1) {
+			int v = -1;
+
+			bad += sscanf(p, "1.0 line %d", &v) != 1 || v != next;
+			next++;
+		}
+		n = log_ring_take(&r, o, 700);
+		o[n] = '\0';
+	}
+	CHECK(bad == 0 && next == 200);
+	CHECK(r.len == 0 && r.lines == 0);
+
+	/* one endless line: no hang, no overrun, comes out in pieces */
+	for (int i = 0; i < 5000; i++) {
+		log_ring_put(&r, 'x', 0);
+	}
+	CHECK(r.len <= LOG_RING_SIZE && log_ring_take(&r, o, 700) == 0);
+	log_ring_put(&r, '\n', 0);
+	while ((n = log_ring_take(&r, o, 700)) > 0) {
+		CHECK(n <= 700);
+		total += n;
+	}
+	CHECK(total >= 1000 && r.len == 0 && r.lines == 0);
+}
+
 int main(void)
 {
 	t_scale();
@@ -229,6 +295,7 @@ int main(void)
 	t_json();
 	t_lux();
 	t_json_lux();
+	t_log();
 	printf("%d checks, %d failed\n", checks, fails);
 	return fails != 0;
 }

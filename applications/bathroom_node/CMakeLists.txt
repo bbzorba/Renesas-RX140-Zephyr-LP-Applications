@@ -10,7 +10,7 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(bathroom_node)
 
 include(${CMAKE_CURRENT_LIST_DIR}/../../lib/esp01s_mqtt/esp01s_mqtt.cmake)
-target_sources(app PRIVATE src/main.c src/gas_logic.c src/lux_logic.c)
+target_sources(app PRIVATE src/main.c src/gas_logic.c src/lux_logic.c src/log_ring.c)
 if(CONFIG_APP_GAS_SRC_INTERNAL_ADC)
   target_sources(app PRIVATE src/gas_src_adc.c)
 elseif(CONFIG_APP_GAS_SRC_NONE)
