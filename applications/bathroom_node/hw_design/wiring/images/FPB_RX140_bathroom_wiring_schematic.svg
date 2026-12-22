@@ -1,294 +1,310 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <!-- Created with Fritzing (http://www.fritzing.org/) -->
 <svg xmlns:svg='http://www.w3.org/2000/svg' xmlns='http://www.w3.org/2000/svg' version='1.2' baseProfile='tiny' x='0in' y='0in' width='5in' height='4.75in' viewBox='0 0 5000 4750' >
-<g partID='10030'><g transform='translate(3500,0)' ><g xmlns="http://www.w3.org/2000/svg" id="schematic">
-<rect fill="#ffffff" y="20" height="610" stroke-width="10" xmlns="http://www.w3.org/2000/svg" stroke="#000000" x="300" width="900"/>
-<text font-family="Droid Sans" fill="#000000" y="615" font-size="55" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1170">ESP-01S</text>
-<line stroke-width="10" x1="0" y1="100" x2="300" xmlns="http://www.w3.org/2000/svg" y2="100" stroke="#555555" id="connector7pin"/>
-<g fill="none" y="95" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector7terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="115" font-size="45" xmlns="http://www.w3.org/2000/svg" x="320">3V3</text>
-<line stroke-width="10" x1="0" y1="200" x2="300" xmlns="http://www.w3.org/2000/svg" y2="200" stroke="#555555" id="connector5pin"/>
-<g fill="none" y="195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector5terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="215" font-size="45" xmlns="http://www.w3.org/2000/svg" x="320">EN</text>
-<line stroke-width="10" x1="0" y1="300" x2="300" xmlns="http://www.w3.org/2000/svg" y2="300" stroke="#555555" id="connector4pin"/>
-<g fill="none" y="295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector4terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="315" font-size="45" xmlns="http://www.w3.org/2000/svg" x="320">TXD</text>
-<line stroke-width="10" x1="0" y1="400" x2="300" xmlns="http://www.w3.org/2000/svg" y2="400" stroke="#555555" id="connector3pin"/>
-<g fill="none" y="395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector3terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="415" font-size="45" xmlns="http://www.w3.org/2000/svg" x="320">RXD</text>
-<line stroke-width="10" x1="0" y1="500" x2="300" xmlns="http://www.w3.org/2000/svg" y2="500" stroke="#555555" id="connector0pin"/>
-<g fill="none" y="495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector0terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="515" font-size="45" xmlns="http://www.w3.org/2000/svg" x="320">GND</text>
-<line stroke-width="10" x1="1200" y1="100" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="100" stroke="#555555" id="connector6pin"/>
-<g fill="none" y="95" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector6terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="115" font-size="45" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">RST</text>
-<line stroke-width="10" x1="1200" y1="200" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="200" stroke="#555555" id="connector2pin"/>
-<g fill="none" y="195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector2terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="215" font-size="45" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">GPIO0</text>
-<line stroke-width="10" x1="1200" y1="300" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="300" stroke="#555555" id="connector1pin"/>
-<g fill="none" y="295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector1terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="315" font-size="45" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">GPIO2</text>
+<g partID='10040'><g transform='translate(3500,1400)' ><g id="schematic" xmlns="http://www.w3.org/2000/svg">
+<rect width="880" fill="#ffffff" x="300" height="510" stroke="#000000" stroke-width="10" xmlns="http://www.w3.org/2000/svg" y="20"/>
+<text fill="#000000" x="1165" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="515" font-size="55">USB-UART 3.3 V</text>
+<line id="connector0pin" y2="100" stroke="#555555" y1="100" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector0terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="95"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="115" font-size="45">GND</text>
+<line id="connector2pin" y2="200" stroke="#555555" y1="200" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector2terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="195"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="215" font-size="45">TXD (opt)</text>
+<line id="connector3pin" y2="300" stroke="#555555" y1="300" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector3terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="295"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="315" font-size="45">VCC (open)</text>
+<line id="connector1pin" y2="400" stroke="#555555" y1="400" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector1terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="395"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="415" font-size="45">RXD</text>
 </g>
-</g></g><g partID='10020'><g xmlns="http://www.w3.org/2000/svg" id="schematic">
-<rect fill="#ffffff" y="20" height="4710" stroke-width="10" xmlns="http://www.w3.org/2000/svg" stroke="#000000" x="300" width="900"/>
-<text font-family="Droid Sans" fill="#000000" y="4715" font-size="55" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1170">FPB-RX140 (J1 left; J9, J12, J2 right)</text>
-<line stroke-width="10" x1="0" y1="100" x2="300" xmlns="http://www.w3.org/2000/svg" y2="100" stroke="#555555" id="connector0pin"/>
-<g fill="none" y="95" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector0terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="115" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-1</text>
-<line stroke-width="10" x1="0" y1="200" x2="300" xmlns="http://www.w3.org/2000/svg" y2="200" stroke="#555555" id="connector1pin"/>
-<g fill="none" y="195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector1terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="215" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-2</text>
-<line stroke-width="10" x1="0" y1="300" x2="300" xmlns="http://www.w3.org/2000/svg" y2="300" stroke="#555555" id="connector2pin"/>
-<g fill="none" y="295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector2terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="315" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-3</text>
-<line stroke-width="10" x1="0" y1="400" x2="300" xmlns="http://www.w3.org/2000/svg" y2="400" stroke="#555555" id="connector3pin"/>
-<g fill="none" y="395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector3terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="415" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-4</text>
-<line stroke-width="10" x1="0" y1="500" x2="300" xmlns="http://www.w3.org/2000/svg" y2="500" stroke="#555555" id="connector4pin"/>
-<g fill="none" y="495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector4terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="515" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-5</text>
-<line stroke-width="10" x1="0" y1="600" x2="300" xmlns="http://www.w3.org/2000/svg" y2="600" stroke="#555555" id="connector5pin"/>
-<g fill="none" y="595" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector5terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="615" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-6</text>
-<line stroke-width="10" x1="0" y1="700" x2="300" xmlns="http://www.w3.org/2000/svg" y2="700" stroke="#555555" id="connector6pin"/>
-<g fill="none" y="695" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector6terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="715" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-7</text>
-<line stroke-width="10" x1="0" y1="800" x2="300" xmlns="http://www.w3.org/2000/svg" y2="800" stroke="#555555" id="connector7pin"/>
-<g fill="none" y="795" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector7terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="815" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-8</text>
-<line stroke-width="10" x1="0" y1="900" x2="300" xmlns="http://www.w3.org/2000/svg" y2="900" stroke="#555555" id="connector8pin"/>
-<g fill="none" y="895" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector8terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="915" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-9</text>
-<line stroke-width="10" x1="0" y1="1000" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1000" stroke="#555555" id="connector9pin"/>
-<g fill="none" y="995" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector9terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1015" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-10</text>
-<line stroke-width="10" x1="0" y1="1100" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1100" stroke="#555555" id="connector10pin"/>
-<g fill="none" y="1095" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector10terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1115" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-11</text>
-<line stroke-width="10" x1="0" y1="1200" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1200" stroke="#555555" id="connector11pin"/>
-<g fill="none" y="1195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector11terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1215" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-12</text>
-<line stroke-width="10" x1="0" y1="1300" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1300" stroke="#555555" id="connector12pin"/>
-<g fill="none" y="1295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector12terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1315" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-13</text>
-<line stroke-width="10" x1="0" y1="1400" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1400" stroke="#555555" id="connector13pin"/>
-<g fill="none" y="1395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector13terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1415" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-14</text>
-<line stroke-width="10" x1="0" y1="1500" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1500" stroke="#555555" id="connector14pin"/>
-<g fill="none" y="1495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector14terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1515" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-15</text>
-<line stroke-width="10" x1="0" y1="1600" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1600" stroke="#555555" id="connector15pin"/>
-<g fill="none" y="1595" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector15terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1615" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-16</text>
-<line stroke-width="10" x1="0" y1="1700" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1700" stroke="#555555" id="connector16pin"/>
-<g fill="none" y="1695" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector16terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1715" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-17</text>
-<line stroke-width="10" x1="0" y1="1800" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1800" stroke="#555555" id="connector17pin"/>
-<g fill="none" y="1795" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector17terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1815" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-18</text>
-<line stroke-width="10" x1="0" y1="1900" x2="300" xmlns="http://www.w3.org/2000/svg" y2="1900" stroke="#555555" id="connector18pin"/>
-<g fill="none" y="1895" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector18terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1915" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-19</text>
-<line stroke-width="10" x1="0" y1="2000" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2000" stroke="#555555" id="connector19pin"/>
-<g fill="none" y="1995" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector19terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2015" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-20</text>
-<line stroke-width="10" x1="0" y1="2100" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2100" stroke="#555555" id="connector20pin"/>
-<g fill="none" y="2095" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector20terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2115" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-21</text>
-<line stroke-width="10" x1="0" y1="2200" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2200" stroke="#555555" id="connector21pin"/>
-<g fill="none" y="2195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector21terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2215" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-22</text>
-<line stroke-width="10" x1="0" y1="2300" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2300" stroke="#555555" id="connector22pin"/>
-<g fill="none" y="2295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector22terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2315" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-23</text>
-<line stroke-width="10" x1="0" y1="2400" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2400" stroke="#555555" id="connector23pin"/>
-<g fill="none" y="2395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector23terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2415" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-24</text>
-<line stroke-width="10" x1="0" y1="2500" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2500" stroke="#555555" id="connector24pin"/>
-<g fill="none" y="2495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector24terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2515" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-25</text>
-<line stroke-width="10" x1="0" y1="2600" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2600" stroke="#555555" id="connector25pin"/>
-<g fill="none" y="2595" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector25terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2615" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-26</text>
-<line stroke-width="10" x1="0" y1="2700" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2700" stroke="#555555" id="connector26pin"/>
-<g fill="none" y="2695" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector26terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2715" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-27</text>
-<line stroke-width="10" x1="0" y1="2800" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2800" stroke="#555555" id="connector27pin"/>
-<g fill="none" y="2795" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector27terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2815" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-28</text>
-<line stroke-width="10" x1="0" y1="2900" x2="300" xmlns="http://www.w3.org/2000/svg" y2="2900" stroke="#555555" id="connector28pin"/>
-<g fill="none" y="2895" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector28terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2915" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-29</text>
-<line stroke-width="10" x1="0" y1="3000" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3000" stroke="#555555" id="connector29pin"/>
-<g fill="none" y="2995" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector29terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3015" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-30</text>
-<line stroke-width="10" x1="0" y1="3100" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3100" stroke="#555555" id="connector30pin"/>
-<g fill="none" y="3095" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector30terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3115" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-31</text>
-<line stroke-width="10" x1="0" y1="3200" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3200" stroke="#555555" id="connector31pin"/>
-<g fill="none" y="3195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector31terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3215" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-32</text>
-<line stroke-width="10" x1="0" y1="3300" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3300" stroke="#555555" id="connector32pin"/>
-<g fill="none" y="3295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector32terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3315" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-33</text>
-<line stroke-width="10" x1="0" y1="3400" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3400" stroke="#555555" id="connector33pin"/>
-<g fill="none" y="3395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector33terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3415" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-34</text>
-<line stroke-width="10" x1="0" y1="3500" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3500" stroke="#555555" id="connector34pin"/>
-<g fill="none" y="3495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector34terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3515" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-35</text>
-<line stroke-width="10" x1="0" y1="3600" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3600" stroke="#555555" id="connector35pin"/>
-<g fill="none" y="3595" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector35terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3615" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-36</text>
-<line stroke-width="10" x1="0" y1="3700" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3700" stroke="#555555" id="connector36pin"/>
-<g fill="none" y="3695" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector36terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3715" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-37</text>
-<line stroke-width="10" x1="0" y1="3800" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3800" stroke="#555555" id="connector37pin"/>
-<g fill="none" y="3795" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector37terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3815" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-38</text>
-<line stroke-width="10" x1="0" y1="3900" x2="300" xmlns="http://www.w3.org/2000/svg" y2="3900" stroke="#555555" id="connector38pin"/>
-<g fill="none" y="3895" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector38terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3915" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-39</text>
-<line stroke-width="10" x1="0" y1="4000" x2="300" xmlns="http://www.w3.org/2000/svg" y2="4000" stroke="#555555" id="connector39pin"/>
-<g fill="none" y="3995" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector39terminal" x="0" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="4015" font-size="40" xmlns="http://www.w3.org/2000/svg" x="320">J1-40</text>
-<line stroke-width="10" x1="1200" y1="100" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="100" stroke="#555555" id="connector81pin"/>
-<g fill="none" y="95" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector81terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="115" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J9-4 3V3</text>
-<line stroke-width="10" x1="1200" y1="200" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="200" stroke="#555555" id="connector85pin"/>
-<g fill="none" y="195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector85terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="215" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J12-5 D4 (P21)</text>
-<line stroke-width="10" x1="1200" y1="300" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="300" stroke="#555555" id="connector83pin"/>
-<g fill="none" y="295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector83terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="315" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J12-1 D0/RX (PD1)</text>
-<line stroke-width="10" x1="1200" y1="400" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="400" stroke="#555555" id="connector84pin"/>
-<g fill="none" y="395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector84terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="415" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J12-2 D1/TX (PD0)</text>
-<line stroke-width="10" x1="1200" y1="500" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="500" stroke="#555555" id="connector82pin"/>
-<g fill="none" y="495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector82terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="515" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J9-6 GND</text>
-<line stroke-width="10" x1="1200" y1="600" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="600" stroke="#555555" id="connector40pin"/>
-<g fill="none" y="595" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector40terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="615" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-1</text>
-<line stroke-width="10" x1="1200" y1="700" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="700" stroke="#555555" id="connector41pin"/>
-<g fill="none" y="695" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector41terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="715" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-2</text>
-<line stroke-width="10" x1="1200" y1="800" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="800" stroke="#555555" id="connector42pin"/>
-<g fill="none" y="795" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector42terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="815" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-3</text>
-<line stroke-width="10" x1="1200" y1="900" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="900" stroke="#555555" id="connector43pin"/>
-<g fill="none" y="895" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector43terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="915" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-4</text>
-<line stroke-width="10" x1="1200" y1="1000" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1000" stroke="#555555" id="connector44pin"/>
-<g fill="none" y="995" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector44terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1015" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-5</text>
-<line stroke-width="10" x1="1200" y1="1100" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1100" stroke="#555555" id="connector45pin"/>
-<g fill="none" y="1095" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector45terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1115" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-6</text>
-<line stroke-width="10" x1="1200" y1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1200" stroke="#555555" id="connector46pin"/>
-<g fill="none" y="1195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector46terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1215" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-7</text>
-<line stroke-width="10" x1="1200" y1="1300" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1300" stroke="#555555" id="connector47pin"/>
-<g fill="none" y="1295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector47terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1315" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-8</text>
-<line stroke-width="10" x1="1200" y1="1400" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1400" stroke="#555555" id="connector48pin"/>
-<g fill="none" y="1395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector48terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1415" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-9</text>
-<line stroke-width="10" x1="1200" y1="1500" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1500" stroke="#555555" id="connector49pin"/>
-<g fill="none" y="1495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector49terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1515" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-10</text>
-<line stroke-width="10" x1="1200" y1="1600" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1600" stroke="#555555" id="connector50pin"/>
-<g fill="none" y="1595" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector50terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1615" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-11</text>
-<line stroke-width="10" x1="1200" y1="1700" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1700" stroke="#555555" id="connector51pin"/>
-<g fill="none" y="1695" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector51terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1715" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-12</text>
-<line stroke-width="10" x1="1200" y1="1800" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1800" stroke="#555555" id="connector52pin"/>
-<g fill="none" y="1795" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector52terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1815" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-13</text>
-<line stroke-width="10" x1="1200" y1="1900" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="1900" stroke="#555555" id="connector53pin"/>
-<g fill="none" y="1895" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector53terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="1915" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-14</text>
-<line stroke-width="10" x1="1200" y1="2000" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2000" stroke="#555555" id="connector54pin"/>
-<g fill="none" y="1995" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector54terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2015" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-15</text>
-<line stroke-width="10" x1="1200" y1="2100" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2100" stroke="#555555" id="connector55pin"/>
-<g fill="none" y="2095" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector55terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2115" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-16</text>
-<line stroke-width="10" x1="1200" y1="2200" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2200" stroke="#555555" id="connector56pin"/>
-<g fill="none" y="2195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector56terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2215" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-17</text>
-<line stroke-width="10" x1="1200" y1="2300" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2300" stroke="#555555" id="connector57pin"/>
-<g fill="none" y="2295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector57terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2315" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-18</text>
-<line stroke-width="10" x1="1200" y1="2400" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2400" stroke="#555555" id="connector58pin"/>
-<g fill="none" y="2395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector58terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2415" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-19</text>
-<line stroke-width="10" x1="1200" y1="2500" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2500" stroke="#555555" id="connector59pin"/>
-<g fill="none" y="2495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector59terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2515" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-20</text>
-<line stroke-width="10" x1="1200" y1="2600" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2600" stroke="#555555" id="connector60pin"/>
-<g fill="none" y="2595" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector60terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2615" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-21</text>
-<line stroke-width="10" x1="1200" y1="2700" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2700" stroke="#555555" id="connector61pin"/>
-<g fill="none" y="2695" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector61terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2715" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-22</text>
-<line stroke-width="10" x1="1200" y1="2800" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2800" stroke="#555555" id="connector62pin"/>
-<g fill="none" y="2795" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector62terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2815" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-23</text>
-<line stroke-width="10" x1="1200" y1="2900" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="2900" stroke="#555555" id="connector63pin"/>
-<g fill="none" y="2895" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector63terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="2915" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-24</text>
-<line stroke-width="10" x1="1200" y1="3000" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3000" stroke="#555555" id="connector64pin"/>
-<g fill="none" y="2995" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector64terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3015" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-25</text>
-<line stroke-width="10" x1="1200" y1="3100" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3100" stroke="#555555" id="connector65pin"/>
-<g fill="none" y="3095" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector65terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3115" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-26</text>
-<line stroke-width="10" x1="1200" y1="3200" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3200" stroke="#555555" id="connector66pin"/>
-<g fill="none" y="3195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector66terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3215" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-27</text>
-<line stroke-width="10" x1="1200" y1="3300" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3300" stroke="#555555" id="connector67pin"/>
-<g fill="none" y="3295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector67terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3315" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-28</text>
-<line stroke-width="10" x1="1200" y1="3400" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3400" stroke="#555555" id="connector68pin"/>
-<g fill="none" y="3395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector68terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3415" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-29</text>
-<line stroke-width="10" x1="1200" y1="3500" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3500" stroke="#555555" id="connector69pin"/>
-<g fill="none" y="3495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector69terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3515" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-30</text>
-<line stroke-width="10" x1="1200" y1="3600" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3600" stroke="#555555" id="connector70pin"/>
-<g fill="none" y="3595" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector70terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3615" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-31</text>
-<line stroke-width="10" x1="1200" y1="3700" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3700" stroke="#555555" id="connector71pin"/>
-<g fill="none" y="3695" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector71terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3715" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-32</text>
-<line stroke-width="10" x1="1200" y1="3800" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3800" stroke="#555555" id="connector72pin"/>
-<g fill="none" y="3795" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector72terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3815" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-33</text>
-<line stroke-width="10" x1="1200" y1="3900" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="3900" stroke="#555555" id="connector73pin"/>
-<g fill="none" y="3895" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector73terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="3915" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-34</text>
-<line stroke-width="10" x1="1200" y1="4000" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="4000" stroke="#555555" id="connector74pin"/>
-<g fill="none" y="3995" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector74terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="4015" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-35</text>
-<line stroke-width="10" x1="1200" y1="4100" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="4100" stroke="#555555" id="connector75pin"/>
-<g fill="none" y="4095" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector75terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="4115" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-36</text>
-<line stroke-width="10" x1="1200" y1="4200" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="4200" stroke="#555555" id="connector76pin"/>
-<g fill="none" y="4195" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector76terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="4215" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-37</text>
-<line stroke-width="10" x1="1200" y1="4300" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="4300" stroke="#555555" id="connector77pin"/>
-<g fill="none" y="4295" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector77terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="4315" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-38</text>
-<line stroke-width="10" x1="1200" y1="4400" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="4400" stroke="#555555" id="connector78pin"/>
-<g fill="none" y="4395" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector78terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="4415" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-39</text>
-<line stroke-width="10" x1="1200" y1="4500" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="4500" stroke="#555555" id="connector79pin"/>
-<g fill="none" y="4495" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector79terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="4515" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J2-40</text>
-<line stroke-width="10" x1="1200" y1="4600" x2="1500" xmlns="http://www.w3.org/2000/svg" y2="4600" stroke="#555555" id="connector80pin"/>
-<g fill="none" y="4595" height="10" xmlns="http://www.w3.org/2000/svg" stroke="none" id="connector80terminal" x="1500" width="0"/>
-<text font-family="Droid Sans" fill="#000000" y="4615" font-size="40" xmlns="http://www.w3.org/2000/svg" text-anchor="end" x="1180">J7-3 5V (unused)</text>
+</g></g><g partID='10030'><g transform='translate(3500,0)' ><g id="schematic" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" fill="#ffffff" x="300" height="610" stroke="#000000" stroke-width="10" xmlns="http://www.w3.org/2000/svg" y="20"/>
+<text fill="#000000" x="1170" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="615" font-size="55">ESP-01S</text>
+<line id="connector7pin" y2="100" stroke="#555555" y1="100" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector7terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="95"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="115" font-size="45">3V3</text>
+<line id="connector5pin" y2="200" stroke="#555555" y1="200" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector5terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="195"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="215" font-size="45">EN</text>
+<line id="connector4pin" y2="300" stroke="#555555" y1="300" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector4terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="295"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="315" font-size="45">TXD</text>
+<line id="connector3pin" y2="400" stroke="#555555" y1="400" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector3terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="395"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="415" font-size="45">RXD</text>
+<line id="connector0pin" y2="500" stroke="#555555" y1="500" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector0terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="495"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="515" font-size="45">GND</text>
+<line id="connector6pin" y2="100" stroke="#555555" y1="100" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector6terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="95"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="115" font-size="45">RST</text>
+<line id="connector2pin" y2="200" stroke="#555555" y1="200" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector2terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="195"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="215" font-size="45">GPIO0</text>
+<line id="connector1pin" y2="300" stroke="#555555" y1="300" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector1terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="295"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="315" font-size="45">GPIO2</text>
 </g>
-</g><g partID='10290'><line stroke-linecap='round' stroke='#404040' x1='1500' y1='100' x2='3500' y2='100' stroke-width='9.7222' /></g><g partID='10300'><line stroke-linecap='round' stroke='#404040' x1='1500' y1='200' x2='3500' y2='200' stroke-width='9.7222' /></g><g partID='10310'><line stroke-linecap='round' stroke='#404040' x1='1500' y1='300' x2='3500' y2='300' stroke-width='9.7222' /></g><g partID='10320'><line stroke-linecap='round' stroke='#404040' x1='3500' y1='400' x2='1500' y2='400' stroke-width='9.7222' /></g><g partID='10330'><line stroke-linecap='round' stroke='#404040' x1='1500' y1='500' x2='3500' y2='500' stroke-width='9.7222' /></g></svg>
+</g></g><g partID='10020'><g id="schematic" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" fill="#ffffff" x="300" height="4710" stroke="#000000" stroke-width="10" xmlns="http://www.w3.org/2000/svg" y="20"/>
+<text fill="#000000" x="1170" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="4715" font-size="55">FPB-RX140 (J1 left; J9, J12, J2 right)</text>
+<line id="connector0pin" y2="100" stroke="#555555" y1="100" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector0terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="95"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="115" font-size="40">J1-1</text>
+<line id="connector1pin" y2="200" stroke="#555555" y1="200" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector1terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="195"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="215" font-size="40">J1-2</text>
+<line id="connector2pin" y2="300" stroke="#555555" y1="300" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector2terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="295"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="315" font-size="40">J1-3</text>
+<line id="connector3pin" y2="400" stroke="#555555" y1="400" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector3terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="395"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="415" font-size="40">J1-4</text>
+<line id="connector4pin" y2="500" stroke="#555555" y1="500" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector4terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="495"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="515" font-size="40">J1-5</text>
+<line id="connector5pin" y2="600" stroke="#555555" y1="600" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector5terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="595"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="615" font-size="40">J1-6</text>
+<line id="connector6pin" y2="700" stroke="#555555" y1="700" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector6terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="695"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="715" font-size="40">J1-7</text>
+<line id="connector7pin" y2="800" stroke="#555555" y1="800" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector7terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="795"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="815" font-size="40">J1-8</text>
+<line id="connector8pin" y2="900" stroke="#555555" y1="900" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector8terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="895"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="915" font-size="40">J1-9</text>
+<line id="connector9pin" y2="1000" stroke="#555555" y1="1000" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector9terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="995"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1015" font-size="40">J1-10</text>
+<line id="connector10pin" y2="1100" stroke="#555555" y1="1100" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector10terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1095"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1115" font-size="40">J1-11</text>
+<line id="connector11pin" y2="1200" stroke="#555555" y1="1200" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector11terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1195"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1215" font-size="40">J1-12</text>
+<line id="connector12pin" y2="1300" stroke="#555555" y1="1300" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector12terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1295"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1315" font-size="40">J1-13</text>
+<line id="connector13pin" y2="1400" stroke="#555555" y1="1400" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector13terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1395"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1415" font-size="40">J1-14</text>
+<line id="connector14pin" y2="1500" stroke="#555555" y1="1500" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector14terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1495"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1515" font-size="40">J1-15</text>
+<line id="connector15pin" y2="1600" stroke="#555555" y1="1600" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector15terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1595"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1615" font-size="40">J1-16</text>
+<line id="connector16pin" y2="1700" stroke="#555555" y1="1700" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector16terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1695"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1715" font-size="40">J1-17</text>
+<line id="connector17pin" y2="1800" stroke="#555555" y1="1800" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector17terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1795"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1815" font-size="40">J1-18</text>
+<line id="connector18pin" y2="1900" stroke="#555555" y1="1900" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector18terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1895"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1915" font-size="40">J1-19</text>
+<line id="connector19pin" y2="2000" stroke="#555555" y1="2000" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector19terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1995"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2015" font-size="40">J1-20</text>
+<line id="connector20pin" y2="2100" stroke="#555555" y1="2100" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector20terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2095"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2115" font-size="40">J1-21</text>
+<line id="connector21pin" y2="2200" stroke="#555555" y1="2200" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector21terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2195"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2215" font-size="40">J1-22</text>
+<line id="connector22pin" y2="2300" stroke="#555555" y1="2300" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector22terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2295"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2315" font-size="40">J1-23</text>
+<line id="connector23pin" y2="2400" stroke="#555555" y1="2400" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector23terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2395"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2415" font-size="40">J1-24</text>
+<line id="connector24pin" y2="2500" stroke="#555555" y1="2500" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector24terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2495"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2515" font-size="40">J1-25</text>
+<line id="connector25pin" y2="2600" stroke="#555555" y1="2600" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector25terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2595"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2615" font-size="40">J1-26</text>
+<line id="connector26pin" y2="2700" stroke="#555555" y1="2700" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector26terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2695"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2715" font-size="40">J1-27</text>
+<line id="connector27pin" y2="2800" stroke="#555555" y1="2800" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector27terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2795"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2815" font-size="40">J1-28</text>
+<line id="connector28pin" y2="2900" stroke="#555555" y1="2900" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector28terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2895"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2915" font-size="40">J1-29</text>
+<line id="connector29pin" y2="3000" stroke="#555555" y1="3000" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector29terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2995"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3015" font-size="40">J1-30</text>
+<line id="connector30pin" y2="3100" stroke="#555555" y1="3100" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector30terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3095"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3115" font-size="40">J1-31</text>
+<line id="connector31pin" y2="3200" stroke="#555555" y1="3200" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector31terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3195"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3215" font-size="40">J1-32</text>
+<line id="connector32pin" y2="3300" stroke="#555555" y1="3300" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector32terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3295"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3315" font-size="40">J1-33</text>
+<line id="connector33pin" y2="3400" stroke="#555555" y1="3400" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector33terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3395"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3415" font-size="40">J1-34</text>
+<line id="connector34pin" y2="3500" stroke="#555555" y1="3500" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector34terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3495"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3515" font-size="40">J1-35</text>
+<line id="connector35pin" y2="3600" stroke="#555555" y1="3600" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector35terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3595"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3615" font-size="40">J1-36</text>
+<line id="connector36pin" y2="3700" stroke="#555555" y1="3700" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector36terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3695"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3715" font-size="40">J1-37</text>
+<line id="connector37pin" y2="3800" stroke="#555555" y1="3800" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector37terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3795"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3815" font-size="40">J1-38</text>
+<line id="connector38pin" y2="3900" stroke="#555555" y1="3900" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector38terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3895"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3915" font-size="40">J1-39</text>
+<line id="connector39pin" y2="4000" stroke="#555555" y1="4000" stroke-width="10" x1="0" x2="300" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="0" height="10" id="connector39terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3995"/>
+<text fill="#000000" x="320" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="4015" font-size="40">J1-40</text>
+<line id="connector81pin" y2="100" stroke="#555555" y1="100" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector81terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="95"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="115" font-size="40">J9-4 3V3</text>
+<line id="connector85pin" y2="200" stroke="#555555" y1="200" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector85terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="195"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="215" font-size="40">J12-5 D4 (P21)</text>
+<line id="connector83pin" y2="300" stroke="#555555" y1="300" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector83terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="295"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="315" font-size="40">J12-1 D0/RX (PD1)</text>
+<line id="connector84pin" y2="400" stroke="#555555" y1="400" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector84terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="395"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="415" font-size="40">J12-2 D1/TX (PD0)</text>
+<line id="connector82pin" y2="500" stroke="#555555" y1="500" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector82terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="495"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="515" font-size="40">J9-6 GND</text>
+<line id="connector40pin" y2="600" stroke="#555555" y1="600" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector40terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="595"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="615" font-size="40">J2-1</text>
+<line id="connector41pin" y2="700" stroke="#555555" y1="700" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector41terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="695"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="715" font-size="40">J2-2</text>
+<line id="connector42pin" y2="800" stroke="#555555" y1="800" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector42terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="795"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="815" font-size="40">J2-3</text>
+<line id="connector43pin" y2="900" stroke="#555555" y1="900" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector43terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="895"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="915" font-size="40">J2-4</text>
+<line id="connector44pin" y2="1000" stroke="#555555" y1="1000" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector44terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="995"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1015" font-size="40">J2-5</text>
+<line id="connector45pin" y2="1100" stroke="#555555" y1="1100" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector45terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1095"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1115" font-size="40">J2-6</text>
+<line id="connector46pin" y2="1200" stroke="#555555" y1="1200" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector46terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1195"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1215" font-size="40">J2-7</text>
+<line id="connector47pin" y2="1300" stroke="#555555" y1="1300" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector47terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1295"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1315" font-size="40">J2-8</text>
+<line id="connector48pin" y2="1400" stroke="#555555" y1="1400" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector48terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1395"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1415" font-size="40">J2-9</text>
+<line id="connector49pin" y2="1500" stroke="#555555" y1="1500" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector49terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1495"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1515" font-size="40">J2-10 GND</text>
+<line id="connector50pin" y2="1600" stroke="#555555" y1="1600" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector50terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1595"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1615" font-size="40">J2-11</text>
+<line id="connector51pin" y2="1700" stroke="#555555" y1="1700" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector51terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1695"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1715" font-size="40">J2-12</text>
+<line id="connector52pin" y2="1800" stroke="#555555" y1="1800" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector52terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1795"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1815" font-size="40">J2-13 PA4 TXD5</text>
+<line id="connector53pin" y2="1900" stroke="#555555" y1="1900" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector53terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1895"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="1915" font-size="40">J2-14 PA3 RXD5</text>
+<line id="connector54pin" y2="2000" stroke="#555555" y1="2000" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector54terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="1995"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2015" font-size="40">J2-15</text>
+<line id="connector55pin" y2="2100" stroke="#555555" y1="2100" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector55terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2095"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2115" font-size="40">J2-16</text>
+<line id="connector56pin" y2="2200" stroke="#555555" y1="2200" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector56terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2195"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2215" font-size="40">J2-17</text>
+<line id="connector57pin" y2="2300" stroke="#555555" y1="2300" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector57terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2295"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2315" font-size="40">J2-18</text>
+<line id="connector58pin" y2="2400" stroke="#555555" y1="2400" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector58terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2395"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2415" font-size="40">J2-19</text>
+<line id="connector59pin" y2="2500" stroke="#555555" y1="2500" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector59terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2495"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2515" font-size="40">J2-20</text>
+<line id="connector60pin" y2="2600" stroke="#555555" y1="2600" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector60terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2595"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2615" font-size="40">J2-21</text>
+<line id="connector61pin" y2="2700" stroke="#555555" y1="2700" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector61terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2695"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2715" font-size="40">J2-22</text>
+<line id="connector62pin" y2="2800" stroke="#555555" y1="2800" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector62terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2795"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2815" font-size="40">J2-23</text>
+<line id="connector63pin" y2="2900" stroke="#555555" y1="2900" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector63terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2895"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="2915" font-size="40">J2-24</text>
+<line id="connector64pin" y2="3000" stroke="#555555" y1="3000" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector64terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="2995"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3015" font-size="40">J2-25</text>
+<line id="connector65pin" y2="3100" stroke="#555555" y1="3100" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector65terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3095"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3115" font-size="40">J2-26</text>
+<line id="connector66pin" y2="3200" stroke="#555555" y1="3200" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector66terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3195"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3215" font-size="40">J2-27</text>
+<line id="connector67pin" y2="3300" stroke="#555555" y1="3300" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector67terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3295"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3315" font-size="40">J2-28</text>
+<line id="connector68pin" y2="3400" stroke="#555555" y1="3400" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector68terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3395"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3415" font-size="40">J2-29</text>
+<line id="connector69pin" y2="3500" stroke="#555555" y1="3500" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector69terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3495"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3515" font-size="40">J2-30</text>
+<line id="connector70pin" y2="3600" stroke="#555555" y1="3600" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector70terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3595"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3615" font-size="40">J2-31</text>
+<line id="connector71pin" y2="3700" stroke="#555555" y1="3700" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector71terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3695"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3715" font-size="40">J2-32</text>
+<line id="connector72pin" y2="3800" stroke="#555555" y1="3800" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector72terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3795"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3815" font-size="40">J2-33</text>
+<line id="connector73pin" y2="3900" stroke="#555555" y1="3900" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector73terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3895"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="3915" font-size="40">J2-34</text>
+<line id="connector74pin" y2="4000" stroke="#555555" y1="4000" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector74terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="3995"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="4015" font-size="40">J2-35</text>
+<line id="connector75pin" y2="4100" stroke="#555555" y1="4100" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector75terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="4095"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="4115" font-size="40">J2-36</text>
+<line id="connector76pin" y2="4200" stroke="#555555" y1="4200" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector76terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="4195"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="4215" font-size="40">J2-37</text>
+<line id="connector77pin" y2="4300" stroke="#555555" y1="4300" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector77terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="4295"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="4315" font-size="40">J2-38</text>
+<line id="connector78pin" y2="4400" stroke="#555555" y1="4400" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector78terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="4395"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="4415" font-size="40">J2-39</text>
+<line id="connector79pin" y2="4500" stroke="#555555" y1="4500" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector79terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="4495"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="4515" font-size="40">J2-40</text>
+<line id="connector80pin" y2="4600" stroke="#555555" y1="4600" stroke-width="10" x1="1200" x2="1500" xmlns="http://www.w3.org/2000/svg"/>
+<g width="0" fill="none" x="1500" height="10" id="connector80terminal" stroke="none" xmlns="http://www.w3.org/2000/svg" y="4595"/>
+<text fill="#000000" x="1180" text-anchor="end" xmlns="http://www.w3.org/2000/svg" font-family="Droid Sans" y="4615" font-size="40">J7-3 5V (unused)</text>
+</g>
+</g><g partID='10340'><line stroke-linecap='round' stroke='#404040' x1='1500' y1='100' x2='3500' y2='100' stroke-width='9.7222' /></g><g partID='10350'><line stroke-linecap='round' stroke='#404040' x1='1500' y1='200' x2='3500' y2='200' stroke-width='9.7222' /></g><g partID='10360'><line stroke-linecap='round' stroke='#404040' x1='1500' y1='300' x2='3500' y2='300' stroke-width='9.7222' /></g><g partID='10370'><line stroke-linecap='round' stroke='#404040' x1='3500' y1='400' x2='1500' y2='400' stroke-width='9.7222' /></g><g partID='10380'><line stroke-linecap='round' stroke='#404040' x1='1500' y1='500' x2='3500' y2='500' stroke-width='9.7222' /></g><g partID='10390'><line stroke-linecap='round' stroke='#404040' x1='3500' y1='1800' x2='1500' y2='1800' stroke-width='9.7222' /></g><g partID='10400'><line stroke-linecap='round' stroke='#404040' x1='1500' y1='1500' x2='3500' y2='1500' stroke-width='9.7222' /></g></svg>

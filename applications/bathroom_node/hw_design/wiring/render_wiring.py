@@ -18,7 +18,7 @@ FRITZING_DIR = '/mnt/d/Softwares/fritzing.0.9.3b.64.pc'
 EDGE = '/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 TMP_WIN = r'C:\Users\Xigmatek\AppData\Local\Temp\fz_fpb_wiring'
 TMP = '/mnt/c/Users/Xigmatek/AppData/Local/Temp/fz_fpb_wiring'
-WIDTH = {'breadboard': 2000, 'schematic': 1600, 'pcb': 1000}   # px; height follows the SVG aspect ratio
+WIDTH = {'breadboard': 2600, 'schematic': 1600, 'pcb': 1000}   # px; height follows the SVG aspect ratio
 BG = {'breadboard': '#fff', 'schematic': '#fff', 'pcb': '#fff'}
 
 

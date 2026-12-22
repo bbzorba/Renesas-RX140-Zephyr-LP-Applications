@@ -20,7 +20,7 @@ air (low), natural gas and smoke rise (high): mid-wall height is a compromise.
 
 ESP-01S: exactly as in `applications/mqtt_node_ESP01S/README.md` (J2 header: 3V3 col 4 inner, GND col 5 inner, PD0 col 13
 inner -> ESP RXD, PD1 col 13 outer <- ESP TXD, PD2 col 12 inner -> ESP RST; J7 on 1-2; 100-470 uF + 100 nF at the ESP).
-Console: uart5 (Pmod 1) with a USB-UART adapter.
+Console: uart5 with a USB-UART adapter on the J2 male header, see "Serial console" below.
 
 MQ-2 module (3 or 4 pin board with heater):
 
@@ -55,7 +55,7 @@ build steps, continuity checks).
 
 ### Optional light sensor TSL2591 (Adafruit breakout, I2C 0x29)
 
-**Jumper-wire test (no stripboard, no capacitor):** Dupont wires only. The Fritzing diagram in `hw_design/wiring/` shows only the ESP-01S
+**Jumper-wire test (no stripboard, no capacitor):** Dupont wires only. The Fritzing diagram in `hw_design/wiring/` shows the ESP-01S and the USB-UART console, not the TSL2591
 (Arduino-header table under "ESP-01S wiring" below); the TSL2591 is not drawn yet, use the table here.
 
 The I2C pins are taken from the **male breakout header J1** (silkscreen labels P17 and P16, about the 9th column counted
@@ -92,7 +92,40 @@ open-drain lines): the boot LED shows "not found", then swap the wires.
 - While not connected, LED1 repeats N short blinks + 1.5 s pause: **1** ESP does not answer AT (power, EN, TX/RX swapped,
   baud), **2** Wi-Fi join (SSID/password, 2.4 GHz), **3** TLS to the broker, **4** MQTT CONNECT, **5** ESP UART/EN GPIO
   not ready, **6** no SSID in wifi.conf. Connected: LED2 on, LED1 back to publish blink / gas alarm.
-- Logs (every stage change): console UART5 on Pmod 1 (J13), 115200 baud, needs a 3.3 V USB-UART adapter.
+- Logs (every stage change): console UART5, 115200 baud, needs a 3.3 V USB-UART adapter (see below).
+
+## Serial console (3.3 V USB-UART bridge)
+
+UART5 (SCI5), 115200 8N1 (`zephyr,console`, board dts). Wired to the **J2 male header** with female-female jumpers;
+drawn in `hw_design/wiring/FPB_RX140_bathroom_wiring.fzz` (breadboard PNG in `hw_design/wiring/images/`).
+
+| USB-UART bridge | FPB-RX140 | Where |
+|---|---|---|
+| GND | **J2-10**, label `GND` | 5th column, inner row |
+| RXD | **J2-13**, label `PA4` (TXD5) | 7th column, outer row (board edge side) |
+| TXD (optional, not needed for logs) | J2-14, label `PA3` (RXD5) | 7th column, inner row |
+| VCC / 3V3 / 5V | **not connected** | J2-8 (`VCC`, 4th column inner) is next to GND: do not touch it |
+
+Finding the pins: J2 is the lower 2x20 male header. Pin 1 is the square pad at its **left** end (triangle mark, near J9);
+odd pins are the outer row (towards J9), even pins the inner row (towards the MCU); count columns from the left. Each
+silkscreen name belongs to one pin: left name of a column = outer pin, right name = inner pin. The user's manual
+(R20UT5376EG0100) has **no J1/J2 pin table**; this mapping is read from the silkscreen (Figures 17 and 24), so check once
+with a meter (board unpowered): J2-10 beeps to J9-6 (GND), J2-13 beeps to Pmod 1 J13-2.
+Alternative without J2: Pmod 1 socket J13 pin 2 (TXD5) and pin 5 (GND), UM Table 6.
+
+Steps:
+
+1. Set the bridge to **3.3 V** logic (jumper/switch). Power the board off, connect GND, then RXD. The board stays powered
+   by its own USB.
+2. **Windows:** find the COM port in Device Manager (Ports), then PuTTY (Serial, `COMx`, 115200) or
+   `py -m serial.tools.miniterm COMx 115200` (needs `py -m pip install pyserial`).
+3. **WSL instead:** `usbipd list`, then once in an **admin** PowerShell `usbipd bind --busid <id>`, then
+   `usbipd attach --wsl --busid <id>`; in WSL `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200`
+   (some bridges appear as `/dev/ttyACM0`). Detach with `usbipd detach --busid <id>`.
+4. Press RESET to see the boot messages.
+
+To listen to the ESP-01S instead (what it answers to the RX140), move the adapter RXD to the ESP TX line: **J2-25**,
+label `PD1` (13th column, outer row; same net as J12-1, check with a meter). Leave the ESP wires as they are.
 
 ## Behaviour
 

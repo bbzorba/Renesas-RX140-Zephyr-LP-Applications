@@ -4,13 +4,17 @@
 Two boards and Dupont wires only: FPB-RX140 + ESP-01S, wired directly. No breadboard, no stripboard, no capacitor, no resistor.
 (The TSL2591 light sensor will be drawn later.) Pins are the Arduino Uno headers of the FPB-RX140 v1 User's Manual
 R20UT5376EG0100, Table 8: ESP 3V3 = J9-4, GND = J9-6, EN = J12-5 (D4, P21), TX = J12-1 (D0/RX, PD1 RXD6),
-RX = J12-2 (D1/TX, PD0 TXD6); RST/IO0/IO2 not connected. The J1/J2 breakout headers are drawn but not wired.
+RX = J12-2 (D1/TX, PD0 TXD6); RST/IO0/IO2 not connected.
+Console log (UART5 = SCI5, 115200 8N1; board dts sci5_default) to a 3.3 V USB-UART bridge on the MALE breakout header J2:
+adapter RXD <- J2-13 (silkscreen PA4, TXD5), adapter GND - J2-10 (silkscreen GND). J2-14 (PA3, RXD5) is optional and not wired;
+adapter VCC stays open. The manual has no J2 pin table: pin numbers come from the silkscreen (UM Figure 24, pin 1 = square pad).
 Reuses the generator helpers (Part, SchRouter, write_fz, sch_box) of ../tools/gen_fritzing.py and the parts of ../parts/
 (FPB_RX140, ESP01S_module); does NOT modify the stripboard design. New part copies go to ./parts/:
   * FPB_RX140_wiring.fzpz  : FPB part + Arduino J9-4, J9-6, J12-1, J12-2, J12-5 as connectors, full schematic symbol
                              (all Arduino headers drawn at their real positions, UM Figure 17: J9 + J11 bottom, J10 + J12 top)
   * ESP01S_standalone.fzpz : ESP-01S module drawn standalone (2x4 male header) instead of the socket-footprint drawing
   * Wiring_notes.fzpz      : breadboard-only text part (legend + notes)
+  * USB_UART_bridge.fzpz   : generic 3.3 V USB-UART bridge + J2 pin view
 Deterministic: re-run any time.   python3 gen_wiring.py
 """
 import os
@@ -48,6 +52,8 @@ FPB_NEW = 'FPB_RX140_wiring_v1_Renesas_5d2a7c13e8b94f06a1c3d7e90b4f2a68_1'
 ESP_OLD = 'ESP01S_module_ESP8266_7d3f2a68b1c94e05a8b60012_1'
 ESP_NEW = 'ESP01S_standalone_ESP8266_2b7e9d41c6a84f03b5d10021_1'
 NOTE_MOD = 'Wiring_notes_bathroom_8e4c1a77d2f946b0a3c50031_1'
+UART_MOD = 'USB_UART_bridge_3V3_6a1f0c3e9b274d85a4e20041_1'
+CID_J2_GND, CID_J2_TXD = 'connector49', 'connector52'              # J2-10, J2-13
 
 # Arduino headers at their REAL positions (FPB frame, mm): UM Figure 17 (portrait) rotated 90 deg counter-clockwise, on the
 # 2.54 mm grid of the adjacent breakout row. Bottom edge: J9 then J11 below J2. Top edge: J10 then J12 above J1.
@@ -135,14 +141,15 @@ def build_fpb():
     sub('y="6.25" font-family', 'y="14.4" font-family')
     sub('<text x="72.78" y="6.75" font-family="Droid Sans" font-size="1.1" fill="#ffffff" text-anchor="middle">J1 pin 1</text>',
         text % (73.2, 9.8, 1.1, 'start', 'J1 pin 1'))
-    sub('J2 (2x20 male)', 'J2 (2x20 male, unused)')
+    sub('J2 (2x20 male)', 'J2 (2x20 male)')
     sub('y="49.75" font-family', 'y="40.9" font-family')
     src[bb_n] = bb
     src[ic_n] = bb.replace('<g id="breadboard">', '<g id="icon">')
     # schematic: full symbol, J1 on the left; the used Arduino pins at the top right (same row order as the ESP symbol), then J2
     left = [(i, 'J1-%d' % (i + 1)) for i in range(40)]
     right = [(81, 'J9-4 3V3'), (85, 'J12-5 D4 (P21)'), (83, 'J12-1 D0/RX (PD1)'), (84, 'J12-2 D1/TX (PD0)'), (82, 'J9-6 GND')]
-    right += [(40 + i, 'J2-%d' % (i + 1)) for i in range(40)] + [(80, 'J7-3 5V (unused)')]
+    j2n = {10: ' GND', 13: ' PA4 TXD5', 14: ' PA3 RXD5'}
+    right += [(40 + i, 'J2-%d%s' % (i + 1, j2n.get(i + 1, ''))) for i in range(40)] + [(80, 'J7-3 5V (unused)')]
     src[sc_n] = sch_box('FPB-RX140 (J1 left; J9, J12, J2 right)', left, right, w=1500, label_size=40)
     # fzp: title, description, new connectors
     fz = src[fzp_n]
@@ -212,20 +219,89 @@ def build_esp():
     return write_fzpz('ESP01S_standalone.fzpz', src)
 
 
-NOTE_W, NOTE_H = 100.0, 62.0
+UART_W, UART_H = 48.0, 66.0
+UART_PIN_X = 45.0
+# (connector index, label, y in mm): GND and RXD spacing = the two horizontal wire runs from J2
+UART_PINS = [(0, 'GND', 5.0), (2, 'TXD', 7.13), (3, 'VCC', 9.26), (1, 'RXD', 11.4)]
+
+
+def build_uart():
+    def t(x, y, s, size=1.6, fill='#000000', anchor='start', bold=False):
+        return ('<text x="%s" y="%s" font-family="Droid Sans" font-size="%s"%s fill="%s" text-anchor="%s">%s</text>'
+                % (f(x), f(y), f(size), ' font-weight="bold"' if bold else '', fill, anchor, escape(s)))
+    b = ['<rect x="8" y="0.5" width="39" height="18.5" rx="1" fill="#7a1f1f" stroke="#3d0d0d" stroke-width="0.3"/>',
+         '<rect x="1" y="5" width="9" height="9" rx="0.5" fill="#b9bcc2" stroke="#55585f" stroke-width="0.3"/>',
+         t(5.5, 10.2, 'USB', 2.0, '#222222', 'middle'),
+         t(12, 5.2, 'USB-UART', 2.4, '#ffffff', bold=True), t(12, 8.4, 'bridge', 2.4, '#ffffff', bold=True),
+         t(12, 14.6, 'logic level: 3.3 V', 2.0, '#ffe680', bold=True),
+         t(12, 17.4, 'match the labels', 1.5, '#ffffff')]
+    names = {'TXD': 'TXD (optional)', 'VCC': 'VCC: leave OPEN'}
+    for i, nm, y in UART_PINS:
+        b.append('<rect id="connector%dpin" x="%s" y="%s" width="1.0" height="1.0" fill="%s"/>'
+                 % (i, f(UART_PIN_X - 0.5), f(y - 0.5), '#c62828' if nm == 'VCC' else '#d4af37'))
+        b.append(t(UART_PIN_X - 1.4, y + 0.55, names.get(nm, nm), 1.5, '#ff9a9a' if nm == 'VCC' else '#ffffff', 'end'))
+    # zoom of J2 columns 1-10 as seen from above, J9 side down
+    b.append('<rect x="0.3" y="23" width="47.4" height="42.5" rx="1" fill="#ffffff" stroke="#555555" stroke-width="0.25"/>')
+    b.append(t(2, 27, 'J2 male header, left end (top view)', 2.2, bold=True))
+    b.append(t(2, 30.2, 'count columns from the pin-1 (triangle) end', 1.7))
+    b.append('<rect x="2" y="35.5" width="44" height="9.2" rx="0.5" fill="#141414"/>')
+    fill = {8: '#c62828', 10: '#303030', 13: '#8e2ec9', 14: '#9a9a9a'}
+    sil = ['', '', 'PB5', 'PB4', 'PB3', 'PB2', '', 'VCC', 'PB0', 'GND', 'PA6', 'PA5', 'PA4', 'PA3', 'PA2', '', 'PA0', 'PE5', 'PE4', 'PE3']
+    for n in range(1, 21):
+        c, inner = (n - 1) // 2, n % 2 == 0
+        x, y = 4.2 + 4.4 * c, 37.8 if inner else 42.4
+        b.append('<rect x="%s" y="%s" width="3.4" height="3.4" fill="%s" stroke="#d4af37" stroke-width="0.3"/>'
+                 % (f(x - 1.7), f(y - 1.7), fill.get(n, '#4a4a4a')))
+        b.append(t(x, y + 0.6, str(n), 1.7, '#ffffff', 'middle', True))
+        if sil[n - 1]:
+            b.append(t(x, 34.6 if inner else 46.9, sil[n - 1], 1.45, '#000000', 'middle', n in (10, 13)))
+    y = 50.5
+    for s, col in (('13 = PA4 (TXD5) -> adapter RXD', '#6a1b9a'), ('10 = GND -> adapter GND', '#000000'),
+                   ('14 = PA3 (RXD5): optional, adapter TXD', '#555555'), ('8 = VCC: do NOT connect', '#b71c1c')):
+        b.append(t(2, y, s, 2.0, col, bold=True))
+        y += 3.2
+    b.append(t(2, y + 0.4, 'Female-female jumpers. 115200 baud, 8N1.', 1.8))
+    bb = gf.svg_mm(UART_W, UART_H, ''.join(b), 'breadboard')
+    pcb = gf.svg_mm(UART_W, 20.0, ''.join('<circle id="connector%dpin" cx="%s" cy="%s" r="0.85" fill="none" stroke="#f7bd13" stroke-width="0.5"/>'
+                                          % (i, f(UART_PIN_X), f(y)) for i, _, y in UART_PINS), 'copper0')
+    sc = sch_box('USB-UART 3.3 V', [(0, 'GND'), (2, 'TXD (opt)'), (3, 'VCC (open)'), (1, 'RXD')], w=1200)
+    conns = ''.join('  <connector id="connector%d" name="%s" type="male">\n   <description>%s</description>\n   <views>\n'
+                    '    <breadboardView><p layer="breadboard" svgId="connector%dpin"/></breadboardView>\n'
+                    '    <schematicView><p layer="schematic" svgId="connector%dpin" terminalId="connector%dterminal"/></schematicView>\n'
+                    '    <pcbView><p layer="copper0" svgId="connector%dpin"/></pcbView>\n   </views>\n  </connector>\n'
+                    % (i, nm, nm, i, i, i, i) for i, nm, _ in sorted(UART_PINS))
+    fz = ['<?xml version="1.0" encoding="UTF-8"?>', '<module fritzingVersion="0.9.3b" moduleId="%s">' % UART_MOD,
+          ' <version>1</version>', ' <author>%s</author>' % gf.AUTHOR, ' <title>USB-UART bridge, 3.3 V (generic)</title>',
+          ' <label>UART</label>', ' <date>2026-12-22</date>', ' <tags><tag>uart</tag></tags>',
+          ' <properties><property name="family">usb-uart</property></properties>',
+          ' <description>Generic 3.3 V USB-UART bridge (pin order differs between modules: match the labels).</description>', ' <views>']
+    for tag, d, lay, suf in (('iconView', 'icon', 'icon', 'icon'), ('breadboardView', 'breadboard', 'breadboard', 'breadboard'),
+                             ('schematicView', 'schematic', 'schematic', 'schematic'), ('pcbView', 'pcb', 'copper0', 'pcb')):
+        fz.append('  <%s><layers image="%s/%s_%s.svg"><layer layerId="%s"/></layers></%s>' % (tag, d, UART_MOD, suf, lay, tag))
+    fz += [' </views>', ' <connectors>', conns.rstrip(), ' </connectors>', '</module>']
+    files = {'part.%s.fzp' % UART_MOD: '\n'.join(fz), 'svg.breadboard.%s_breadboard.svg' % UART_MOD: bb,
+             'svg.schematic.%s_schematic.svg' % UART_MOD: sc, 'svg.pcb.%s_pcb.svg' % UART_MOD: pcb,
+             'svg.icon.%s_icon.svg' % UART_MOD: bb.replace('<g id="breadboard">', '<g id="icon">')}
+    return write_fzpz('USB_UART_bridge.fzpz', files)
+
+
+NOTE_W, NOTE_H = 100.0, 74.0
 WIRES_LEGEND = [
     ('#cc1414', 'ESP-01S 3V3  ->  J9-4 "3.3V"'),
     ('#303030', 'ESP-01S GND  ->  J9-6 "GND"'),
     ('#ef6100', 'ESP-01S EN  ->  J12-5 "D4" (P21, driven high; low = hard reset)'),
     ('#1f9d4d', 'ESP-01S TX  ->  J12-1 "D0/RX" (PD1 RXD6)'),
     ('#2a6fdb', 'ESP-01S RX  <-  J12-2 "D1/TX" (PD0 TXD6)'),
+    ('#8e2ec9', 'USB-UART RXD  <-  J2-13 "PA4" (TXD5): console log'),
+    ('#303030', 'USB-UART GND  ->  J2-10 "GND"'),
 ]
 NOTES = [
-    'Pins: FPB-RX140 v1 User\'s Manual R20UT5376EG0100, Table 8.',
+    'Pins: FPB-RX140 v1 User\'s Manual R20UT5376EG0100, Table 8; J2: Fig. 24.',
     'Jumper J7 on pins 1-2 (Board_VCC = 3.3 V).',
     'Never connect 5 V to the ESP-01S.',
+    'USB-UART: 3.3 V logic; its VCC pin stays unconnected.',
     'ESP-01S RST, IO0, IO2: not connected.',
-    'Firmware: bathroom_node 1.4.1 (SCI6, 115200 baud).',
+    'Firmware: bathroom_node 1.4.3 (ESP: SCI6; log: SCI5; 115200).',
     'Arduino headers at their real positions (UM Figure 17).',
     'Power the board off while wiring.',
 ]
@@ -264,7 +340,8 @@ def main():
     FPB = Part(build_fpb(), 'FPB1')
     U1 = Part(build_esp(), 'U1')
     SB1 = Part(build_notes(), 'SB1')        # breadboard-only branch of write_fz; renamed to NOTES1 below
-    parts = [SB1, FPB, U1]
+    UART = Part(build_uart(), 'UART1')
+    parts = [SB1, FPB, U1, UART]
     gf.PART_LINKS.clear()
     gf.BOARD_W, gf.BOARD_H, gf.BOARD_X0, gf.BOARD_Y0 = 100.0, 100.0, 5.0, 5.0
     E = {nm: U1.cid(nm) for nm in ('3V3', 'GND', 'RXD', 'TXD', 'RST', 'EN', 'GPIO0', 'GPIO2')}
@@ -274,6 +351,8 @@ def main():
         'ESP_EN': [(FPB, CID_J12_EN), (U1, E['EN'])],
         'ESP_TX': [(U1, E['TXD']), (FPB, CID_J12_RX)],
         'ESP_RX': [(FPB, CID_J12_TX), (U1, E['RXD'])],
+        'LOG_TX': [(FPB, CID_J2_TXD), (UART, 'connector1')],
+        'LOG_GND': [(FPB, CID_J2_GND), (UART, 'connector0')],
     }
 
     # ---------------- breadboard (FPB frame mm -> scene px) ----------------
@@ -284,7 +363,8 @@ def main():
     U1.place_by('breadboardView', E['3V3'], B(46.0, 72.0))
     SB1.pos['breadboardView'] = B(109.0, -10.0)
 
-    RED, BLK, ORG, GRN, BLU = '#cc1414', '#303030', '#ef6100', '#1f9d4d', '#2a6fdb'
+    UART.place_by('breadboardView', 'connector1', B(-9.0, 47.9))
+    RED, BLK, ORG, GRN, BLU, PUR = '#cc1414', '#303030', '#ef6100', '#1f9d4d', '#2a6fdb', '#8e2ec9'
     bb_wires = []
 
     def bbw(a, b, color, label, via):
@@ -311,13 +391,19 @@ def main():
     bbw((FPB, CID_J12_TX), (U1, E['RXD']), BLU, 'J12-2 D1/TX -> ESP RXD',
         [(jtx[0], -5.0), (101.0, -5.0), (101.0, 61.0), (40.0, 61.0), (40.0, e['RXD'][1])])
 
+    jlt, jlg = M(FPB, CID_J2_TXD), M(FPB, CID_J2_GND)
+    bbw((FPB, CID_J2_TXD), (UART, 'connector1'), PUR, 'J2-13 PA4 TXD5 -> USB-UART RXD', [(jlt[0], 47.9)])
+    bbw((FPB, CID_J2_GND), (UART, 'connector0'), BLK, 'J2-10 GND -> USB-UART GND', [(jlg[0], 41.5)])
+
     # ---------------- PCB view: parts placed, no traces ----------------
     FPB.pos['pcbView'] = gf.mm(10.0, 10.0)
     U1.pos['pcbView'] = gf.mm(30.0, 75.0)
+    UART.pos['pcbView'] = gf.mm(55.0, 75.0)
 
     # ---------------- schematic ----------------
     FPB.pos['schematicView'] = inch(1.0, 0.3)
     U1.pos['schematicView'] = inch(4.5, 0.3)          # same top row as the FPB symbol: straight, parallel nets
+    UART.pos['schematicView'] = inch(4.5, 1.7)
     G = lambda pt: (int(round(pt[0] / 9.0)), int(round(pt[1] / 9.0)))
     blocked, escape_of = set(), {}
     for p in [q for q in parts if q is not SB1]:
@@ -336,7 +422,7 @@ def main():
         for p, cid in members:
             term_nodes[(p.title, cid)] = G(p.scene('schematicView', cid))
     sch_segments, trees = {}, {}
-    for net in ('3V3', 'ESP_EN', 'ESP_TX', 'ESP_RX', 'GND'):
+    for net in ('3V3', 'ESP_EN', 'ESP_TX', 'ESP_RX', 'GND', 'LOG_TX', 'LOG_GND'):
         members = NETS[net]
         tree = {term_nodes[(members[0][0].title, members[0][1])]}
         for p, cid in members[1:]:

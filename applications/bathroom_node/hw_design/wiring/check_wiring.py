@@ -32,6 +32,8 @@ EXPECTED = {
     'ESP_EN': {('FPB1', 'J12-5'), ('U1', 'EN')},
     'ESP_TX': {('U1', 'TXD'), ('FPB1', 'J12-1')},
     'ESP_RX': {('FPB1', 'J12-2'), ('U1', 'RXD')},
+    'LOG_TX': {('FPB1', 'J2-13'), ('UART1', 'RXD')},
+    'LOG_GND': {('FPB1', 'J2-10'), ('UART1', 'GND')},
 }
 FORBIDDEN_MODULE_WORDS = ('Cap_', 'Res_', 'Stripboard', 'MQ_', 'TSL', 'capacitor', 'resistor', 'ceramic', 'Resistor')
 
@@ -107,7 +109,7 @@ def check(fzz, verbose=True):
             if w in m:
                 err('forbidden part in the sketch: %s' % m)
     titles = sorted(t for t, _ in parts.values())
-    if titles != sorted(['FPB1', 'U1', 'NOTES1']):
+    if titles != sorted(['FPB1', 'U1', 'NOTES1', 'UART1']):
         err('unexpected part list: %s' % titles)
     for view, layer in VIEWS.items():
         ws = [w for w in wires if w['view'] == view and w['layer'] == layer]
