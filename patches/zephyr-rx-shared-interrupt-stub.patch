@@ -1,0 +1,41 @@
+diff --git a/arch/rx/core/vects.c b/arch/rx/core/vects.c
+index c43d8acf98..e89e181202 100644
+--- a/arch/rx/core/vects.c
++++ b/arch/rx/core/vects.c
+@@ -181,12 +181,32 @@ extern void __ISR__ switch_isr_wrapper(void);
+  * handled through Zephyr's software isr table.
+  */
+ 
++/* Common part of all stubs: r1 = index into the software isr table, r1-r15 are already saved. */
++static void __ISR__ __used int_demux_common(void)
++{
++	uint32_t irq;
++
++	__asm volatile(
++		/* same stack frame as REGISTER_SAVE() */
++		"MVFACHI	R15\n"
++		"PUSH.L		R15\n"
++		"MVFACMI	R15\n"
++		"SHLL		#16, R15\n"
++		"PUSH.L		R15\n"
++		"MOV.L		R1, %0\n"
++		: "=r"(irq));
++	handle_interrupt(irq);
++	REGISTER_RESTORE_EXIT();
++}
++
++/* One short stub per vector instead of a full copy of the handler (saves about 20 KB of flash). */
+ #define INT_DEMUX(irq)                                                                             \
+-	static __attribute__((interrupt, naked)) void int_demux_##irq(void)                        \
++	static void __ISR__ int_demux_##irq(void)                                                  \
+ 	{                                                                                          \
+-		REGISTER_SAVE();                                                                   \
+-		handle_interrupt(irq - CONFIG_GEN_IRQ_START_VECTOR);                               \
+-		REGISTER_RESTORE_EXIT();                                                           \
++		__asm volatile("PUSHM	R1-R15\n"                                                  \
++			       "MOV.L	%0, R1\n"                                                  \
++			       "BRA.A	_int_demux_common\n"                                       \
++			       : : "i"(irq - CONFIG_GEN_IRQ_START_VECTOR));                        \
+ 	}
+ 
+ INT_DEMUX(16);

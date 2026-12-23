@@ -166,6 +166,26 @@ int mqtt_build_pingreq(uint8_t *buf, size_t cap)
 	return 2;
 }
 
+int mqtt_build_subscribe(uint8_t *buf, size_t cap, uint16_t id, const char *filter)
+{
+	struct w w = { .b = buf, .cap = cap };
+	uint8_t b[2] = { (uint8_t)(id >> 8), (uint8_t)id };
+	uint8_t qos = 0;
+	size_t flen;
+
+	if (buf == NULL || id == 0 || filter == NULL || filter[0] == '\0') {
+		return -1;
+	}
+	flen = strlen(filter);
+	if (flen > 0xFFFF || !w_head(&w, 0x82, 2 + 2 + flen + 1)) {
+		return -1;
+	}
+	w_bytes(&w, b, sizeof(b));
+	w_str(&w, filter);
+	w_bytes(&w, &qos, 1);
+	return w.bad ? -1 : (int)w.n;
+}
+
 enum { S_HEAD, S_LEN, S_BODY, S_DEAD };
 
 void mqtt_rx_init(struct mqtt_rx *r)
@@ -174,10 +194,28 @@ void mqtt_rx_init(struct mqtt_rx *r)
 	r->state = S_HEAD;
 }
 
+void mqtt_rx_set_buf(struct mqtt_rx *r, uint8_t *buf, uint16_t cap)
+{
+	r->buf = buf;
+	r->cap = cap;
+}
+
+uint8_t *mqtt_rx_payload(struct mqtt_rx *r, const char *topic, size_t *len)
+{
+	size_t tlen = strlen(topic);
+
+	if (r->buf == NULL || r->len < 2 + tlen || (((size_t)r->buf[0] << 8) | r->buf[1]) != tlen ||
+	    memcmp(r->buf + 2, topic, tlen) != 0) {
+		return NULL;
+	}
+	*len = r->len - 2 - tlen;
+	return r->buf + 2 + tlen;
+}
+
 /* Called when the remaining length is known. */
 static enum mqtt_rx_ev rx_start_body(struct mqtt_rx *r)
 {
-	/* This client never subscribes: any large packet is abnormal. */
+	/* Only small messages are expected: any large packet is abnormal. */
 	if (r->remlen > 65535u) {
 		r->state = S_DEAD;
 		return MQTT_RX_ERROR;
@@ -231,8 +269,15 @@ enum mqtt_rx_ev mqtt_rx_feed(struct mqtt_rx *r, uint8_t b, int *arg)
 		if (r->got < sizeof(r->body)) {
 			r->body[r->got++] = b;
 		}
+		if (r->type == 3 && (r->flags & 0x06) == 0 && r->buf != NULL && r->remlen <= r->cap) {
+			r->buf[r->remlen - r->left] = b;
+		}
 		if (--r->left == 0) {
 			r->state = S_HEAD;
+			if (r->type == 3 && (r->flags & 0x06) == 0 && r->buf != NULL && r->remlen <= r->cap) {
+				r->len = (uint16_t)r->remlen;
+				return MQTT_RX_PUBLISH;
+			}
 			if (r->type == 2) {
 				if ((r->body[0] & 0xFE) != 0) {
 					r->state = S_DEAD;

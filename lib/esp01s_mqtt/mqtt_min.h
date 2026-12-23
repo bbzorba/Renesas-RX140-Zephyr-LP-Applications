@@ -29,11 +29,14 @@ int mqtt_build_connect(uint8_t *buf, size_t cap, const struct mqtt_connect_param
 int mqtt_build_publish(uint8_t *buf, size_t cap, const char *topic, const uint8_t *payload,
 		       size_t plen, bool retain);
 int mqtt_build_pingreq(uint8_t *buf, size_t cap);
+/* One topic filter, QoS 0. id != 0. */
+int mqtt_build_subscribe(uint8_t *buf, size_t cap, uint16_t id, const char *filter);
 
 enum mqtt_rx_ev {
 	MQTT_RX_NONE,
 	MQTT_RX_CONNACK,  /* *arg = return code (0 = accepted) */
 	MQTT_RX_PINGRESP,
+	MQTT_RX_PUBLISH,  /* QoS 0 message in the buffer of mqtt_rx_set_buf(); see mqtt_rx_payload() */
 	MQTT_RX_OTHER,    /* well formed packet that is ignored */
 	MQTT_RX_ERROR,    /* protocol violation: drop the connection */
 };
@@ -47,9 +50,16 @@ struct mqtt_rx {
 	uint32_t left;
 	uint8_t body[2];
 	uint8_t got;
+	uint8_t *buf; /* optional: incoming PUBLISH bodies that fit */
+	uint16_t cap;
+	uint16_t len;
 };
 
 void mqtt_rx_init(struct mqtt_rx *r);
+/* After init; larger messages and QoS > 0 are ignored. */
+void mqtt_rx_set_buf(struct mqtt_rx *r, uint8_t *buf, uint16_t cap);
+/* After MQTT_RX_PUBLISH: payload start and length if the topic matches, else NULL. */
+uint8_t *mqtt_rx_payload(struct mqtt_rx *r, const char *topic, size_t *len);
 /* Feed one byte of the server stream. After MQTT_RX_ERROR the parser stays dead until init. */
 enum mqtt_rx_ev mqtt_rx_feed(struct mqtt_rx *r, uint8_t b, int *arg);
 

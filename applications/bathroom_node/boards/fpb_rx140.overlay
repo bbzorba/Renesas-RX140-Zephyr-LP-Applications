@@ -71,3 +71,16 @@
 		status = "okay";
 	};
 };
+
+/* MCUboot layout and the watchdog's clock */
+#include "../dts/partitions.dtsi"
+
+/ {
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+	};
+};
+
+&iwdtlsclk {
+	status = "okay";
+};

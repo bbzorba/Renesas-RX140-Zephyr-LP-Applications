@@ -366,6 +366,54 @@ static void t_fields(void)
 	CHECK(at_parse_mac_tail("+CIPSTAMAC_CUR:\"5c:cf:7f:12:ab:09\"", m, 6) == -1);
 }
 
+static void t_subscribe(void)
+{
+	uint8_t b[64], rx[32], *p;
+	static const uint8_t want[] = { 0x82, 8, 0, 1, 0, 3, 'a', '/', 'b', 0 };
+	struct mqtt_rx r;
+	size_t len = 0;
+	int n, ev = 0, seen = 0;
+
+	CHECK(mqtt_build_subscribe(b, sizeof(b), 1, "a/b") == (int)sizeof(want) && memcmp(b, want, sizeof(want)) == 0);
+	CHECK(mqtt_build_subscribe(b, 9, 1, "a/b") == -1);
+	CHECK(mqtt_build_subscribe(b, sizeof(b), 0, "a/b") == -1);
+	CHECK(mqtt_build_subscribe(b, sizeof(b), 1, "") == -1);
+
+	/* a message arrives in the buffer, twice in a row */
+	n = mqtt_build_publish(b, sizeof(b), "a/b", (const uint8_t *)"hello", 5, false);
+	mqtt_rx_init(&r);
+	mqtt_rx_set_buf(&r, rx, sizeof(rx));
+	for (int k = 0; k < 2 * n; k++) {
+		ev = mqtt_rx_feed(&r, b[k % n], NULL);
+		if (ev == MQTT_RX_PUBLISH) {
+			p = mqtt_rx_payload(&r, "a/b", &len);
+			seen += p != NULL && len == 5 && memcmp(p, "hello", 5) == 0;
+			CHECK(mqtt_rx_payload(&r, "a/c", &len) == NULL && mqtt_rx_payload(&r, "a", &len) == NULL);
+		} else {
+			CHECK(ev == MQTT_RX_NONE);
+		}
+	}
+	CHECK(seen == 2);
+	/* too large for the buffer, or none: ignored, the stream stays in step */
+	for (int cap = 0; cap <= 8; cap += 8) {
+		mqtt_rx_init(&r);
+		mqtt_rx_set_buf(&r, cap ? rx : NULL, (uint16_t)cap);
+		for (int k = 0; k < n; k++) {
+			ev = mqtt_rx_feed(&r, b[k], NULL);
+		}
+		CHECK(ev == MQTT_RX_OTHER);
+		CHECK(mqtt_rx_feed(&r, 0xD0, NULL) == MQTT_RX_NONE && mqtt_rx_feed(&r, 0, NULL) == MQTT_RX_PINGRESP);
+	}
+	/* a lying topic length must not read past the message */
+	mqtt_rx_init(&r);
+	mqtt_rx_set_buf(&r, rx, sizeof(rx));
+	b[2] = 0xff;
+	for (int k = 0; k < n; k++) {
+		ev = mqtt_rx_feed(&r, b[k], NULL);
+	}
+	CHECK(ev == MQTT_RX_PUBLISH && mqtt_rx_payload(&r, "a/b", &len) == NULL);
+}
+
 int main(void)
 {
 	t_remlen();
@@ -376,6 +424,7 @@ int main(void)
 	t_escape();
 	t_parser();
 	t_fields();
+	t_subscribe();
 	printf("%d checks, %d failed\n", checks, fails);
 	return fails ? 1 : 0;
 }

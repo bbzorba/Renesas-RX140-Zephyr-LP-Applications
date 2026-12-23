@@ -5,6 +5,9 @@
 #define APP_TOPIC_STATE  CONFIG_APP_MQTT_TOPIC_PREFIX "/" CONFIG_APP_NODE_ID "/state"
 #define APP_TOPIC_LOG    CONFIG_APP_MQTT_TOPIC_PREFIX "/" CONFIG_APP_NODE_ID "/log"
 
+#define APP_TOPIC_OTA_CMD CONFIG_APP_MQTT_TOPIC_PREFIX "/" CONFIG_APP_NODE_ID "/ota/cmd"
+#define APP_TOPIC_OTA_ST  CONFIG_APP_MQTT_TOPIC_PREFIX "/" CONFIG_APP_NODE_ID "/ota/st"
+
 #define APP_KEEPALIVE_S      120
 #define APP_CONNACK_WAIT_MS  10000
 #define APP_PINGRESP_WAIT_MS 10000
@@ -22,5 +25,8 @@
 #define APP_LUX_REPROBE_MS     60000
 #define APP_LUX_LED_PERIOD_MS  10000 /* boot LED result repeats this often ... */
 #define APP_LUX_LED_WINDOW_MS  120000 /* ... for this long, or until found */
+
+#include <stdint.h>
+uint32_t app_wall_ts(void); /* unix time, 0 = not known yet */
 
 #endif

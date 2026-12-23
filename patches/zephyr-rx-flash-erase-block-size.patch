@@ -1,0 +1,22 @@
+diff --git a/drivers/flash/soc_flash_renesas_rx.c b/drivers/flash/soc_flash_renesas_rx.c
+index b381e99126..fb77af749e 100644
+--- a/drivers/flash/soc_flash_renesas_rx.c
++++ b/drivers/flash/soc_flash_renesas_rx.c
+@@ -210,14 +210,13 @@ static int flash_rx_erase(const struct device *dev, off_t offset, size_t len)
+ 		return -EINVAL;
+ 	}
+ 
+-	/* len expected to a multiple of block size */
+-	/* code and data region have the same block size */
+-	if ((len % FLASH_DF_BLOCK_SIZE) != 0) {
++	/* len expected to a multiple of block size (RX140: code 2048, data 256 bytes) */
++	if ((len % page_info_off.size) != 0) {
+ 		return -EINVAL;
+ 	}
+ 
+ 	/* get the number block to erase */
+-	block_num = (uint32_t)(len / FLASH_DF_BLOCK_SIZE);
++	block_num = (uint32_t)(len / page_info_off.size);
+ 
+ 	LOG_DBG("erase 0x%lx, len: %u", (long)(offset + flash_data->area_address),
+ 		(unsigned int)len);

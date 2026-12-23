@@ -1,0 +1,31 @@
+/*
+ * Flash layout of the 256 KB code flash (0xFFFC0000 - 0xFFFFFFFF, 2 KB blocks).
+ * The RX reset vector and the option memory are at the very end of the flash, so MCUboot is at the top.
+ */
+&code_flash {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		slot0_partition: partition@0 {
+			label = "image-0";
+			reg = <0x0 DT_SIZE_K(108)>;
+		};
+
+		slot1_partition: partition@1b000 {
+			label = "image-1";
+			reg = <0x1b000 DT_SIZE_K(108)>;
+		};
+
+		boot_partition: partition@36000 {
+			label = "mcuboot";
+			reg = <0x36000 DT_SIZE_K(40)>;
+		};
+	};
+};
+
+/* With background operation on, Renesas' flash library refuses to erase or write code flash (it reads this property). */
+&data_flash {
+	/delete-property/ bgo-enable;
+};

@@ -21,6 +21,8 @@
 #include "lux_src.h"
 #endif
 #include "mqtt_min.h"
+#include "ota.h"
+#include "ota_proto.h"
 
 LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
 
@@ -43,6 +45,8 @@ static struct mqtt_rx mrx;
 static int connack_rc = -1;
 static bool pingresp;
 static bool proto_err;
+static uint8_t rx_msg[2 + sizeof(APP_TOPIC_OTA_CMD) + OTA_MSG_MAX];
+static bool rx_ready;
 
 static struct gas gas;
 static bool gas_event; /* alarm changed: publish at once */
@@ -70,6 +74,9 @@ static void on_rx_byte(uint8_t b)
 		break;
 	case MQTT_RX_PINGRESP:
 		pingresp = true;
+		break;
+	case MQTT_RX_PUBLISH:
+		rx_ready = true;
 		break;
 	case MQTT_RX_ERROR:
 		proto_err = true;
@@ -129,6 +136,7 @@ static void set_stage(uint8_t st)
 		LOG_INF("stage %u", st);
 	}
 	stage = st;
+	ota_alive();
 }
 
 static void stage_led_fn(void *a, void *b, void *c)
@@ -261,6 +269,7 @@ static void idle_ms(uint32_t ms)
 	while (k_uptime_get() < end) {
 		esp_at_pump(20);
 		poll_inputs();
+		ota_alive();
 	}
 }
 
@@ -352,6 +361,21 @@ static int publish_log(bool retain)
 	return n < 0 ? 0 : esp_at_send(tx_buf, (size_t)n);
 }
 
+uint32_t app_wall_ts(void)
+{
+	sync_time();
+	return wall_ts();
+}
+
+static void ota_send(const uint8_t *msg, size_t len)
+{
+	int n = mqtt_build_publish(tx_buf, sizeof(tx_buf), APP_TOPIC_OTA_ST, msg, len, false);
+
+	if (n > 0) {
+		(void)esp_at_send(tx_buf, (size_t)n); /* a failure takes the link down, session() sees it */
+	}
+}
+
 static int publish_state(void)
 {
 	int rssi = 0;
@@ -413,6 +437,8 @@ static int mqtt_connect(void)
 	int n;
 
 	mqtt_rx_init(&mrx);
+	mqtt_rx_set_buf(&mrx, rx_msg, sizeof(rx_msg));
+	rx_ready = false;
 	connack_rc = -1;
 	pingresp = false;
 	proto_err = false;
@@ -443,12 +469,14 @@ static void session(void)
 	int64_t last_tx = now;
 	int64_t ping_deadline = 0;
 	int64_t next_log = now;
+	bool subscribed = !ota_enabled();
 	bool first_log = true; /* retained: how this connection came up, readable at any time */
 
 	sw1_event = false;
 	for (;;) {
 		esp_at_pump(20);
 		poll_inputs();
+		ota_alive();
 		now = k_uptime_get();
 
 		if (!esp_at_link_up() || esp_at_stream_error() || esp_at_wifi_lost() || proto_err) {
@@ -472,6 +500,7 @@ static void session(void)
 			now = k_uptime_get();
 			next_state = now + CONFIG_APP_MQTT_STATE_INTERVAL_S * 1000LL;
 			last_tx = now;
+			ota_confirm();
 		} else if (ping_deadline == 0 && now - last_tx >= APP_KEEPALIVE_S * 500LL) {
 			int n = mqtt_build_pingreq(tx_buf, sizeof(tx_buf));
 
@@ -480,6 +509,22 @@ static void session(void)
 			}
 			last_tx = k_uptime_get();
 			ping_deadline = last_tx + APP_PINGRESP_WAIT_MS;
+		} else if (!subscribed) {
+			int n = mqtt_build_subscribe(tx_buf, sizeof(tx_buf), 1, APP_TOPIC_OTA_CMD);
+
+			if (esp_at_send(tx_buf, (size_t)n) != 0) {
+				return;
+			}
+			subscribed = true;
+		} else if (rx_ready) {
+			size_t len;
+			uint8_t *msg;
+
+			rx_ready = false;
+			msg = mqtt_rx_payload(&mrx, APP_TOPIC_OTA_CMD, &len);
+			if (msg != NULL) {
+				ota_handle(msg, len);
+			}
 		} else if (now >= next_log && log_ring.lines != 0) {
 			/* does not touch last_tx: keep-alive works as without the log */
 			if (publish_log(first_log) != 0) {
@@ -487,6 +532,8 @@ static void session(void)
 			}
 			first_log = false;
 			next_log = k_uptime_get() + APP_LOG_PERIOD_MS;
+		} else if (ota_enabled()) {
+			ota_poll();
 		}
 	}
 }
@@ -506,6 +553,7 @@ int main(void)
 	gpio_pin_configure_dt(&led2, GPIO_OUTPUT_ACTIVE);
 	gpio_pin_configure_dt(&sw1, GPIO_INPUT);
 	log_start();
+	ota_setup(APP_VERSION_STRING, ota_send);
 	k_msleep(1000); /* power-up sign: LED1 + LED2 on for 1 s = firmware runs */
 	gpio_pin_set_dt(&led1, 0);
 	gpio_pin_set_dt(&led2, 0);

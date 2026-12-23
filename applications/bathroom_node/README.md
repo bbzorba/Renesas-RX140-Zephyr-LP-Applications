@@ -185,6 +185,7 @@ uses inferred J2 pins and is superseded.
 |---|---|
 | `bbzorba/home-hub/v1/bathroom/status` | retained `online` after connecting (repeated after every state); Last Will retained `offline` |
 | `bbzorba/home-hub/v1/bathroom/state` | retained JSON every `APP_MQTT_STATE_INTERVAL_S` (60 s) and on alarm change / SW1 |
+| `bbzorba/home-hub/v1/bathroom/ota/cmd`, `ota/st` | encrypted firmware updates, see [OTA.md](OTA.md) |
 | `bbzorba/home-hub/v1/bathroom/log` | console log as text, max one message per second; the first message of each connection is retained |
 
 ## Log over Wi-Fi (1.5.0)
@@ -199,10 +200,9 @@ joins) waits in a 1 KB ring (`src/log_ring.c`, newest kept, "N bytes lost" when 
 `CONFIG_APP_LOG_MQTT=n`.
 
 - **The broker is public, anyone can read the log.** Never log credentials, the SSID or the MQTT client id.
-- One way only: the node takes no commands.
+- One way only: the log topic takes no commands.
 - Not visible over Wi-Fi: a crash or a hang, or a node that never gets online. Use the LED codes first, then the UART
   console (USB-UART adapter).
-- New firmware still needs the board's own USB port with J4 open.
 
 ## Connection state machine (reference design, reuse for new nodes)
 
@@ -226,7 +226,7 @@ ESP reset + AT init (1) -> Wi-Fi join (2) -> TLS to broker (3) -> MQTT CONNECT (
   never loop on `uart_irq_is_pending()` in the ISR; one line error must not switch the receiver off.
 
 ```
-{"node":"bathroom","fw":"1.5.0","uptime_s":123,"ts":1797681600,"rssi":-57,"gas_mv":850,"gas_alarm":0,"warmup":0,"ack":0,"sw1":2,"lux":123.4}
+{"node":"bathroom","fw":"1.6.1","uptime_s":123,"ts":1797681600,"rssi":-57,"gas_mv":850,"gas_alarm":0,"warmup":0,"ack":0,"sw1":2,"lux":123.4}
 ```
 
 | Field | Meaning |
@@ -242,26 +242,30 @@ ESP reset + AT init (1) -> Wi-Fi join (2) -> TLS to broker (3) -> MQTT CONNECT (
 
 Worst-case JSON is 192 bytes (buffer 240 B, checked at runtime and by a host test).
 
-## Build / flash / configure
+## Build / update / configure
+
+Since 1.6.0 the node has a bootloader (MCUboot) and is updated over Wi-Fi, see **[OTA.md](OTA.md)**:
 
 ```
-# wifi.conf is git-ignored (copied from mqtt_node_ESP01S; or cp wifi.conf.example wifi.conf and edit)
-make build COMPILE_DIR=applications/bathroom_node BUILD_DIR=/root/build/rx140/bathroom_node
+# wifi.conf is git-ignored (cp wifi.conf.example wifi.conf and edit), so are the keys (OTA.md)
+applications/bathroom_node/tools/build.sh
+applications/bathroom_node/tools/ota.py
 ```
 
-Flash (Windows Renesas Flash Programmer CLI, E2 Lite on Windows):
+USB is only for the first flash or a rescue: `build/bathroom_node/full.mot` (bootloader + app) with rfp-cli. The plain
+`zephyr.mot` has no bootloader and does not start.
 
 ```
 RFP='F:\Program_Files\Renesas Electronics\Programming Tools\Renesas Flash Programmer V3.25\rfp-cli.exe'
-cp /root/build/rx140/bathroom_node/zephyr/zephyr.mot /mnt/f/dev/workspace_backups/rx140/flash-tmp.mot
+cp build/bathroom_node/full.mot /mnt/f/dev/workspace_backups/rx140/flash-tmp.mot
 powershell.exe -NoProfile -Command "& '$RFP' -d RX100 -t e2l -if fine -noquery -a -run 'F:\dev\workspace_backups\rx140\flash-tmp.mot'"
 rm /mnt/f/dev/workspace_backups/rx140/flash-tmp.mot   # the image contains the Wi-Fi password
 ```
 
 **Connecting rfp-cli without programming ERASES the chip** (tested 2026-12-23: after `-sig -run` the board is blank and
 dark). With ID protection off the RX140 wipes itself when the boot mode is entered, so `-read` backups are always all
-FF. Always use `-a -run <mot>`; the backup is the built image. **J4 open** = debug mode: the program starts only after
-`-a -run`, not after a USB replug or a reset. **Close J4** for normal use.
+FF. Always use `-a -run <mot>`; the backup is the built image. **J4 open** = the programmer is on USB, but after a USB
+replug or the RESET button nothing runs. **Close J4** for normal use.
 
 Kconfig: see `Kconfig` (`APP_NODE_ID` bathroom, `APP_GAS_*`, plus the MQTT/Wi-Fi options of `mqtt_node_ESP01S`).
 TLS/security notes: same as `mqtt_node_ESP01S/README.md` (ESP8266 does TLS, server not verified by default).

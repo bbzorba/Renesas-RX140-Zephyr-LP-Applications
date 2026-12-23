@@ -127,6 +127,17 @@ config APP_LOG_MQTT
 	  Debug output (LOG_*, printk) without a USB-UART adapter. On a public broker
 	  anyone can read it: never log credentials.
 
+config APP_OTA_KEY
+	string "Device key for updates over MQTT (64 hex digits, in keys/ota.conf)"
+	default ""
+	help
+	  Encrypts and authenticates the transfer. Empty: no updates over Wi-Fi.
+
+config APP_OTA_TRIAL_S
+	int "A new firmware must be online after this many seconds, else the old one comes back"
+	range 30 3600
+	default 300
+
 config APP_MQTT_USER
 	string "MQTT user name (optional)"
 	default ""

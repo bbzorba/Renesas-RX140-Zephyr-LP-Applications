@@ -8,3 +8,8 @@ external
 applications/*/wifi.conf
 applications/*/tests/test_main
 lib/*/tests/test_main
+
+# signing and OTA keys
+applications/*/keys/
+applications/*/tests/ota_host
+__pycache__/
