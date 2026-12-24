@@ -1,7 +1,10 @@
 # Study room node hardware
 
-**Current build: ESP-01S + BME680 on a small stripboard, 9 wires to the female Arduino headers** (same pins as the jumper-wire version in
-`wiring/`). Plan, generated and checked by `stripboard/stripboard_plan.py`:
+**Current build: ESP-01S + BME680 on a stripboard shield (24 strips x 21 holes) that plugs into the female Arduino headers J9, J10, J12**
+(same pins as the jumper-wire version in `wiring/`; ESP GND on J9-7). Copper side up, modules soldered underneath without sockets (about
+11 mm to the FPB, the J1/J2 pins are 8.5 mm high, so the modules sit between them). 9 header pins, 6 wires, the cut across hole row 12
+plus 5 cuts between holes 7 and 8. J10 is 1 mm off the 2.54 mm grid (standard Arduino offset): bend its 3 pins. Only the marked header
+pins may be fitted: others would touch the ESP or BME680 strips. Plan, generated and checked by `stripboard/stripboard_plan.py`:
 
 ![stripboard](stripboard/study_room_stripboard.png)
 
