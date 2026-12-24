@@ -51,7 +51,9 @@ pull-ups are on the board (E22).
 
 ## Power saving
 
-- ESP-01S (about 70 mA while on) switched off by its EN pin between the reports and during long retry waits.
+- ESP-01S (about 70 mA while on) switched off by its EN pin between the reports and during retry waits from 20 s on, or
+  when it will be set up again anyway.
+- No standby before the first successful connection: the LED blink codes would freeze.
 - **Software standby** between the reports (`src/standby.c`): all clocks stop except the 32 kHz crystal, the low power
   timer (LPT) and the watchdog; the LPT interrupt wakes the CPU, at the latest every 25 s to feed the watchdog. The kernel
   clock stands still meanwhile, so use `up_ms()` for times that span a sleep. Short waits use deep sleep mode. LEDs off.
@@ -92,6 +94,13 @@ client id. Not visible there: a crash, or a node that never gets online (LED cod
 `src/hist.c`: every finished 5 min average is written to the MCU's 8 KB data flash (12 bytes with a CRC; 672 records, about
 2.3 days; a block is erased every 1.75 h, so each block about every 2.3 days). After a power cut the node reads them back and
 publishes them again; only the running 5 min are lost. While it is unplugged the broker still has the retained message.
+While the node is offline (retry waits, clock already set) it takes a sample every 60 s, so a router or broker outage
+leaves no hole; the history is published after reconnecting.
+
+- Clock corrections: a sample 1-2 slots (up to 10 min) before the running one is ignored; further back, the old time was
+  wrong: the running average is dropped and the new time is used.
+- After a restart the write position comes from the ring layout (where the blank places begin), not from the newest time,
+  and records later than the last one written are not loaded.
 
 ## Connection state machine (reference design, reuse for new nodes)
 

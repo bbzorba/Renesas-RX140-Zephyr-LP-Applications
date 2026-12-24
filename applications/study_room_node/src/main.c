@@ -268,6 +268,23 @@ static int publish_hist(void)
 	return n;
 }
 
+static int64_t sample_due;
+
+/* reads the sensor now; with the time known the sample also goes into the history */
+static void measure(struct state_in *in)
+{
+	in->ok = bme680_src_read(&in->v);
+	in->diag = bme680_src_diag();
+	in->ts = wall_ts();
+	sample_due = up_ms() + APP_SAMPLE_S * 1000;
+	if (in->ok && in->ts != 0) {
+		struct hist_val v = { (int16_t)DIV_ROUND_CLOSEST(in->v.t_centi, 10), (uint16_t)DIV_ROUND_CLOSEST(in->v.rh_milli, 100),
+				      (uint16_t)DIV_ROUND_CLOSEST(in->v.p_pa, 10) };
+
+		hist_due |= hist_add(&hist, in->ts, &v);
+	}
+}
+
 static int publish_all(void)
 {
 	struct state_in in = {
@@ -281,9 +298,7 @@ static int publish_all(void)
 	if (esp_at_rssi(&in.rssi) != 0) {
 		in.rssi = 0;
 	}
-	in.ok = bme680_src_read(&in.v); /* now, so the published values are fresh */
-	in.diag = bme680_src_diag();
-	in.ts = wall_ts();
+	measure(&in); /* now, so the published values are fresh */
 	in.uptime_s = up_s();
 	n = state_json(json, sizeof(json), &in);
 	if (n <= 0) {
@@ -294,14 +309,8 @@ static int publish_all(void)
 		/* repeat "online": a stale last will may land after a quick reconnect */
 		n = publish(APP_TOPIC_STATUS, "online", 6);
 	}
-	if (in.ok && in.ts != 0) {
-		struct hist_val v = { (int16_t)DIV_ROUND_CLOSEST(in.v.t_centi, 10), (uint16_t)DIV_ROUND_CLOSEST(in.v.rh_milli, 100),
-				      (uint16_t)DIV_ROUND_CLOSEST(in.v.p_pa, 10) };
-
-		hist_due |= hist_add(&hist, in.ts, &v);
-		if (n == 0 && hist_due) {
-			n = publish_hist();
-		}
+	if (n == 0 && hist_due) {
+		n = publish_hist();
 	}
 	return n;
 }
@@ -396,18 +405,30 @@ static bool session(void)
 	return true;
 }
 
-/* standby: only while the ESP is off, its serial line is not heard meanwhile */
-static void sleep_ms(int64_t ms, bool standby)
+/*
+ * standby: only while the ESP is off, its serial line is not heard meanwhile; and not while the LED still blinks the step
+ * (its thread stands still in standby). sample: offline, keep the history going.
+ */
+static void sleep_ms(int64_t ms, bool standby, bool sample)
 {
 	int64_t end = up_ms() + ms;
 	int64_t left;
 
 	while ((left = end - up_ms()) > 0) {
 		ota_alive();
-		if (standby) {
+		if (sample && time_known) {
+			if (up_ms() >= sample_due) {
+				struct state_in in = { 0 };
+
+				measure(&in);
+				continue;
+			}
+			left = MIN(left, sample_due - up_ms());
+		}
+		if (standby && k_thread_join(stage_led, K_NO_WAIT) == 0) {
 			standby_ms((uint32_t)MIN(left, STANDBY_MAX_MS));
 		} else {
-			k_msleep((int32_t)MIN(left, 10000));
+			k_msleep((int32_t)MIN(left, standby ? 1000 : 10000));
 		}
 	}
 	ota_alive();
@@ -457,7 +478,7 @@ int main(void)
 		if (CONFIG_APP_WIFI_SSID[0] == '\0') {
 			LOG_ERR("No Wi-Fi SSID configured (wifi.conf)");
 			set_stage(ST_NOSSID);
-			sleep_ms(60000, false);
+			sleep_ms(60000, false, false);
 			continue;
 		}
 		if (!configured) {
@@ -510,7 +531,7 @@ int main(void)
 			esp_at_power_off();
 			configured = false;
 			LOG_INF("on for %d ms", (int)(up_ms() - start));
-			sleep_ms(MAX(left, APP_SLEEP_MIN_S * 1000LL), true);
+			sleep_ms(MAX(left, APP_SLEEP_MIN_S * 1000LL), true, false);
 		} else {
 			fails++;
 			LOG_WRN("retry in %u s", (unsigned int)backoff);
@@ -519,10 +540,12 @@ int main(void)
 				configured = false;
 			}
 			if (backoff >= APP_BACKOFF_OFF_S) {
-				esp_at_power_off();
 				configured = false;
 			}
-			sleep_ms(backoff * 1000LL, !configured);
+			if (!configured) {
+				esp_at_power_off(); /* it is set up again anyway, and it must be off in standby */
+			}
+			sleep_ms(backoff * 1000LL, !configured, true);
 			backoff = MIN(backoff * 2U, APP_BACKOFF_MAX_S);
 		}
 		start = up_ms();

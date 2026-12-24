@@ -18,6 +18,7 @@
 #define APP_TIME_RESYNC_S    3600
 #define APP_TIME_WAIT_MS     20000
 #define APP_SLEEP_MIN_S      5
+#define APP_SAMPLE_S         60   /* history samples while offline */
 #define APP_LOG_CHUNK        700  /* max log text per message */
 
 #include <stdint.h>

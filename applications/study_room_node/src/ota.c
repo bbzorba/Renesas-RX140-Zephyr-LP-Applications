@@ -14,6 +14,7 @@
 #include "app.h"
 #include "ota.h"
 #include "ota_proto.h"
+#include "standby.h"
 
 LOG_MODULE_REGISTER(ota, LOG_LEVEL_INF);
 
@@ -196,7 +197,7 @@ void ota_alive(void)
 {
 	atomic_set(&alive_s, (atomic_val_t)k_uptime_seconds());
 	(void)wdt_feed(wdt, 0); /* the timer stands still in standby */
-	if (!confirmed && k_uptime_seconds() > CONFIG_APP_OTA_TRIAL_S) {
+	if (!confirmed && up_s() > CONFIG_APP_OTA_TRIAL_S) { /* counts the time in standby too */
 		LOG_ERR("new firmware never got online: back to the old one");
 		k_msleep(100);
 		sys_reboot(SYS_REBOOT_COLD);

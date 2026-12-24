@@ -38,11 +38,12 @@ static bool blank(const uint8_t *b)
 	return true;
 }
 
-static void keep(struct hist *hi, uint32_t slot, const struct hist_val *v)
+/* the newer value of an index wins, but a slot from the future (wrong clock) never blocks it */
+static void keep(struct hist *hi, uint32_t slot, const struct hist_val *v, uint32_t now)
 {
 	uint32_t i = slot % HIST_SLOTS;
 
-	if (slot >= hi->slot[i]) {
+	if (slot >= hi->slot[i] || hi->slot[i] > now) {
 		hi->slot[i] = slot;
 		hi->val[i] = *v;
 	}
@@ -59,28 +60,114 @@ static uint16_t get16(const uint8_t *b)
 	return (uint16_t)(b[0] | b[1] << 8);
 }
 
-int hist_init(struct hist *hi, const struct hist_ops *ops)
+static bool is_blank(const struct hist *hi, uint32_t r)
 {
 	uint8_t b[HIST_REC_LEN];
-	uint32_t newest = 0;
+
+	return hi->ops->read(offset(r), b, sizeof(b)) == 0 && blank(b);
+}
+
+/* false: blank, torn or rubbish */
+static bool record(const struct hist *hi, uint32_t r, uint32_t *slot, struct hist_val *v)
+{
+	uint8_t b[HIST_REC_LEN];
+
+	if (hi->ops->read(offset(r), b, sizeof(b)) != 0 || blank(b) || crc16(b, 10) != get16(b + 10)) {
+		return false;
+	}
+	*slot = get16(b) | (uint32_t)get16(b + 2) << 16;
+	*v = (struct hist_val){ (int16_t)get16(b + 4), get16(b + 6), get16(b + 8) };
+	return true;
+}
+
+/* the last record written before position end */
+static bool last_before(const struct hist *hi, uint32_t end, uint32_t *rec, uint32_t *slot)
+{
+	struct hist_val v;
+
+	for (uint32_t i = 1; i <= records(hi); i++) {
+		*rec = (end + records(hi) - i) % records(hi);
+		if (record(hi, *rec, slot, &v)) {
+			return true;
+		}
+	}
+	return false;
+}
+
+static uint32_t median(uint32_t a, uint32_t b, uint32_t c)
+{
+	uint32_t lo = a < b ? a : b, hi = a < b ? b : a;
+
+	return c < lo ? lo : c > hi ? hi : c;
+}
+
+/* median time of the 3 valid records from position r on, going forward (step 1) or back (step records - 1) */
+static uint32_t near(const struct hist *hi, uint32_t r, uint32_t step)
+{
+	uint32_t s[3] = { 0 }, slot;
+	struct hist_val v;
+
+	for (uint32_t i = 0, n = 0; i < records(hi) && n < 3; i++, r += step) {
+		if (record(hi, r % records(hi), &slot, &v)) {
+			s[n++] = slot;
+		}
+	}
+	return median(s[0], s[1], s[2]);
+}
+
+/*
+ * The newest record by its place in the ring, not by its time: one wrong time in the flash must not move the write
+ * position. Records are written in order, so they end where blank places begin (several such places after a failed
+ * write: the latest time). A full ring has no blank place for the 5 min until the next block is erased: then it ends at
+ * the block edge where the times fall back; medians of 3 records, so that a single wrong time cannot fake or hide it.
+ */
+static bool newest(const struct hist *hi, uint32_t *rec, uint32_t *slot)
+{
+	uint32_t n = records(hi), r, s, edge = 0;
+	bool found = false, prev = is_blank(hi, n - 1);
+	int32_t best = 0;
+
+	for (uint32_t i = 0; i < n; i++) {
+		bool b = is_blank(hi, i);
+
+		if (b && !prev && last_before(hi, i, &r, &s) && (!found || s > *slot)) {
+			*rec = r;
+			*slot = s;
+			found = true;
+		}
+		prev = b;
+	}
+	if (found) {
+		return true;
+	}
+	for (uint32_t e = 0; e < n; e += PER_BLOCK) {
+		int32_t fall = (int32_t)(near(hi, e + n - 1, n - 1) - near(hi, e, 1));
+
+		if (e == 0 || fall > best) {
+			best = fall;
+			edge = e;
+		}
+	}
+	return last_before(hi, edge, rec, slot);
+}
+
+int hist_init(struct hist *hi, const struct hist_ops *ops)
+{
+	uint32_t rec, last, slot;
+	struct hist_val v;
 	int found = 0;
 
 	memset(hi, 0, sizeof(*hi));
 	hi->ops = ops;
+	if (!newest(hi, &rec, &last)) {
+		return 0;
+	}
+	hi->next = (rec + 1) % records(hi);
 	for (uint32_t r = 0; r < records(hi); r++) {
-		uint32_t slot;
-		struct hist_val v;
-
-		if (ops->read(offset(r), b, sizeof(b)) != 0 || blank(b) || crc16(b, 10) != get16(b + 10)) {
-			continue;
-		}
-		slot = get16(b) | (uint32_t)get16(b + 2) << 16;
-		v = (struct hist_val){ (int16_t)get16(b + 4), get16(b + 6), get16(b + 8) };
-		keep(hi, slot, &v);
-		found++;
-		if (slot >= newest) {
-			newest = slot;
-			hi->next = (r + 1) % records(hi);
+		/* later than the newest record = written with a wrong clock */
+		if (record(hi, r, &slot, &v) && slot <= last) {
+			keep(hi, slot, &v, last);
+			found++;
 		}
 	}
 	return found;
@@ -120,11 +207,14 @@ bool hist_add(struct hist *hi, uint32_t ts, const struct hist_val *v)
 	uint32_t slot = ts / HIST_STEP_S;
 	bool started = slot != hi->cur;
 
+	if (slot < hi->cur && hi->cur - slot <= 2) {
+		return false; /* small clock correction: do not replace the finished slot's average by one sample */
+	}
 	if (started) {
-		if (hi->n > 0) {
+		if (hi->n > 0 && slot > hi->cur) { /* clock went far back: the running average had a wrong time */
 			struct hist_val m = mean(hi);
 
-			keep(hi, hi->cur, &m);
+			keep(hi, hi->cur, &m, slot);
 			store(hi, hi->cur, &m);
 		}
 		hi->cur = slot;

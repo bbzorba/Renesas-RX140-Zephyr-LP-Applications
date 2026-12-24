@@ -233,6 +233,95 @@ static void t_hist(void)
 	hist_add(&h, t0 + 300, &(struct hist_val){ 1, 1, 1 });
 }
 
+static uint32_t t_slot(uint32_t i) { return 5993698U + i; }
+
+static bool add(struct hist *h, uint32_t slot, int t) { return hist_add(h, slot * 300, &(struct hist_val){ (int16_t)t, 500, 9600 }); }
+
+/* stored value of a slot after a restart, -1 = none */
+static int stored(const struct hist *h, uint32_t slot) { return h->slot[slot % HIST_SLOTS] == slot ? h->val[slot % HIST_SLOTS].t : -1; }
+
+/* small backward clock corrections after a slot boundary */
+static void t_hist_back(void)
+{
+	static struct hist h;
+	const struct hist_ops ops = { df_read, df_write, df_erase, sizeof(df) };
+	uint32_t s = t_slot(0);
+
+	memset(df, 0xFF, sizeof(df));
+	hist_init(&h, &ops);
+	add(&h, s, 100);
+	add(&h, s, 200);
+	CHECK(add(&h, s + 1, 300));
+	CHECK(!add(&h, s, 900) && h.cur == s + 1 && h.n == 1); /* 1 older: ignored */
+	CHECK(add(&h, s + 2, 300));
+	CHECK(!add(&h, s, 900) && h.cur == s + 2 && h.n == 1); /* 2 older: ignored */
+	CHECK(stored(&h, s) == 150 && stored(&h, s + 1) == 300);
+	CHECK(hist_init(&h, &ops) == 2 && stored(&h, s) == 150);
+
+	/* far back: the old time was wrong, its running average is not stored */
+	add(&h, s + 1000, 700);
+	CHECK(add(&h, s + 3, 400) && h.cur == s + 3 && h.n == 1);
+	add(&h, s + 4, 400);
+	CHECK(hist_init(&h, &ops) == 3 && stored(&h, s + 3) == 400 && stored(&h, s + 1000) == -1);
+}
+
+/* records with a wrong future time in the flash: after a restart at any moment the write position is the same */
+static void t_hist_future(void)
+{
+	static struct hist h, r;
+	const struct hist_ops ops = { df_read, df_write, df_erase, sizeof(df) };
+	int moved = 0, lost = 0;
+
+	/* k = number of good records before the wrong one (k = -1: none wrong) */
+	for (int k = -1; k < 1500; k += k < 700 ? 1 : 7) {
+		uint32_t i = 0, end = k < 0 ? 2100 : (uint32_t)k + 700;
+
+		memset(df, 0xFF, sizeof(df));
+		hist_init(&h, &ops);
+		for (; i < end; i++) {
+			add(&h, t_slot(i), 220);
+			if ((int)i == k) { /* clock far ahead for one finished slot, then right again */
+				add(&h, t_slot(i) + 100000, 999);
+				add(&h, t_slot(i) + 100001, 999);
+				add(&h, t_slot(++i), 220);
+			}
+			if (i % 41 == 0 || (int)i - k < 45 || h.next % 21 == 0) { /* every block edge: full ring */
+				hist_init(&r, &ops);
+				moved += r.next != h.next;
+			}
+		}
+		add(&h, t_slot(i), 220); /* finishes slot i - 1 */
+		hist_init(&r, &ops);
+		moved += r.next != h.next;
+		for (uint32_t j = i - HIST_SLOTS + 1; j < i; j++) { /* the wrong one takes one place in time */
+			lost += stored(&r, t_slot(j)) != 220 && (int)j != k + 1;
+		}
+		if (k > 800) {
+			k += 20;
+		}
+	}
+	CHECK(moved == 0);
+	CHECK(lost == 0);
+
+	/* the wrong record is the last one at a restart: its place in RAM is free again as soon as there is a right value */
+	memset(df, 0xFF, sizeof(df));
+	hist_init(&h, &ops);
+	add(&h, t_slot(0), 220);
+	add(&h, t_slot(1), 220);
+	uint32_t wrong = t_slot(5) + 100 * HIST_SLOTS;
+
+	add(&h, wrong, 999);
+	add(&h, wrong + 1, 999); /* stored: t_slot(1) and wrong */
+	hist_init(&r, &ops);
+	CHECK(stored(&r, wrong) == 999);
+	for (uint32_t j = 2; j < 9; j++) {
+		add(&r, t_slot(j), 230);
+	}
+	CHECK(stored(&r, t_slot(5)) == 230);
+	hist_init(&h, &ops);
+	CHECK(stored(&h, t_slot(5)) == 230 && stored(&h, t_slot(0)) == 220 && stored(&h, wrong) == -1);
+}
+
 static void put_str(struct log_ring *r, const char *s, uint32_t ds)
 {
 	while (*s != '\0') {
@@ -303,6 +392,8 @@ int main(void)
 	t_bme();
 	t_json();
 	t_hist();
+	t_hist_back();
+	t_hist_future();
 	t_log();
 	printf("%d checks, %d failed\n", checks, fails);
 	return fails != 0;
