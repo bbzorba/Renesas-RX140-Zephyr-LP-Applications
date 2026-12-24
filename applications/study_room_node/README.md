@@ -32,6 +32,8 @@ Board photo with the 5 sockets marked: `hw_design/wiring/images/FPB_RX140_ESP01S
 | SCL | J10-10 | P16 |
 | SDO, CS | not connected | address 0x77 |
 
+Soldering plan for a stripboard: `hw_design/stripboard/study_room_stripboard.png`.
+
 Before connecting: jumper J7 on pins 1-2 (Board_VCC = 3.3 V, else the MCU I/O is 5 V); J9-5 "5V" stays unused. The I2C
 pull-ups are on the board (E22).
 

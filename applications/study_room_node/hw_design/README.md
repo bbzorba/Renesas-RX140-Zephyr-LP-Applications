@@ -1,4 +1,14 @@
-# Study room node shield for the Renesas FPB-RX140: ESP-01S + MQ-2 gas sensor interface + TSL2591 light sensor (hand-built on a STRIPBOARD)
+# Study room node hardware
+
+**Current build: ESP-01S + BME680 on a small stripboard, 9 wires to the female Arduino headers** (same pins as the jumper-wire version in
+`wiring/`). Plan, generated and checked by `stripboard/stripboard_plan.py`:
+
+![stripboard](stripboard/study_room_stripboard.png)
+
+The BME680 pin order can differ between modules: match the printed names. The shield below is the older design for the J1/J2 male
+headers with MQ-2 and TSL2591; it has no BME680 and is not used.
+
+# Older shield for the Renesas FPB-RX140: ESP-01S + MQ-2 gas sensor interface + TSL2591 light sensor (hand-built on a STRIPBOARD)
 
 Two versions of the same circuit (same J1/J2 sockets): the routed **PCB** (PCB view of the Fritzing file, kept as designed, **without** the light sensor) and the
 **stripboard** build (Fritzing breadboard + schematic views and the build guides below, **with** the Adafruit TSL2591 light sensor on I2C: firmware RIIC0 i2c0, SDA = P17, SCL = P16, address 0x29). Author Baris Berk Zorba, 2026-12-20. No external power supply: 5 V comes from FPB header **J7 pin 3**.
