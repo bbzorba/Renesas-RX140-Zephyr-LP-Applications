@@ -122,7 +122,7 @@ failures in a row the ESP is hardware-reset via PD2 and fully re-initialised.
 
 ## Tests
 
-Host unit tests (plain gcc + ASan/UBSan, no Zephyr): `make -C lib/esp01s_mqtt/tests` (the shared lib moved to `lib/esp01s_mqtt/`, also used by `bathroom_node`) (147 checks: MQTT
+Host unit tests (plain gcc + ASan/UBSan, no Zephyr): `make -C lib/esp01s_mqtt/tests` (the shared lib moved to `lib/esp01s_mqtt/`, also used by `study_room_node`) (147 checks: MQTT
 remaining length, CONNECT/PUBLISH/PINGREQ layouts, CONNACK stream parsing, AT escaping, `+IPD` incl. oversized/malformed
 input, parser fuzz, SNTP/RSSI/MAC parsing). The on-target behaviour (UART IRQ path, ESP handshakes, brownout) is
 **untested on hardware**.

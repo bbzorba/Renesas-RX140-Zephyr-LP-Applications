@@ -1,0 +1,10 @@
+# Copy this file to wifi.conf (same folder) and fill in your network.
+# wifi.conf is git-ignored so the password never ends up in the repo.
+CONFIG_APP_WIFI_SSID="MyHomeWiFi"
+CONFIG_APP_WIFI_PSK="my-wifi-password"
+# Optional:
+#CONFIG_APP_NODE_ID="study_room"
+#CONFIG_APP_MQTT_BROKER="broker.hivemq.com"
+#CONFIG_APP_MQTT_USER=""
+#CONFIG_APP_MQTT_PASSWORD=""
+#CONFIG_APP_TLS_VERIFY=y

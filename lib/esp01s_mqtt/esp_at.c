@@ -40,6 +40,7 @@ static uint32_t flags;
 static bool link_up;
 static bool stream_err;
 static bool wifi_lost;
+static bool powered_off;
 static void (*rx_handler)(uint8_t);
 
 /* capture of one response line */
@@ -263,8 +264,30 @@ static int cmd(const char *c, const char *prefix, char *out, size_t outsz, int t
 	return (f & F_OK) ? 0 : -ETIMEDOUT;
 }
 
+void esp_at_power_off(void)
+{
+	gpio_pin_set_dt(&rst, 1);
+	uart_irq_rx_disable(uart); /* the line may float now */
+	uart_irq_err_disable(uart);
+	link_up = false;
+	powered_off = true;
+}
+
 int esp_at_hw_reset(void)
 {
+	if (powered_off) {
+		uint8_t junk;
+
+		powered_off = false;
+		(void)uart_err_check(uart);
+		while (uart_fifo_read(uart, &junk, 1) > 0) {
+		}
+		ring_buf_reset(&rx_ring);
+		esp_parser_init(&parser);
+		rx_off = false;
+		uart_irq_rx_enable(uart);
+		uart_irq_err_enable(uart);
+	}
 	drain();
 	flags = 0;
 	link_up = false;

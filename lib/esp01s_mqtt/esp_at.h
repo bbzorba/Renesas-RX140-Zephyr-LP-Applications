@@ -14,6 +14,8 @@
 int esp_at_init(void);
 /* Hardware reset via the RST pin, waits for "ready" (falls back to AT probes). */
 int esp_at_hw_reset(void);
+/* EN/RST pin held low until the next esp_at_hw_reset() */
+void esp_at_power_off(void);
 /* ATE0, AT+GMR (logged), CWMODE, CIPMUX; mac_tail receives 6 hex chars or "" */
 int esp_at_basic_init(char *mac_tail, size_t cap);
 int esp_at_join(const char *ssid, const char *psk);

@@ -1,6 +1,6 @@
 /*
  * TSL2591 (Adafruit breakout, 0x29) on i2c0 = RIIC0: SDA P17, SCL P16
- * (Arduino J10-9 / J10-10, same nets as J1 pins 23 / 24, see bathroom_node).
+ * (Arduino J10-9 / J10-10, same nets as J1 pins 23 / 24, see study_room_node).
  * Deferred init: the app starts the driver only after the sensor answered on the bus.
  */
 &i2c0 {
