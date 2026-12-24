@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Generate FPB_RX140_bathroom_wiring.fzz: JUMPER-WIRE diagram of the bathroom node (Fritzing 0.9.3b).
 
-Two boards and Dupont wires only: FPB-RX140 + ESP-01S, wired directly. No breadboard, no stripboard, no capacitor, no resistor.
+Boards and Dupont wires only: FPB-RX140 + ESP-01S + BME680 (CJMCU-680), wired directly. No breadboard, no stripboard, no capacitor, no resistor.
 (The TSL2591 light sensor will be drawn later.) Pins are the Arduino Uno headers of the FPB-RX140 v1 User's Manual
 R20UT5376EG0100, Table 8: ESP 3V3 = J9-4, GND = J9-6, EN = J12-5 (D4, P21), TX = J12-1 (D0/RX, PD1 RXD6),
 RX = J12-2 (D1/TX, PD0 TXD6); RST/IO0/IO2 not connected.
+BME680 on I2C0, Arduino headers too: VCC = J9-2 (IOREF = Board_VCC, 3.3 V with J7 on 1-2), GND = J10-7, SDA = J10-9 (P17),
+SCL = J10-10 (P16); SDO/CS not connected; pull-ups are on the board (E22).
 Console log (UART5 = SCI5, 115200 8N1; board dts sci5_default) to a 3.3 V USB-UART bridge on the MALE breakout header J2:
 adapter RXD <- J2-13 (silkscreen PA4, TXD5), adapter GND - J2-10 (silkscreen GND). J2-14 (PA3, RXD5) is optional and not wired;
 adapter VCC stays open. The manual has no J2 pin table: pin numbers come from the silkscreen (UM Figure 24, pin 1 = square pad).
 Reuses the generator helpers (Part, SchRouter, write_fz, sch_box) of ../tools/gen_fritzing.py and the parts of ../parts/
 (FPB_RX140, ESP01S_module); does NOT modify the stripboard design. New part copies go to ./parts/:
-  * FPB_RX140_wiring.fzpz  : FPB part + Arduino J9-4, J9-6, J12-1, J12-2, J12-5 as connectors, full schematic symbol
+  * CJMCU_680.fzpz         : BME680 breakout (6-pin header)
+  * FPB_RX140_wiring.fzpz  : FPB part + Arduino J9-2/4/6, J10-7/9/10, J12-1/2/5 as connectors, full schematic symbol
                              (all Arduino headers drawn at their real positions, UM Figure 17: J9 + J11 bottom, J10 + J12 top)
   * ESP01S_standalone.fzpz : ESP-01S module drawn standalone (2x4 male header) instead of the socket-footprint drawing
   * Wiring_notes.fzpz      : breadboard-only text part (legend + notes)
@@ -39,19 +42,27 @@ J9_3V3, J9_GND = 4, 6                                              # Arduino pow
 J12_RX, J12_TX, J12_EN = 1, 2, 5                                   # Arduino digital header J12: D0/RX, D1/TX, D4
 CID_J9_3V3, CID_J9_GND = 'connector81', 'connector82'
 CID_J12_RX, CID_J12_TX, CID_J12_EN = 'connector83', 'connector84', 'connector85'
-J9_CIDS = {J9_3V3: CID_J9_3V3, J9_GND: CID_J9_GND}
+CID_J9_IOREF = 'connector86'                                       # BME680 VCC
+CID_J10_GND, CID_J10_SDA, CID_J10_SCL = 'connector87', 'connector88', 'connector89'
+J9_CIDS = {2: CID_J9_IOREF, J9_3V3: CID_J9_3V3, J9_GND: CID_J9_GND}
+J10_CIDS = {7: CID_J10_GND, 9: CID_J10_SDA, 10: CID_J10_SCL}
 J12_CIDS = {J12_RX: CID_J12_RX, J12_TX: CID_J12_TX, J12_EN: CID_J12_EN}
 NEW_CONNECTORS = ((CID_J9_3V3, 'J9-4', 'Arduino power header J9 pin 4 = 3.3 V (female)'),
                   (CID_J9_GND, 'J9-6', 'Arduino power header J9 pin 6 = GND (female)'),
                   (CID_J12_RX, 'J12-1', 'J12-1 D0/RX = PD1 RXD6 (female)'),
                   (CID_J12_TX, 'J12-2', 'J12-2 D1/TX = PD0 TXD6 (female)'),
-                  (CID_J12_EN, 'J12-5', 'J12-5 D4 = P21 (female)'))
+                  (CID_J12_EN, 'J12-5', 'J12-5 D4 = P21 (female)'),
+                  (CID_J9_IOREF, 'J9-2', 'J9-2 IOREF = Board_VCC, 3.3 V with J7 on 1-2 (female)'),
+                  (CID_J10_GND, 'J10-7', 'J10-7 GND (female)'),
+                  (CID_J10_SDA, 'J10-9', 'J10-9 SDA = P17 SDA0 (female)'),
+                  (CID_J10_SCL, 'J10-10', 'J10-10 SCL = P16 SCL0 (female)'))
 
 FPB_OLD = 'FPB_RX140_v1_Renesas_9c1e4b7a2d5f4e60a3b8c6d0e2f41a74_1'
 FPB_NEW = 'FPB_RX140_wiring_v1_Renesas_5d2a7c13e8b94f06a1c3d7e90b4f2a68_1'
 ESP_OLD = 'ESP01S_module_ESP8266_7d3f2a68b1c94e05a8b60012_1'
 ESP_NEW = 'ESP01S_standalone_ESP8266_2b7e9d41c6a84f03b5d10021_1'
 NOTE_MOD = 'Wiring_notes_bathroom_8e4c1a77d2f946b0a3c50031_1'
+BME_MOD = 'CJMCU_680_BME680_4c8d2e5f7a1b46c3b9e60051_1'
 UART_MOD = 'USB_UART_bridge_3V3_6a1f0c3e9b274d85a4e20041_1'
 CID_J2_GND, CID_J2_TXD = 'connector49', 'connector52'              # J2-10, J2-13
 
@@ -132,9 +143,9 @@ def build_fpb():
         header_svg(J9_HDR, J9_Y, 49.9, 48.9, J9_CIDS) + text % (f(J9_HDR[0] - 1.8), 52.2, 1.4, 'end', 'J9 (Arduino power)'))
     sub(black % ('54', '50.36', '13') + label % ('60.5', '55.53', 'J11'),
         header_svg(J11_HDR, J9_Y, 49.9, 48.9, {}) + text % (f(end(J11_HDR) + 1.8), 52.1, 1.1, 'start', 'J11 (Arduino analog A0-A5, not used)'))
-    # top edge: J10 (not used) and J12 (digital)
+    # top edge: J10 (I2C) and J12 (digital)
     sub(black % ('19.4', '2.1', '24.6') + label % ('31.7', '1.67', 'J10'),
-        header_svg(J10_HDR, TOP_Y, 5.6, 6.6, {}) + text % (f((J10_HDR[0] + end(J10_HDR)) / 2), 1.5, 1.2, 'middle', 'J10 (Arduino, not used)'))
+        header_svg(J10_HDR, TOP_Y, 5.6, 6.6, J10_CIDS) + text % (f(J10_HDR[0] + PITCH * 3 + 1.8), 1.5, 1.2, 'start', 'J10 (Arduino, I2C)'))
     sub(black % ('46.5', '2.1', '20.5') + label % ('56.75', '1.67', 'J12'),
         header_svg(J12_HDR, TOP_Y, 5.6, 6.6, J12_CIDS) + text % (f(end(J12_HDR) + 1.8), 3.9, 1.4, 'start', 'J12 (Arduino digital)'))
     # J1 / J2 captions: clear of the Arduino pin names
@@ -149,13 +160,14 @@ def build_fpb():
     left = [(i, 'J1-%d' % (i + 1)) for i in range(40)]
     right = [(81, 'J9-4 3V3'), (85, 'J12-5 D4 (P21)'), (83, 'J12-1 D0/RX (PD1)'), (84, 'J12-2 D1/TX (PD0)'), (82, 'J9-6 GND')]
     j2n = {10: ' GND', 13: ' PA4 TXD5', 14: ' PA3 RXD5'}
-    right += [(40 + i, 'J2-%d%s' % (i + 1, j2n.get(i + 1, ''))) for i in range(40)] + [(80, 'J7-3 5V (unused)')]
-    src[sc_n] = sch_box('FPB-RX140 (J1 left; J9, J12, J2 right)', left, right, w=1500, label_size=40)
+    right += [(40 + i, 'J2-%d%s' % (i + 1, j2n.get(i + 1, ''))) for i in range(40)]
+    right += [(86, 'J9-2 IOREF 3V3'), (88, 'J10-9 SDA (P17)'), (89, 'J10-10 SCL (P16)'), (87, 'J10-7 GND'), (80, 'J7-3 5V (unused)')]
+    src[sc_n] = sch_box('FPB-RX140 (J1 left; J9-J12, J2 right)', left, right, w=1500, label_size=40)
     # fzp: title, description, new connectors
     fz = src[fzp_n]
-    fz = fz.replace('<title>Renesas FPB-RX140 v1 (J1 / J2 breakout headers)</title>', '<title>Renesas FPB-RX140 v1 (J1 / J2 breakout headers + Arduino J9, J12 pins)</title>')
+    fz = fz.replace('<title>Renesas FPB-RX140 v1 (J1 / J2 breakout headers)</title>', '<title>Renesas FPB-RX140 v1 (J1 / J2 breakout headers + Arduino J9, J10, J12 pins)</title>')
     fz = fz.replace('<description>Renesas FPB-RX140 v1 (95 x 55 mm).',
-                    '<description>Wiring-diagram copy of the FPB-RX140 part: adds Arduino J9-4, J9-6, J12-1, J12-2, J12-5 (connector81..85, user manual '
+                    '<description>Wiring-diagram copy of the FPB-RX140 part: adds Arduino J9-2/4/6, J10-7/9/10, J12-1/2/5 (connector81..89, user manual '
                     'R20UT5376EG0100 Table 8), headers at their real positions (Figure 17). Renesas FPB-RX140 v1 (95 x 55 mm).')
     add = ''
     for cid, nm, d in NEW_CONNECTORS:
@@ -285,23 +297,74 @@ def build_uart():
     return write_fzpz('USB_UART_bridge.fzpz', files)
 
 
-NOTE_W, NOTE_H = 100.0, 74.0
+BME_W, BME_H = 22.0, 24.0
+BME_PIN_X = 19.0
+# header turned to the right edge; bottom to top = VCC GND SCL SDA SDO CS (connector 0..5)
+BME_PINS = [(i, nm, 18.7 - PITCH * i) for i, nm in enumerate(('VCC', 'GND', 'SCL', 'SDA', 'SDO', 'CS'))]
+
+
+def build_bme():
+    def t(x, y, s, size, fill='#ffffff', anchor='start', bold=False):
+        return ('<text x="%s" y="%s" font-family="Droid Sans" font-size="%s"%s fill="%s" text-anchor="%s">%s</text>'
+                % (f(x), f(y), f(size), ' font-weight="bold"' if bold else '', fill, anchor, escape(s)))
+    b = ['<rect x="1" y="2.5" width="20" height="19.5" rx="0.8" fill="#5b2a86" stroke="#2f1248" stroke-width="0.3"/>',
+         '<rect x="17.73" y="%s" width="2.54" height="15.24" fill="#161616"/>' % f(18.7 - PITCH * 5 - 1.27),
+         '<rect x="4.5" y="10.4" width="4" height="4" rx="0.3" fill="#c9ccd2" stroke="#7a7d85" stroke-width="0.2"/>',
+         '<circle cx="5.6" cy="11.5" r="0.4" fill="#333333"/>',
+         t(2.2, 6.4, 'BME680', 2.2, bold=True), t(2.2, 8.6, 'CJMCU-680', 1.5),
+         t(2.2, 18.0, 'I2C', 1.8, '#ffe680', bold=True), t(2.2, 20.4, '3.3 V', 1.8, '#ffe680', bold=True)]
+    for i, nm, y in BME_PINS:
+        used = i < 4
+        b.append('<rect id="connector%dpin" x="%s" y="%s" width="1.0" height="1.0" fill="%s"/>'
+                 % (i, f(BME_PIN_X - 0.5), f(y - 0.5), '#d4af37' if used else '#8a8a8a'))
+        b.append(t(BME_PIN_X - 1.7, y + 0.55, nm, 1.5, '#ffffff' if used else '#b9a6cc', 'end'))
+    bb = gf.svg_mm(BME_W, BME_H, ''.join(b), 'breadboard')
+    pcb = gf.svg_mm(BME_W, BME_H, ''.join('<circle id="connector%dpin" cx="%s" cy="%s" r="0.85" fill="none" stroke="#f7bd13" stroke-width="0.5"/>'
+                                          % (i, f(BME_PIN_X), f(y)) for i, _, y in BME_PINS), 'copper0')
+    sc = sch_box('BME680 (CJMCU-680)', [(0, 'VCC'), (3, 'SDA'), (2, 'SCL'), (1, 'GND')], [(4, 'SDO'), (5, 'CS')], w=1500)
+    conns = ''.join('  <connector id="connector%d" name="%s" type="male">\n   <description>%s</description>\n   <views>\n'
+                    '    <breadboardView><p layer="breadboard" svgId="connector%dpin"/></breadboardView>\n'
+                    '    <schematicView><p layer="schematic" svgId="connector%dpin" terminalId="connector%dterminal"/></schematicView>\n'
+                    '    <pcbView><p layer="copper0" svgId="connector%dpin"/></pcbView>\n   </views>\n  </connector>\n'
+                    % (i, nm, nm, i, i, i, i) for i, nm, _ in BME_PINS)
+    fz = ['<?xml version="1.0" encoding="UTF-8"?>', '<module fritzingVersion="0.9.3b" moduleId="%s">' % BME_MOD,
+          ' <version>1</version>', ' <author>%s</author>' % gf.AUTHOR, ' <title>BME680 breakout (CJMCU-680)</title>',
+          ' <label>BME</label>', ' <date>2026-12-24</date>', ' <tags><tag>bme680</tag><tag>i2c</tag></tags>',
+          ' <properties><property name="family">bme680</property></properties>',
+          ' <description>CJMCU-680 (BME680) breakout, I2C 0x76/0x77, 3.3 V. Approximate drawing, not a PCB footprint: match the pin labels.</description>', ' <views>']
+    for tag, d, lay, suf in (('iconView', 'icon', 'icon', 'icon'), ('breadboardView', 'breadboard', 'breadboard', 'breadboard'),
+                             ('schematicView', 'schematic', 'schematic', 'schematic'), ('pcbView', 'pcb', 'copper0', 'pcb')):
+        fz.append('  <%s><layers image="%s/%s_%s.svg"><layer layerId="%s"/></layers></%s>' % (tag, d, BME_MOD, suf, lay, tag))
+    fz += [' </views>', ' <connectors>', conns.rstrip(), ' </connectors>', '</module>']
+    files = {'part.%s.fzp' % BME_MOD: '\n'.join(fz), 'svg.breadboard.%s_breadboard.svg' % BME_MOD: bb,
+             'svg.schematic.%s_schematic.svg' % BME_MOD: sc, 'svg.pcb.%s_pcb.svg' % BME_MOD: pcb,
+             'svg.icon.%s_icon.svg' % BME_MOD: bb.replace('<g id="breadboard">', '<g id="icon">')}
+    return write_fzpz('CJMCU_680.fzpz', files)
+
+
+NOTE_W, NOTE_H = 100.0, 96.0
 WIRES_LEGEND = [
     ('#cc1414', 'ESP-01S 3V3  ->  J9-4 "3.3V"'),
     ('#303030', 'ESP-01S GND  ->  J9-6 "GND"'),
     ('#ef6100', 'ESP-01S EN  ->  J12-5 "D4" (P21, driven high; low = hard reset)'),
     ('#1f9d4d', 'ESP-01S TX  ->  J12-1 "D0/RX" (PD1 RXD6)'),
     ('#2a6fdb', 'ESP-01S RX  <-  J12-2 "D1/TX" (PD0 TXD6)'),
+    ('#cc1414', 'BME680 VCC  ->  J9-2 "IOREF" (3.3 V)'),
+    ('#303030', 'BME680 GND  ->  J10-7 "GND"'),
+    ('#00a3a3', 'BME680 SDA  ->  J10-9 "SDA" (P17)'),
+    ('#e6c200', 'BME680 SCL  ->  J10-10 "SCL" (P16)'),
     ('#8e2ec9', 'USB-UART RXD  <-  J2-13 "PA4" (TXD5): console log'),
     ('#303030', 'USB-UART GND  ->  J2-10 "GND"'),
 ]
 NOTES = [
     'Pins: FPB-RX140 v1 User\'s Manual R20UT5376EG0100, Table 8; J2: Fig. 24.',
     'Jumper J7 on pins 1-2 (Board_VCC = 3.3 V).',
-    'Never connect 5 V to the ESP-01S.',
+    'Never connect 5 V to the ESP-01S or the BME680; J9-3 (RESET), J9-5 (5V) stay empty.',
+    'BME680 SDO, CS: not connected. Sensor not found: CS to 3.3 V, power cycle.',
     'USB-UART: 3.3 V logic; its VCC pin stays unconnected.',
     'ESP-01S RST, IO0, IO2: not connected.',
-    'Firmware: bathroom_node 1.4.3 (ESP: SCI6; log: SCI5; 115200).',
+    'Firmware: ESP on SCI6, log on SCI5 (115200), BME680 on I2C0.',
+    'BME680 needs a firmware newer than bathroom_node 1.6.2.',
     'Arduino headers at their real positions (UM Figure 17).',
     'Power the board off while wiring.',
 ]
@@ -309,7 +372,7 @@ NOTES = [
 
 def build_notes():
     b = ['<rect x="0.3" y="0.3" width="%s" height="%s" rx="1" fill="#ffffff" fill-opacity="0.9" stroke="#555555" stroke-width="0.25"/>' % (f(NOTE_W - 0.6), f(NOTE_H - 0.6)),
-         '<text x="3" y="6" font-family="Droid Sans" font-size="3.0" font-weight="bold" fill="#000000" text-anchor="start">Bathroom node: FPB-RX140 + ESP-01S, Dupont wires</text>']
+         '<text x="3" y="6" font-family="Droid Sans" font-size="3.0" font-weight="bold" fill="#000000" text-anchor="start">Bathroom node: FPB-RX140 + ESP-01S + BME680, Dupont wires</text>']
     y = 12.0
     for col, s in WIRES_LEGEND:
         b.append('<rect x="3" y="%s" width="7" height="1.6" rx="0.4" fill="%s" stroke="#000000" stroke-width="0.12"/>' % (f(y - 1.6), col))
@@ -341,7 +404,8 @@ def main():
     U1 = Part(build_esp(), 'U1')
     SB1 = Part(build_notes(), 'SB1')        # breadboard-only branch of write_fz; renamed to NOTES1 below
     UART = Part(build_uart(), 'UART1')
-    parts = [SB1, FPB, U1, UART]
+    BME = Part(build_bme(), 'BME1')
+    parts = [SB1, FPB, U1, UART, BME]
     gf.PART_LINKS.clear()
     gf.BOARD_W, gf.BOARD_H, gf.BOARD_X0, gf.BOARD_Y0 = 100.0, 100.0, 5.0, 5.0
     E = {nm: U1.cid(nm) for nm in ('3V3', 'GND', 'RXD', 'TXD', 'RST', 'EN', 'GPIO0', 'GPIO2')}
@@ -351,6 +415,10 @@ def main():
         'ESP_EN': [(FPB, CID_J12_EN), (U1, E['EN'])],
         'ESP_TX': [(U1, E['TXD']), (FPB, CID_J12_RX)],
         'ESP_RX': [(FPB, CID_J12_TX), (U1, E['RXD'])],
+        'BME_3V3': [(FPB, CID_J9_IOREF), (BME, 'connector0')],
+        'BME_GND': [(FPB, CID_J10_GND), (BME, 'connector1')],
+        'I2C_SCL': [(FPB, CID_J10_SCL), (BME, 'connector2')],
+        'I2C_SDA': [(FPB, CID_J10_SDA), (BME, 'connector3')],
         'LOG_TX': [(FPB, CID_J2_TXD), (UART, 'connector1')],
         'LOG_GND': [(FPB, CID_J2_GND), (UART, 'connector0')],
     }
@@ -364,7 +432,9 @@ def main():
     SB1.pos['breadboardView'] = B(109.0, -10.0)
 
     UART.place_by('breadboardView', 'connector1', B(-9.0, 47.9))
+    BME.place_by('breadboardView', 'connector0', B(-15.0, 22.0))
     RED, BLK, ORG, GRN, BLU, PUR = '#cc1414', '#303030', '#ef6100', '#1f9d4d', '#2a6fdb', '#8e2ec9'
+    TEA, YEL = '#00a3a3', '#e6c200'
     bb_wires = []
 
     def bbw(a, b, color, label, via):
@@ -395,15 +465,26 @@ def main():
     bbw((FPB, CID_J2_TXD), (UART, 'connector1'), PUR, 'J2-13 PA4 TXD5 -> USB-UART RXD', [(jlt[0], 47.9)])
     bbw((FPB, CID_J2_GND), (UART, 'connector0'), BLK, 'J2-10 GND -> USB-UART GND', [(jlg[0], 41.5)])
 
+    # BME680 at the top left: J10 wires over the top edge, VCC from J9-2 below the board and up along its left edge
+    jio, jg, jda, jcl = (M(FPB, c) for c in (CID_J9_IOREF, CID_J10_GND, CID_J10_SDA, CID_J10_SCL))
+    b_ = {nm: M(BME, 'connector%d' % i) for i, nm, _ in BME_PINS}
+    bbw((FPB, CID_J9_IOREF), (BME, 'connector0'), RED, 'J9-2 IOREF 3V3 -> BME680 VCC',
+        [(jio[0], 58.0), (-4.0, 58.0), (-4.0, b_['VCC'][1])])
+    bbw((FPB, CID_J10_GND), (BME, 'connector1'), BLK, 'J10-7 GND -> BME680 GND', [(jg[0], -8.0), (-4.0, -8.0), (-4.0, b_['GND'][1])])
+    bbw((FPB, CID_J10_SCL), (BME, 'connector2'), YEL, 'J10-10 SCL -> BME680 SCL', [(jcl[0], -2.0), (-7.0, -2.0), (-7.0, b_['SCL'][1])])
+    bbw((FPB, CID_J10_SDA), (BME, 'connector3'), TEA, 'J10-9 SDA -> BME680 SDA', [(jda[0], -5.0), (-10.0, -5.0), (-10.0, b_['SDA'][1])])
+
     # ---------------- PCB view: parts placed, no traces ----------------
     FPB.pos['pcbView'] = gf.mm(10.0, 10.0)
     U1.pos['pcbView'] = gf.mm(30.0, 75.0)
     UART.pos['pcbView'] = gf.mm(55.0, 75.0)
+    BME.pos['pcbView'] = gf.mm(110.0, 75.0)
 
     # ---------------- schematic ----------------
     FPB.pos['schematicView'] = inch(1.0, 0.3)
     U1.pos['schematicView'] = inch(4.5, 0.3)          # same top row as the FPB symbol: straight, parallel nets
     UART.pos['schematicView'] = inch(4.5, 1.7)
+    BME.pos['schematicView'] = inch(4.5, 4.8)
     G = lambda pt: (int(round(pt[0] / 9.0)), int(round(pt[1] / 9.0)))
     blocked, escape_of = set(), {}
     for p in [q for q in parts if q is not SB1]:
@@ -422,7 +503,7 @@ def main():
         for p, cid in members:
             term_nodes[(p.title, cid)] = G(p.scene('schematicView', cid))
     sch_segments, trees = {}, {}
-    for net in ('3V3', 'ESP_EN', 'ESP_TX', 'ESP_RX', 'GND', 'LOG_TX', 'LOG_GND'):
+    for net in ('3V3', 'ESP_EN', 'ESP_TX', 'ESP_RX', 'GND', 'LOG_TX', 'LOG_GND', 'BME_3V3', 'I2C_SDA', 'I2C_SCL', 'BME_GND'):
         members = NETS[net]
         tree = {term_nodes[(members[0][0].title, members[0][1])]}
         for p, cid in members[1:]:

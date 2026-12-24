@@ -55,7 +55,7 @@ build steps, continuity checks).
 
 ### Optional light sensor TSL2591 (Adafruit breakout, I2C 0x29)
 
-**Jumper-wire test (no stripboard, no capacitor):** Dupont wires only. The Fritzing diagram in `hw_design/wiring/` shows the ESP-01S and the USB-UART console, not the TSL2591
+**Jumper-wire test (no stripboard, no capacitor):** Dupont wires only. The Fritzing diagram in `hw_design/wiring/` shows the ESP-01S, the BME680 (wiring only, no firmware support yet) and the USB-UART console, not the TSL2591
 (Arduino-header table under "ESP-01S wiring" below); the TSL2591 is not drawn yet, use the table here.
 
 The I2C pins are taken from the **male breakout header J1** (silkscreen labels P17 and P16, about the 9th column counted

@@ -167,27 +167,36 @@ The MQ-2 parts stay in the design (optional); the TSL2591 sits on the opposite s
 
 ## Jumper-wire version (no stripboard, no capacitor, no resistor, no MQ-2)
 
-What the user wires now for the first test: FPB-RX140 + ESP-01S + Adafruit TSL2591 joined with Dupont wires only. Files in `wiring/`
+FPB-RX140 + ESP-01S + BME680 (CJMCU-680) + optional USB-UART bridge, joined with Dupont wires only. Files in `wiring/`
 (the stripboard design above is untouched): `FPB_RX140_bathroom_wiring.fzz` (Fritzing 0.9.3b), `images/FPB_RX140_bathroom_wiring_breadboard.png|svg`,
 `images/FPB_RX140_bathroom_wiring_schematic.png|svg`, `gen_wiring.py` (generator), `check_wiring.py` (netlist check, `--selftest` = mutation test),
 `render_wiring.py` (batch export with the installed Fritzing, like `tools/render_previews.py`). PCB view: parts placed, no traces (not used).
 
-| From | To | Wire | Colour |
-|---|---|---|---|
-| FPB J2 pin 8 (VCC 3V3) | ESP-01S 3V3 | female-female | red |
-| FPB J2 pin 10 (GND) | ESP-01S GND | female-female | black |
-| FPB J2 pin 26 (PD0 TXD6) | ESP-01S RXD | female-female | orange |
-| ESP-01S TXD | FPB J2 pin 25 (PD1 RXD6) | female-female | blue |
-| FPB J2 pin 24 (PD2), optional | ESP-01S RST | female-female | grey |
-| FPB J1 pin 23 (P17, SDA) | TSL2591 SDA | female-female | yellow |
-| FPB J1 pin 24 (P16, SCL) | TSL2591 SCL | female-female | green |
-| Arduino J9-4 (3.3 V) | TSL2591 VIN | male-to-female | red |
-| Arduino J9-6 (GND) | TSL2591 GND | male-to-female | black |
+Arduino headers J9 / J10 / J12 are female: male-to-female wires. J2 is male: female-female wires. Pins: user's manual Table 8.
 
-ESP-01S EN, GPIO0, GPIO2 and TSL2591 3Vo, INT stay open (the ESP-01S has on-board pull-ups). J2 VCC/GND are taken by the ESP-01S, hence the TSL2591 power comes
-from the female Arduino header J9. **No capacitor is needed for the test; if the ESP-01S keeps resetting, add 100-470 uF across its 3V3/GND.**
-J1 P16/P17 (pins 24/23) and the J9 pin order (NC IOREF RESET 3V3 5V GND GND VIN) are inferred like the J2 pins: check P17 beeps to Arduino J10-9 (SDA), P16 to J10-10 (SCL)
-before powering. `wiring/parts/` holds three part copies made for this diagram (FPB with J9-4/J9-6 connectors, ESP-01S standalone, notes box).
+| From | To | Colour |
+|---|---|---|
+| J9-4 (3.3 V) | ESP-01S 3V3 | red |
+| J9-6 (GND) | ESP-01S GND | black |
+| J12-5 (D4, P21) | ESP-01S EN | orange |
+| J12-1 (D0/RX, PD1 RXD6) | ESP-01S TXD | green |
+| J12-2 (D1/TX, PD0 TXD6) | ESP-01S RXD | blue |
+| J9-2 (IOREF = Board_VCC, 3.3 V with J7 on 1-2) | BME680 VCC | red |
+| J10-7 (GND) | BME680 GND | black |
+| J10-9 (SDA, P17) | BME680 SDA | teal |
+| J10-10 (SCL, P16) | BME680 SCL | yellow |
+| J2-13 (PA4 TXD5), only for the log | USB-UART RXD | purple |
+| J2-10 (GND), only for the log | USB-UART GND | black |
+
+Not connected: ESP-01S RST, IO0, IO2; BME680 SDO, CS (sensor not found: CS to 3.3 V, then power cycle). J9-3 (RESET) and J9-5 (5V) stay empty.
+The I2C pull-ups are on the board (copper jumper E22). Power the board off while wiring.
+
+**BME680 status (2026-12-24): wiring drawn, not tested on the board.** bathroom_node 1.6.2 has no BME680 support yet. This sensor read humidity
+100 % all the time on the hub (2026-12-01), so it is a test; it goes into the shield design only if it works. The TSL2591 is not in this drawing;
+it would share the same two I2C pins (address 0x29, BME680 0x76/0x77).
+
+`wiring/parts/` holds the part copies made for this diagram (FPB with the Arduino pins, ESP-01S standalone, CJMCU-680, USB-UART bridge, notes box).
+The CJMCU-680 drawing is approximate, not a PCB footprint.
 Check: `python3 wiring/check_wiring.py` (geometry + XML netlist, breadboard and schematic) and `python3 wiring/check_wiring.py --selftest`.
 
 ## Routed PCB version (unchanged design, renamed)

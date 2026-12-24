@@ -32,6 +32,10 @@ EXPECTED = {
     'ESP_EN': {('FPB1', 'J12-5'), ('U1', 'EN')},
     'ESP_TX': {('U1', 'TXD'), ('FPB1', 'J12-1')},
     'ESP_RX': {('FPB1', 'J12-2'), ('U1', 'RXD')},
+    'BME_3V3': {('FPB1', 'J9-2'), ('BME1', 'VCC')},
+    'BME_GND': {('FPB1', 'J10-7'), ('BME1', 'GND')},
+    'I2C_SDA': {('FPB1', 'J10-9'), ('BME1', 'SDA')},
+    'I2C_SCL': {('FPB1', 'J10-10'), ('BME1', 'SCL')},
     'LOG_TX': {('FPB1', 'J2-13'), ('UART1', 'RXD')},
     'LOG_GND': {('FPB1', 'J2-10'), ('UART1', 'GND')},
 }
@@ -109,7 +113,7 @@ def check(fzz, verbose=True):
             if w in m:
                 err('forbidden part in the sketch: %s' % m)
     titles = sorted(t for t, _ in parts.values())
-    if titles != sorted(['FPB1', 'U1', 'NOTES1', 'UART1']):
+    if titles != sorted(['FPB1', 'U1', 'NOTES1', 'UART1', 'BME1']):
         err('unexpected part list: %s' % titles)
     for view, layer in VIEWS.items():
         ws = [w for w in wires if w['view'] == view and w['layer'] == layer]
