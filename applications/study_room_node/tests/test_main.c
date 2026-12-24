@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "bme680_calc.h"
+#include "hist.h"
 #include "log_ring.h"
 
 static int fails, checks;
@@ -117,6 +118,121 @@ static void t_json(void)
 	printf("worst-case JSON %d bytes\n", n);
 }
 
+/* ---- history: 8 KB of flash that only clears bits, with power cuts ---- */
+static uint8_t df[8192];
+static int cut = -1; /* bytes until the power fails */
+
+static int df_read(uint32_t off, void *d, size_t n) { memcpy(d, df + off, n); return 0; }
+static int df_write(uint32_t off, const void *d, size_t n)
+{
+	for (size_t i = 0; i < n; i++) {
+		if (cut == 0) {
+			return -1;
+		}
+		cut -= cut > 0;
+		CHECK(df[off + i] == 0xFF); /* written twice without an erase */
+		df[off + i] = ((const uint8_t *)d)[i];
+	}
+	return 0;
+}
+static int df_erase(uint32_t off) { CHECK(off % 256 == 0); if (cut == 0) return -1; memset(df + off, 0xFF, 256); return 0; }
+
+static char hj[8192];
+static size_t hjn;
+static int hj_put(const char *s, size_t n) { memcpy(hj + hjn, s, n); hjn += n; hj[hjn] = 0; return 0; }
+static int hj_fail(const char *s, size_t n) { (void)s; (void)n; return -1; }
+
+static int count(const char *key) /* values that are not null */
+{
+	const char *p = strstr(hj, key);
+	int n = 0;
+
+	for (p = strchr(p, '['); *p != ']'; p++) {
+		n += (*p == '[' || *p == ',') && p[1] != 'n';
+	}
+	return n;
+}
+
+static void t_hist(void)
+{
+	static struct hist h;
+	const struct hist_ops ops = { df_read, df_write, df_erase, sizeof(df) };
+	uint32_t t0 = 5993698U * 300;
+	int len;
+
+	memset(df, 0xFF, sizeof(df));
+	CHECK(hist_init(&h, &ops) == 0 && hist_json(&h, NULL) == 0);
+	CHECK(hist_add(&h, t0, &(struct hist_val){ 229, 547, 9598 }));
+	CHECK(!hist_add(&h, t0 + 60, &(struct hist_val){ 232, 549, 9598 }));
+	hjn = 0;
+	len = hist_json(&h, hj_put);
+	CHECK(len == (int)hjn && len == hist_json(&h, NULL));
+	CHECK(strcmp(hj, "{\"step\":300,\"end\":1798109400,\"temp_c\":[23.1],\"humidity\":[54.8],\"pressure_hpa\":[959.8]}") == 0);
+	CHECK(hist_json(&h, hj_fail) == -1);
+	/* negative values are rounded to the nearest and printed right, gaps are null */
+	CHECK(hist_add(&h, t0 + 600, &(struct hist_val){ -5, 1000, 9598 }));
+	hjn = 0;
+	hist_json(&h, hj_put);
+	CHECK(strstr(hj, "\"temp_c\":[23.1,null,-0.5],\"humidity\":[54.8,null,100.0]"));
+
+	/* three days, one value a minute, a restart now and then */
+	memset(df, 0xFF, sizeof(df));
+	hist_init(&h, &ops);
+	for (uint32_t m = 0; m < 3 * 1440; m++) {
+		if (m % 997 == 996) {
+			CHECK(hist_init(&h, &ops) > 0);
+		}
+		hist_add(&h, t0 + m * 60, &(struct hist_val){ 200 + (int)(m % 50), 500, 9600 });
+	}
+	hjn = 0;
+	CHECK(hist_json(&h, hj_put) == (int)hjn);
+	/* one of the restarts was at the end of a slot: a power cut loses the running 5 min */
+	CHECK(count("temp_c") == HIST_SLOTS - 1 && count("pressure_hpa") == HIST_SLOTS - 1);
+	printf("history JSON %d bytes\n", (int)hjn);
+	/* unplugged for 5 h: the older values are still there afterwards */
+	CHECK(hist_init(&h, &ops) >= HIST_SLOTS);
+	hist_add(&h, t0 + 3 * 86400 + 5 * 3600, &(struct hist_val){ 210, 500, 9600 });
+	hjn = 0;
+	hist_json(&h, hj_put);
+	len = count("humidity");
+	CHECK(len >= HIST_SLOTS - 61 && len <= HIST_SLOTS - 59);
+	/* unplugged for a week: only the new value */
+	hist_init(&h, &ops);
+	hist_add(&h, t0 + 10 * 86400, &(struct hist_val){ 210, 500, 9600 });
+	hjn = 0;
+	hist_json(&h, hj_put);
+	CHECK(count("humidity") == 1);
+
+	/* power cuts at every byte: nothing but the last value may get lost, and nothing wrong may appear */
+	for (int c = 0; c < 600; c++) {
+		int n = 40 + c % 30, bad = 0;
+
+		memset(df, 0xFF, sizeof(df));
+		hist_init(&h, &ops);
+		for (int i = 0; i < n; i++) {
+			hist_add(&h, t0 + (uint32_t)i * 300, &(struct hist_val){ 220, 500, 9600 });
+		}
+		cut = c % 13;
+		hist_add(&h, t0 + (uint32_t)n * 300, &(struct hist_val){ 220, 500, 9600 });
+		cut = -1;
+		CHECK(hist_init(&h, &ops) >= n - 1);
+		for (int i = 1; i <= 30; i++) {
+			hist_add(&h, t0 + (uint32_t)(n + i) * 300, &(struct hist_val){ 220, 500, 9600 });
+		}
+		CHECK(hist_init(&h, &ops) >= n - 1 + 29);
+		for (int i = 0; i < HIST_SLOTS; i++) {
+			bad += h.slot[i] != 0 && (h.val[i].t != 220 || h.val[i].h != 500 || h.val[i].p != 9600);
+		}
+		CHECK(bad == 0);
+	}
+	for (size_t i = 0; i < sizeof(df); i++) { /* rubbish in the flash */
+		df[i] = (uint8_t)rand();
+	}
+	CHECK(hist_init(&h, &ops) < 3);
+	hist_add(&h, t0, &(struct hist_val){ 1, 1, 1 });
+	hist_add(&h, t0 + 300, &(struct hist_val){ 1, 1, 1 });
+}
+
 static void put_str(struct log_ring *r, const char *s, uint32_t ds)
 {
 	while (*s != '\0') {
@@ -186,6 +302,7 @@ int main(void)
 {
 	t_bme();
 	t_json();
+	t_hist();
 	t_log();
 	printf("%d checks, %d failed\n", checks, fails);
 	return fails != 0;

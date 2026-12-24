@@ -37,6 +37,6 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(study_room_node)
 
 include(${CMAKE_CURRENT_LIST_DIR}/../../lib/esp01s_mqtt/esp01s_mqtt.cmake)
-target_sources(app PRIVATE src/main.c src/bme680_calc.c src/bme680_src.c src/log_ring.c src/sha256.c src/ota_proto.c src/ota.c)
+target_sources(app PRIVATE src/main.c src/bme680_calc.c src/bme680_src.c src/hist.c src/standby.c src/log_ring.c src/sha256.c src/ota_proto.c src/ota.c)
 # MCUboot jumps to the first byte of the image
 zephyr_linker_sources(ROM_START SORT_KEY 0 src/start.ld)

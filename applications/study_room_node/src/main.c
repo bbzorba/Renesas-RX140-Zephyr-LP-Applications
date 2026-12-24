@@ -5,7 +5,7 @@
  */
 #include <stdio.h>
 #include <string.h>
-#include <platform.h>
+#include <zephyr/drivers/flash.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
@@ -16,10 +16,12 @@
 #include "bme680_src.h"
 #include "esp_at.h"
 #include "esp_at_util.h"
+#include "hist.h"
 #include "log_ring.h"
 #include "mqtt_min.h"
 #include "ota.h"
 #include "ota_proto.h"
+#include "standby.h"
 
 LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
 
@@ -112,13 +114,13 @@ static void make_client_id(const char *mac_tail)
 	} else {
 		/* not cryptographic: only has to differ between nodes/boots */
 		snprintf(client_id, sizeof(client_id), "%s-%08x", CONFIG_APP_NODE_ID,
-			 (unsigned int)(k_cycle_get_32() ^ (uint32_t)k_uptime_get()));
+			 (unsigned int)(k_cycle_get_32() ^ (uint32_t)up_ms()));
 	}
 }
 
 static uint32_t wall_ts(void)
 {
-	return time_known ? epoch_base + ((uint32_t)k_uptime_seconds() - epoch_base_up) : 0;
+	return time_known ? epoch_base + (up_s() - epoch_base_up) : 0;
 }
 
 /* The ESP has the time only 5-15 s after the join, so most sessions are over before. The chip's oscillator may be off by a
@@ -127,14 +129,14 @@ static void sync_time(void)
 {
 	uint32_t e;
 
-	if (k_uptime_get() < time_due) {
+	if (up_ms() < time_due) {
 		return;
 	}
 	if (esp_at_epoch(&e) == 0 && e >= ESP_EPOCH_MIN) {
 		epoch_base = e;
-		epoch_base_up = (uint32_t)k_uptime_seconds();
+		epoch_base_up = up_s();
 		time_known = true;
-		time_due = k_uptime_get() + APP_TIME_RESYNC_S * 1000LL;
+		time_due = up_ms() + APP_TIME_RESYNC_S * 1000LL;
 	}
 }
 
@@ -158,7 +160,7 @@ static printk_hook_fn_t console_out;
 
 static int log_hook(int c)
 {
-	log_ring_put(&log_ring, (char)c, (uint32_t)(k_uptime_get() / 100));
+	log_ring_put(&log_ring, (char)c, (uint32_t)(up_ms() / 100));
 	return console_out(c);
 }
 
@@ -199,6 +201,73 @@ static void ota_send(const uint8_t *msg, size_t len)
 	}
 }
 
+/* ---- 24 h history in the 8 KB data flash ---- */
+
+static const struct device *const df = DEVICE_DT_GET(DT_NODELABEL(data_flash));
+static struct hist hist;
+static bool hist_due = true; /* also once after a restart */
+
+static int df_read(uint32_t off, void *d, size_t len)
+{
+	return flash_read(df, (off_t)off, d, len);
+}
+
+static int df_write(uint32_t off, const void *d, size_t len)
+{
+	return flash_write(df, (off_t)off, d, len);
+}
+
+static int df_erase(uint32_t off)
+{
+	return flash_erase(df, (off_t)off, HIST_BLOCK);
+}
+
+static void hist_start(void)
+{
+	static const struct hist_ops ops = {
+		.read = df_read, .write = df_write, .erase = df_erase, .size = DT_REG_SIZE(DT_NODELABEL(data_flash)),
+	};
+
+	LOG_INF("history: %d stored values", hist_init(&hist, &ops));
+}
+
+static size_t part_len;
+
+static int hist_put(const char *d, size_t len)
+{
+	if (part_len + len > sizeof(tx_buf)) {
+		if (esp_at_send(tx_buf, part_len) != 0) {
+			return -EIO;
+		}
+		part_len = 0;
+	}
+	memcpy(tx_buf + part_len, d, len);
+	part_len += len;
+	return 0;
+}
+
+/* About 5 KB, so it goes out in several pieces of one MQTT message. */
+static int publish_hist(void)
+{
+	int len = hist_json(&hist, NULL);
+	int n;
+
+	if (len <= 0) {
+		return 0;
+	}
+	n = mqtt_build_publish_head(tx_buf, sizeof(tx_buf), APP_TOPIC_HIST, (size_t)len, true);
+	if (n < 0) {
+		return 0;
+	}
+	part_len = (size_t)n;
+	if (hist_json(&hist, hist_put) != len) {
+		return -EIO;
+	}
+	n = esp_at_send(tx_buf, part_len);
+	hist_due = n != 0;
+	return n;
+}
+
 static int publish_all(void)
 {
 	struct state_in in = {
@@ -215,7 +284,7 @@ static int publish_all(void)
 	in.ok = bme680_src_read(&in.v); /* now, so the published values are fresh */
 	in.diag = bme680_src_diag();
 	in.ts = wall_ts();
-	in.uptime_s = (uint32_t)k_uptime_seconds();
+	in.uptime_s = up_s();
 	n = state_json(json, sizeof(json), &in);
 	if (n <= 0) {
 		return -EMSGSIZE;
@@ -224,6 +293,15 @@ static int publish_all(void)
 	if (n == 0) {
 		/* repeat "online": a stale last will may land after a quick reconnect */
 		n = publish(APP_TOPIC_STATUS, "online", 6);
+	}
+	if (in.ok && in.ts != 0) {
+		struct hist_val v = { (int16_t)DIV_ROUND_CLOSEST(in.v.t_centi, 10), (uint16_t)DIV_ROUND_CLOSEST(in.v.rh_milli, 100),
+				      (uint16_t)DIV_ROUND_CLOSEST(in.v.p_pa, 10) };
+
+		hist_due |= hist_add(&hist, in.ts, &v);
+		if (n == 0 && hist_due) {
+			n = publish_hist();
+		}
 	}
 	return n;
 }
@@ -254,8 +332,8 @@ static int mqtt_connect(void)
 	if (esp_at_send(tx_buf, (size_t)n) != 0) {
 		return -EIO;
 	}
-	end = k_uptime_get() + APP_CONNACK_WAIT_MS;
-	while (connack_rc < 0 && !proto_err && esp_at_link_up() && k_uptime_get() < end) {
+	end = up_ms() + APP_CONNACK_WAIT_MS;
+	while (connack_rc < 0 && !proto_err && esp_at_link_up() && up_ms() < end) {
 		esp_at_pump(20);
 	}
 	if (connack_rc != 0) {
@@ -282,16 +360,16 @@ static bool session(void)
 			return false;
 		}
 	}
-	next_sync = k_uptime_get();
+	next_sync = up_ms();
 	listen_end = next_sync + CONFIG_APP_LISTEN_MS;
 	if (publish_log(true) != 0) { /* retained: the last cycle can be read at any time */
 		return false;
 	}
-	while (k_uptime_get() < listen_end || ota_busy() ||
-	       (k_uptime_get() >= time_due && k_uptime_get() < listen_end + APP_TIME_WAIT_MS)) {
+	while (up_ms() < listen_end || ota_busy() ||
+	       (up_ms() >= time_due && up_ms() < listen_end + APP_TIME_WAIT_MS)) {
 		esp_at_pump(20);
-		if (k_uptime_get() >= time_due && !ota_busy() && k_uptime_get() >= next_sync) {
-			next_sync = k_uptime_get() + 500;
+		if (up_ms() >= time_due && !ota_busy() && up_ms() >= next_sync) {
+			next_sync = up_ms() + 500;
 			sync_time();
 		}
 		ota_alive();
@@ -311,35 +389,28 @@ static bool session(void)
 			ota_poll();
 		}
 	}
-	if (time_known && k_uptime_get() >= time_due) {
-		time_due = k_uptime_get() + 600 * 1000; /* no answer: do not wait in every session */
+	if (time_known && up_ms() >= time_due) {
+		time_due = up_ms() + 600 * 1000; /* no answer: do not wait in every session */
 	}
 	(void)esp_at_send(bye, sizeof(bye));
 	return true;
 }
 
-/* From now on the idle thread's WAIT instruction enters deep sleep mode; needs the (unused) DTC to be stopped. */
-static void deep_sleep_enable(void)
+/* standby: only while the ESP is off, its serial line is not heard meanwhile */
+static void sleep_ms(int64_t ms, bool standby)
 {
-	unsigned int key = irq_lock();
-
-	SYSTEM.PRCR.WORD = 0xA502;
-	SYSTEM.MSTPCRA.BIT.MSTPA28 = 1;
-	SYSTEM.MSTPCRC.BIT.DSLPE = 1;
-	SYSTEM.PRCR.WORD = 0xA500;
-	irq_unlock(key);
-}
-
-/* The CPU waits in deep sleep mode (clocks of the bus, RAM and flash stop too), the timer wakes it up. */
-static void sleep_s(uint32_t s)
-{
-	int64_t end = k_uptime_get() + s * 1000LL;
+	int64_t end = up_ms() + ms;
 	int64_t left;
 
-	while ((left = end - k_uptime_get()) > 0) {
-		k_msleep((int32_t)MIN(left, 10000));
+	while ((left = end - up_ms()) > 0) {
 		ota_alive();
+		if (standby) {
+			standby_ms((uint32_t)MIN(left, STANDBY_MAX_MS));
+		} else {
+			k_msleep((int32_t)MIN(left, 10000));
+		}
 	}
+	ota_alive();
 }
 
 static void leds(int on)
@@ -364,6 +435,8 @@ int main(void)
 	gpio_pin_configure_dt(&led2, GPIO_OUTPUT_ACTIVE);
 	log_start();
 	ota_setup(APP_VERSION_STRING, ota_send);
+	standby_init();
+	hist_start();
 	k_msleep(1000); /* power-up sign: LED1 + LED2 on for 1 s = firmware runs */
 	leds(0);
 	LOG_INF("study_room_node %s, node %s", APP_VERSION_STRING, CONFIG_APP_NODE_ID);
@@ -376,16 +449,15 @@ int main(void)
 		}
 	}
 	esp_at_set_rx_handler(on_rx_byte);
-	deep_sleep_enable();
 
-	start = k_uptime_get();
+	start = up_ms();
 	for (;;) {
 		int ret = 0;
 
 		if (CONFIG_APP_WIFI_SSID[0] == '\0') {
 			LOG_ERR("No Wi-Fi SSID configured (wifi.conf)");
 			set_stage(ST_NOSSID);
-			sleep_s(60);
+			sleep_ms(60000, false);
 			continue;
 		}
 		if (!configured) {
@@ -431,14 +503,14 @@ int main(void)
 			esp_at_tcp_close();
 		}
 		if (ret == 0) {
-			int64_t left = start + CONFIG_APP_PERIOD_S * 1000LL - k_uptime_get();
+			int64_t left = start + CONFIG_APP_PERIOD_S * 1000LL - up_ms();
 
 			fails = 0;
 			backoff = APP_BACKOFF_MIN_S;
 			esp_at_power_off();
 			configured = false;
-			LOG_INF("on for %d ms", (int)(k_uptime_get() - start));
-			sleep_s(MAX(left, APP_SLEEP_MIN_S * 1000LL) / 1000);
+			LOG_INF("on for %d ms", (int)(up_ms() - start));
+			sleep_ms(MAX(left, APP_SLEEP_MIN_S * 1000LL), true);
 		} else {
 			fails++;
 			LOG_WRN("retry in %u s", (unsigned int)backoff);
@@ -450,10 +522,10 @@ int main(void)
 				esp_at_power_off();
 				configured = false;
 			}
-			sleep_s(backoff);
+			sleep_ms(backoff * 1000LL, !configured);
 			backoff = MIN(backoff * 2U, APP_BACKOFF_MAX_S);
 		}
-		start = k_uptime_get();
+		start = up_ms();
 	}
 	return 0;
 }

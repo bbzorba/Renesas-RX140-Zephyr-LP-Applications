@@ -195,6 +195,7 @@ static void wdt_start(void)
 void ota_alive(void)
 {
 	atomic_set(&alive_s, (atomic_val_t)k_uptime_seconds());
+	(void)wdt_feed(wdt, 0); /* the timer stands still in standby */
 	if (!confirmed && k_uptime_seconds() > CONFIG_APP_OTA_TRIAL_S) {
 		LOG_ERR("new firmware never got online: back to the old one");
 		k_msleep(100);

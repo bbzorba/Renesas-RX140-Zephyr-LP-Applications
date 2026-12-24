@@ -26,6 +26,8 @@ int mqtt_enc_remlen(uint8_t out[4], uint32_t len);
 
 /* Builders return the packet length, or -1 (invalid input / does not fit). */
 int mqtt_build_connect(uint8_t *buf, size_t cap, const struct mqtt_connect_params *p);
+/* Start of a PUBLISH whose payload (plen bytes) is sent separately, for messages larger than the buffer */
+int mqtt_build_publish_head(uint8_t *buf, size_t cap, const char *topic, size_t plen, bool retain);
 int mqtt_build_publish(uint8_t *buf, size_t cap, const char *topic, const uint8_t *payload,
 		       size_t plen, bool retain);
 int mqtt_build_pingreq(uint8_t *buf, size_t cap);

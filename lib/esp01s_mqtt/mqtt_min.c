@@ -132,14 +132,12 @@ int mqtt_build_connect(uint8_t *buf, size_t cap, const struct mqtt_connect_param
 	return w.bad ? -1 : (int)w.n;
 }
 
-int mqtt_build_publish(uint8_t *buf, size_t cap, const char *topic, const uint8_t *payload,
-		       size_t plen, bool retain)
+int mqtt_build_publish_head(uint8_t *buf, size_t cap, const char *topic, size_t plen, bool retain)
 {
 	struct w w = { .b = buf, .cap = cap };
 	size_t tlen;
 
-	if (buf == NULL || topic == NULL || topic[0] == '\0' || has_wildcard(topic) ||
-	    (payload == NULL && plen > 0)) {
+	if (buf == NULL || topic == NULL || topic[0] == '\0' || has_wildcard(topic)) {
 		return -1;
 	}
 	tlen = strlen(topic);
@@ -150,10 +148,25 @@ int mqtt_build_publish(uint8_t *buf, size_t cap, const char *topic, const uint8_
 		return -1;
 	}
 	w_str(&w, topic);
-	if (plen > 0) {
-		w_bytes(&w, payload, plen);
-	}
 	return w.bad ? -1 : (int)w.n;
+}
+
+int mqtt_build_publish(uint8_t *buf, size_t cap, const char *topic, const uint8_t *payload,
+		       size_t plen, bool retain)
+{
+	int n;
+
+	if (payload == NULL && plen > 0) {
+		return -1;
+	}
+	n = mqtt_build_publish_head(buf, cap, topic, plen, retain);
+	if (n < 0 || plen > cap - (size_t)n) {
+		return -1;
+	}
+	if (plen > 0) {
+		memcpy(buf + n, payload, plen);
+	}
+	return n + (int)plen;
 }
 
 int mqtt_build_pingreq(uint8_t *buf, size_t cap)

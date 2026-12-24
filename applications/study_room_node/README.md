@@ -52,7 +52,13 @@ pull-ups are on the board (E22).
 ## Power saving
 
 - ESP-01S (about 70 mA while on) switched off by its EN pin between the reports and during long retry waits.
-- CPU in deep sleep mode while it waits, no polling; both LEDs off.
+- **Software standby** between the reports (`src/standby.c`): all clocks stop except the 32 kHz crystal, the low power
+  timer (LPT) and the watchdog; the LPT interrupt wakes the CPU, at the latest every 25 s to feed the watchdog. The kernel
+  clock stands still meanwhile, so use `up_ms()` for times that span a sleep. Short waits use deep sleep mode. LEDs off.
+- Wake-up path: LPT compare match 0 -> event link controller (ELSR8 = 0x32) -> its interrupt, vector 80, which is only
+  raised when standby ends. The start therefore tries one 2 s standby; if the CPU did not wake up, the watchdog restarts it,
+  firmware on trial is rolled back and confirmed firmware runs without standby until the next restart.
+- The current was not measured. The board's debugger chip and power LED stay on, firmware cannot switch them off.
 - Period: `CONFIG_APP_PERIOD_S` (60 s; the website shows a node offline after 180 s without a message).
 - The connection is closed with an MQTT DISCONNECT, so the broker keeps `online` while the node sleeps; a node that dies
   is noticed by the age of its last message.
@@ -68,6 +74,7 @@ Wi-Fi join, **3** TLS, **4** MQTT CONNECT, **5** UART/EN GPIO not ready, **6** n
 |---|---|
 | `bbzorba/home-hub/v1/study_room/state` | retained JSON, every 60 s |
 | `bbzorba/home-hub/v1/study_room/status` | retained `online`; Last Will `offline` if the connection breaks |
+| `bbzorba/home-hub/v1/study_room/history` | retained JSON, last 24 h as 5 min averages, about every 5 min: `{"step":300,"end":<unix time of the newest slot>,"temp_c":[..],"humidity":[..],"pressure_hpa":[..]}`, null = no value |
 | `bbzorba/home-hub/v1/study_room/log` | console log as text, retained: the last cycle can be read at any time |
 | `bbzorba/home-hub/v1/study_room/ota/cmd`, `ota/st` | encrypted firmware updates, see [OTA.md](OTA.md) |
 
@@ -79,6 +86,12 @@ Wi-Fi join, **3** TLS, **4** MQTT CONNECT, **5** UART/EN GPIO not ready, **6** n
 
 `tools/study_room_log.sh` shows the log. **The broker is public, anyone can read it:** never log credentials, the SSID or the MQTT
 client id. Not visible there: a crash, or a node that never gets online (LED codes, UART console).
+
+## 24 h history
+
+`src/hist.c`: every finished 5 min average is written to the MCU's 8 KB data flash (12 bytes with a CRC; 672 records, about
+2.3 days; a block is erased every 1.75 h, so each block about every 2.3 days). After a power cut the node reads them back and
+publishes them again; only the running 5 min are lost. While it is unplugged the broker still has the retained message.
 
 ## Connection state machine (reference design, reuse for new nodes)
 
