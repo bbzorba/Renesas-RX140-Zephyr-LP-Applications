@@ -8,6 +8,19 @@ pins may be fitted: others would touch the ESP or BME680 strips. Plan, generated
 
 ![stripboard](stripboard/study_room_stripboard.png)
 
+**As built (2026-12-25, works):** same nets and wires as the plan, three differences. The modules sit lower: ESP-01S pins in hole rows 8 / 9
+(cut between them), BME680 pins in row 10 (strips 5 and 6 cut at row 7). *All* header pins are fitted, so two more cuts between the header
+row and the first wire joint (hole rows 2 / 3) are **required**:
+
+| strip | header pin | without the cut |
+|---|---|---|
+| 16 | J12-6 = D5 = P20 (LED1, driven by the firmware) | holds the ESP TX line, the node never hears the ESP |
+| 19 | J12-3 = D2 = P30 (user button S1 to GND) | pressing S1 shorts the ESP 3.3 V strip to GND |
+
+Strip 18 joins ESP RST to J12-4 = D3 = PH2: harmless only while PH2 stays an input, do not use it as an output.
+Checks before power: no beep across any cut nor between 3.3 V and GND, also with S1 pressed. About 10 kOhm was measured across the strip 19 cut
+(probably the pull-up of S1; not confirmed), copper left in the cut would read near 0 Ohm.
+
 The BME680 pin order can differ between modules: match the printed names. The shield below is the older design for the J1/J2 male
 headers with MQ-2 and TSL2591; it has no BME680 and is not used.
 
