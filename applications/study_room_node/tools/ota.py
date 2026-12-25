@@ -157,7 +157,7 @@ def main():
     cmd, st, state = old + "/ota/cmd", old + "/ota/st", a.prefix + "/state"
     m, t0, shown = None, time.time(), -1
     last_rx = time.time()
-    next_hello = 0
+    next_hello, t_start = 0, 0
     while not s.done:
         try:
             if m is None:
@@ -166,7 +166,7 @@ def main():
             if s.k_mac is None and time.time() >= next_hello:
                 s.error = None
                 m.publish(cmd, s.hello())
-                next_hello = time.time() + 0.7  # the node is online for a few seconds per minute only
+                next_hello = time.time() + 0.7  # the node is online for a few seconds every 5 min only
             topic, msg = m.message(0.5)
             if msg:
                 last_rx = time.time()
@@ -174,8 +174,9 @@ def main():
                 if out:
                     m.publish(cmd, out)
                     if out[:1] == b"S":
+                        t_start = time.time()
                         print("node runs", s.fw, flush=True)
-            elif s.k_mac and s.off == 0 and time.time() - last_rx > 5 and time.time() - t0 < 60:
+            elif s.k_mac and s.off == 0 and time.time() - last_rx > 5 and time.time() - t_start < 60:
                 m.publish(cmd, s.start())  # the start message got lost
         except (OSError, ConnectionError) as e:
             print("connection lost (%s), trying again" % e, flush=True)
@@ -187,7 +188,7 @@ def main():
         if pct // 10 != shown and s.k_mac:
             shown = pct // 10
             print("%3d %%  %.0f s" % (pct, time.time() - t0), flush=True)
-        if time.time() - last_rx > 200:
+        if time.time() - last_rx > (200 if s.k_mac else 700):
             raise SystemExit("FAILED: no answer from the node" + (" (offline, or a different OTA key)" if not s.k_mac else ""))
     print("transferred and checked in %.0f s, the node restarts" % (time.time() - t0), flush=True)
 

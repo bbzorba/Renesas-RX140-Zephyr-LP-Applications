@@ -14,7 +14,7 @@ applications/study_room_node/tools/ota.py                # send the app (about 2
 applications/study_room_node/tools/ota.py --bootloader   # send MCUboot (needed rarely)
 ```
 
-The node is online for a few seconds per minute only; `ota.py` keeps calling until it answers (up to about 1 min), then the
+The node is online for a few seconds every 5 minutes only; `ota.py` keeps calling until it answers (up to about 5 min), then the
 node stays awake for the transfer. It refuses while its clock is not set yet (first minute after a restart).
 
 Raise `VERSION` first: the tool compares it with what the node reports afterwards. `ota.py` ends with `OK`, or `FAILED` and the

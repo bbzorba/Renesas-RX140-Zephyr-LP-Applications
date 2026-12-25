@@ -39,6 +39,9 @@ bool bme680_parse_raw(struct bme680_raw *r, const uint8_t b[8]);
 /* false: outside of what the sensor can measure */
 bool bme680_calc(const struct bme680_cal *c, const struct bme680_raw *r, struct bme680_val *v);
 
+/* The change since the last report is worth a report of its own: 0.3 degC, 2 %RH or 1 hPa */
+bool bme680_moved(const struct bme680_val *a, const struct bme680_val *b);
+
 struct state_in {
 	const char *node, *fw;
 	uint32_t uptime_s;

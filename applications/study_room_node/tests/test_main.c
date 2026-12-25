@@ -94,6 +94,26 @@ static void t_bme(void)
 	CHECK(n > 10000 && et < 0.03 && ep < 40 && eh < 0.4);
 }
 
+static void t_moved(void)
+{
+	const struct bme680_val a = { .t_centi = 2350, .rh_milli = 53000, .p_pa = 96370 };
+	struct bme680_val b = a;
+
+	CHECK(!bme680_moved(&a, &b));
+	b.t_centi = 2379;
+	b.rh_milli = 51001;
+	b.p_pa = 96469;
+	CHECK(!bme680_moved(&a, &b) && !bme680_moved(&b, &a));
+	b.t_centi = 2380;
+	CHECK(bme680_moved(&a, &b) && bme680_moved(&b, &a));
+	b = a;
+	b.rh_milli = 55000;
+	CHECK(bme680_moved(&a, &b) && bme680_moved(&b, &a));
+	b = a;
+	b.p_pa = 96270;
+	CHECK(bme680_moved(&a, &b) && bme680_moved(&b, &a));
+}
+
 static void t_json(void)
 {
 	char b[280];
@@ -391,6 +411,7 @@ int main(void)
 {
 	t_bme();
 	t_json();
+	t_moved();
 	t_hist();
 	t_hist_back();
 	t_hist_future();

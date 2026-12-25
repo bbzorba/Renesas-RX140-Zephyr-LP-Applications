@@ -1,6 +1,7 @@
 /*
  * RX140 study room node: BME680 (temperature, humidity, pressure) + MQTT over TLS via an ESP-01S on SCI6.
- * Once per period: switch the ESP on, connect, measure, publish, listen for an update, switch the ESP off, sleep.
+ * Measures once a minute with the ESP off. Once per period, or when a value has changed: switch the ESP on, connect, measure,
+ * publish, listen for an update, switch the ESP off, sleep.
  * No Zephyr network stack; see README.md.
  */
 #include <stdio.h>
@@ -123,8 +124,8 @@ static uint32_t wall_ts(void)
 	return time_known ? epoch_base + (up_s() - epoch_base_up) : 0;
 }
 
-/* The ESP has the time only 5-15 s after the join, so most sessions are over before. The chip's oscillator may be off by a
- * percent: once per APP_TIME_RESYNC_S a session stays open until the clock is set. */
+/* The ESP has the time only 5-15 s after the join, so most sessions are over before. While awake the clock may be off
+ * by a percent: once per APP_TIME_RESYNC_S a session stays open until the clock is set. */
 static void sync_time(void)
 {
 	uint32_t e;
@@ -269,6 +270,7 @@ static int publish_hist(void)
 }
 
 static int64_t sample_due;
+static struct state_in sent; /* what the last report said */
 
 /* reads the sensor now; with the time known the sample also goes into the history */
 static void measure(struct state_in *in)
@@ -306,6 +308,7 @@ static int publish_all(void)
 	}
 	n = publish(APP_TOPIC_STATE, json, (size_t)n);
 	if (n == 0) {
+		sent = in;
 		/* repeat "online": a stale last will may land after a quick reconnect */
 		n = publish(APP_TOPIC_STATUS, "online", 6);
 	}
@@ -407,9 +410,10 @@ static bool session(void)
 
 /*
  * standby: only while the ESP is off, its serial line is not heard meanwhile; and not while the LED still blinks the step
- * (its thread stands still in standby). sample: offline, keep the history going.
+ * (its thread stands still in standby). sample: keep measuring for the history. until_change: end early when a value has
+ * moved since the last report.
  */
-static void sleep_ms(int64_t ms, bool standby, bool sample)
+static void sleep_ms(int64_t ms, bool standby, bool sample, bool until_change)
 {
 	int64_t end = up_ms() + ms;
 	int64_t left;
@@ -421,6 +425,10 @@ static void sleep_ms(int64_t ms, bool standby, bool sample)
 				struct state_in in = { 0 };
 
 				measure(&in);
+				if (until_change && (in.ok != sent.ok || (in.ok && bme680_moved(&in.v, &sent.v)))) {
+					LOG_INF("changed, report now");
+					return;
+				}
 				continue;
 			}
 			left = MIN(left, sample_due - up_ms());
@@ -478,7 +486,7 @@ int main(void)
 		if (CONFIG_APP_WIFI_SSID[0] == '\0') {
 			LOG_ERR("No Wi-Fi SSID configured (wifi.conf)");
 			set_stage(ST_NOSSID);
-			sleep_ms(60000, false, false);
+			sleep_ms(60000, false, false, false);
 			continue;
 		}
 		if (!configured) {
@@ -524,14 +532,16 @@ int main(void)
 			esp_at_tcp_close();
 		}
 		if (ret == 0) {
-			int64_t left = start + CONFIG_APP_PERIOD_S * 1000LL - up_ms();
+			/* without the time there is no history yet: the next report comes soon and sets the clock */
+			int64_t period = time_known ? CONFIG_APP_PERIOD_S : MIN(CONFIG_APP_PERIOD_S, APP_SAMPLE_S);
+			int64_t left = start + period * 1000 - up_ms();
 
 			fails = 0;
 			backoff = APP_BACKOFF_MIN_S;
 			esp_at_power_off();
 			configured = false;
 			LOG_INF("on for %d ms", (int)(up_ms() - start));
-			sleep_ms(MAX(left, APP_SLEEP_MIN_S * 1000LL), true, false);
+			sleep_ms(MAX(left, APP_SLEEP_MIN_S * 1000LL), true, true, true);
 		} else {
 			fails++;
 			LOG_WRN("retry in %u s", (unsigned int)backoff);
@@ -545,7 +555,7 @@ int main(void)
 			if (!configured) {
 				esp_at_power_off(); /* it is set up again anyway, and it must be off in standby */
 			}
-			sleep_ms(backoff * 1000LL, !configured, true);
+			sleep_ms(backoff * 1000LL, !configured, true, false);
 			backoff = MIN(backoff * 2U, APP_BACKOFF_MAX_S);
 		}
 		start = up_ms();

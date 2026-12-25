@@ -43,12 +43,13 @@ config APP_NODE_ID
 	  Used in the topics, the JSON and the MQTT client id.
 
 config APP_PERIOD_S
-	int "Measure and publish every (s)"
+	int "Connect and publish at least every (s)"
 	range 20 3600
-	default 60
+	default 300
 	help
-	  The ESP is switched off and the CPU sleeps in between; a cycle is about 10 s.
-	  The website shows the node offline after 180 s without a message.
+	  The ESP is switched off and the CPU sleeps in between; a cycle is about 9 s.
+	  The sensor is read every 60 s, and a clear change is reported at once.
+	  The website shows the node offline after 2 * this + 60 s without a message.
 
 config APP_LISTEN_MS
 	int "Listen for a firmware update after each publish (ms)"

@@ -5,8 +5,9 @@ in the study room with a **BME680** and publishes them to the MQTT broker over T
 code shared with `mqtt_node_ESP01S` in `lib/esp01s_mqtt/`). Shown on the Live Lab page of the website. Until 2026-12-24
 this was `bathroom_node`; its light and gas sensor code is in the git history (1.6.2).
 
-Once a minute: switch the ESP on, connect, measure, publish, listen 2 s for an update, switch the ESP off, sleep. The node
-is awake for about 9 s of each minute, and the values are measured at the moment they are sent.
+Measures once a minute with the ESP off. Every 5 minutes, or when a value has moved by 0.3 °C, 2 %RH or 1 hPa since the last
+report: switch the ESP on, connect, measure, publish, listen 2 s for an update, switch the ESP off, sleep. A report takes about
+9 s, and the values are measured at the moment they are sent.
 
 ## Wiring (female Arduino headers, everything 3.3 V)
 
@@ -61,7 +62,8 @@ pull-ups are on the board (E22).
   raised when standby ends. The start therefore tries one 2 s standby; if the CPU did not wake up, the watchdog restarts it,
   firmware on trial is rolled back and confirmed firmware runs without standby until the next restart.
 - The current was not measured. The board's debugger chip and power LED stay on, firmware cannot switch them off.
-- Period: `CONFIG_APP_PERIOD_S` (60 s; the website shows a node offline after 180 s without a message).
+- Period: `CONFIG_APP_PERIOD_S` (300 s; the website shows the node offline after 2 * period + 60 s without a message). In steady
+  air the ESP is on 3 % of the time instead of 15 % with 60 s, calculated about 2 mA instead of 10.5 mA on average.
 - The connection is closed with an MQTT DISCONNECT, so the broker keeps `online` while the node sleeps; a node that dies
   is noticed by the age of its last message.
 
@@ -74,17 +76,17 @@ Wi-Fi join, **3** TLS, **4** MQTT CONNECT, **5** UART/EN GPIO not ready, **6** n
 
 | Topic | Content |
 |---|---|
-| `bbzorba/home-hub/v1/study_room/state` | retained JSON, every 60 s |
+| `bbzorba/home-hub/v1/study_room/state` | retained JSON, every 5 min or after a clear change |
 | `bbzorba/home-hub/v1/study_room/status` | retained `online`; Last Will `offline` if the connection breaks |
 | `bbzorba/home-hub/v1/study_room/history` | retained JSON, last 24 h as 5 min averages, about every 5 min: `{"step":300,"end":<unix time of the newest slot>,"temp_c":[..],"humidity":[..],"pressure_hpa":[..]}`, null = no value |
 | `bbzorba/home-hub/v1/study_room/log` | console log as text, retained: the last cycle can be read at any time |
 | `bbzorba/home-hub/v1/study_room/ota/cmd`, `ota/st` | encrypted firmware updates, see [OTA.md](OTA.md) |
 
 ```
-{"node":"study_room","fw":"2.0.2","uptime_s":65,"ts":1798109129,"rssi":-62,"period_s":60,"env":{"ok":true,"temp_c":22.74,"humidity":54.50,"pressure_hpa":959.81,"diag":"ok"}}
+{"node":"study_room","fw":"2.0.2","uptime_s":65,"ts":1798109129,"rssi":-62,"period_s":300,"env":{"ok":true,"temp_c":22.74,"humidity":54.50,"pressure_hpa":959.81,"diag":"ok"}}
 ```
 
-`ts` = unix time, set by SNTP once per hour, omitted until known. `rssi` = Wi-Fi dBm, 0 if unreadable.
+`ts` = unix time, set by SNTP every 6 hours, omitted until known. `rssi` = Wi-Fi dBm, 0 if unreadable.
 
 `tools/study_room_log.sh` shows the log. **The broker is public, anyone can read it:** never log credentials, the SSID or the MQTT
 client id. Not visible there: a crash, or a node that never gets online (LED codes, UART console).
@@ -94,7 +96,7 @@ client id. Not visible there: a crash, or a node that never gets online (LED cod
 `src/hist.c`: every finished 5 min average is written to the MCU's 8 KB data flash (12 bytes with a CRC; 672 records, about
 2.3 days; a block is erased every 1.75 h, so each block about every 2.3 days). After a power cut the node reads them back and
 publishes them again; only the running 5 min are lost. While it is unplugged the broker still has the retained message.
-While the node is offline (retry waits, clock already set) it takes a sample every 60 s, so a router or broker outage
+The samples are taken every 60 s, also while the node is offline (clock already set), so a router or broker outage
 leaves no hole; the history is published after reconnecting.
 
 - Clock corrections: a sample 1-2 slots (up to 10 min) before the running one is ignored; further back, the old time was

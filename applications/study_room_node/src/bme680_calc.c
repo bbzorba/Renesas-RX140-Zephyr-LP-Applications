@@ -89,6 +89,13 @@ bool bme680_calc(const struct bme680_cal *c, const struct bme680_raw *r, struct 
 	return t >= -4000 && t <= 8500 && v->p_pa >= 30000 && v->p_pa <= 110000;
 }
 
+bool bme680_moved(const struct bme680_val *a, const struct bme680_val *b)
+{
+	int32_t t = a->t_centi - b->t_centi, h = a->rh_milli - b->rh_milli, p = (int32_t)a->p_pa - (int32_t)b->p_pa;
+
+	return t >= 30 || t <= -30 || h >= 2000 || h <= -2000 || p >= 100 || p <= -100;
+}
+
 int state_json(char *out, size_t cap, const struct state_in *in)
 {
 	char ts[20] = "", env[80] = "";
