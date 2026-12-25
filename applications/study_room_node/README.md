@@ -6,7 +6,7 @@ code shared with `mqtt_node_ESP01S` in `lib/esp01s_mqtt/`). Shown on the Live La
 this was `bathroom_node`; its light and gas sensor code is in the git history (1.6.2).
 
 Measures once a minute with the ESP off. Every 5 minutes, or when a value has moved by 0.3 °C, 2 %RH or 1 hPa since the last
-report: switch the ESP on, connect, measure, publish, listen 2 s for an update, switch the ESP off, sleep. A report takes about
+report (and 1 minute after a start, because the first report has no time yet): switch the ESP on, connect, measure, publish, listen 2 s for an update, switch the ESP off, sleep. A report takes about
 9 s, and the values are measured at the moment they are sent.
 
 ## Wiring (female Arduino headers, everything 3.3 V)

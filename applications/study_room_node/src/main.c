@@ -532,8 +532,8 @@ int main(void)
 			esp_at_tcp_close();
 		}
 		if (ret == 0) {
-			/* without the time there is no history yet: the next report comes soon and sets the clock */
-			int64_t period = time_known ? CONFIG_APP_PERIOD_S : MIN(CONFIG_APP_PERIOD_S, APP_SAMPLE_S);
+			/* the first report after a start has no time, so the website cannot tell its age: send the next one soon */
+			int64_t period = sent.ts != 0 ? CONFIG_APP_PERIOD_S : MIN(CONFIG_APP_PERIOD_S, APP_SAMPLE_S);
 			int64_t left = start + period * 1000 - up_ms();
 
 			fails = 0;
