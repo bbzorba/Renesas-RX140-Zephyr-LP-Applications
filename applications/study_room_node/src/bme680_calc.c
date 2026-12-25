@@ -11,6 +11,7 @@ bool bme680_parse_cal(struct bme680_cal *c, const uint8_t b[BME680_CAL_LEN])
 {
 	const uint8_t *a = b;                    /* 0x8A.. */
 	const uint8_t *e = b + BME680_CAL_A_LEN; /* 0xE1.. */
+	const uint8_t *g = e + BME680_CAL_B_LEN; /* 0x00.. */
 
 	c->t2 = (int16_t)u16(a);
 	c->t3 = (int8_t)a[2];
@@ -33,6 +34,12 @@ bool bme680_parse_cal(struct bme680_cal *c, const uint8_t b[BME680_CAL_LEN])
 	c->h6 = e[6];
 	c->h7 = (int8_t)e[7];
 	c->t1 = u16(e + 8);
+	c->gh2 = (int16_t)u16(e + 10);
+	c->gh1 = (int8_t)e[12];
+	c->gh3 = (int8_t)e[13];
+	c->res_heat_val = (int8_t)g[0];
+	c->res_heat_range = g[2] >> 4 & 3;
+	c->range_sw_err = (int8_t)((int8_t)(g[4] & 0xF0) / 16);
 	/* typical t1 ~26000, t2 ~26000, p1 ~36000, h1 ~800, h2 ~1000 */
 	return c->t1 > 10000 && c->t1 < 50000 && c->t2 > 10000 && c->p1 > 10000 && c->p1 != 0xFFFF && c->h1 != 0 &&
 	       c->h1 != 0xFFF && c->h2 != 0 && c->h2 != 0xFFF;
@@ -89,6 +96,48 @@ bool bme680_calc(const struct bme680_cal *c, const struct bme680_raw *r, struct 
 	return t >= -4000 && t <= 8500 && v->p_pa >= 30000 && v->p_pa <= 110000;
 }
 
+uint8_t bme680_res_heat(const struct bme680_cal *c, int temp)
+{
+	const int32_t ambient = 25;
+	int32_t v1, v2, v4, v5;
+
+	/* as in Bosch's floating point formula; their integer one rounds this part to 0 */
+	v1 = 2560 * ambient * c->gh3;
+	v2 = (c->gh1 + 784) * (((c->gh2 + 154009) * temp * 5 / 100 + 3276800) / 10);
+	v4 = (v1 + v2 / 2) / (c->res_heat_range + 4);
+	v5 = 131 * c->res_heat_val + 65536;
+	return (uint8_t)(((v4 / v5 - 250) * 34 + 50) / 100);
+}
+
+uint8_t bme680_gas_wait(unsigned int ms)
+{
+	uint8_t f = 0;
+
+	while (ms > 63 && f < 3) {
+		ms /= 4;
+		f++;
+	}
+	return (uint8_t)(f << 6 | (ms > 63 ? 63 : ms));
+}
+
+uint32_t bme680_gas(const struct bme680_cal *c, const uint8_t b[2])
+{
+	static const uint32_t k1[16] = { 2147483647, 2147483647, 2147483647, 2147483647, 2147483647, 2126008810, 2147483647, 2130303777,
+					 2147483647, 2147483647, 2143188679, 2136746228, 2147483647, 2126008810, 2147483647, 2147483647 };
+	static const uint32_t k2[16] = { 4096000000, 2048000000, 1024000000, 512000000, 255744255, 127110228, 64000000, 32258064,
+					 16016016, 8000000, 4000000, 2000000, 1000000, 500000, 250000, 125000 };
+	int range = b[1] & 0x0F;
+	int64_t v1, v2, v3;
+
+	if ((b[1] & 0x30) != 0x30) { /* gas_valid, heat_stab */
+		return 0;
+	}
+	v1 = (1340 + 5 * (int64_t)c->range_sw_err) * k1[range] >> 16;
+	v2 = ((int64_t)(b[0] << 2 | b[1] >> 6) << 15) - 16777216 + v1;
+	v3 = k2[range] * v1 >> 9;
+	return v2 > 0 ? (uint32_t)((v3 + (v2 >> 1)) / v2) : 0;
+}
+
 bool bme680_moved(const struct bme680_val *a, const struct bme680_val *b)
 {
 	int32_t t = a->t_centi - b->t_centi, h = a->rh_milli - b->rh_milli, p = (int32_t)a->p_pa - (int32_t)b->p_pa;
@@ -98,7 +147,7 @@ bool bme680_moved(const struct bme680_val *a, const struct bme680_val *b)
 
 int state_json(char *out, size_t cap, const struct state_in *in)
 {
-	char ts[20] = "", env[80] = "";
+	char ts[20] = "", env[80] = "", gas[24] = "";
 	int32_t t = in->v.t_centi, rh = (in->v.rh_milli + 5) / 10;
 	int n;
 
@@ -109,9 +158,13 @@ int state_json(char *out, size_t cap, const struct state_in *in)
 		snprintf(env, sizeof(env), ",\"temp_c\":%s%d.%02d,\"humidity\":%d.%02d,\"pressure_hpa\":%u.%02u", t < 0 ? "-" : "",
 			 (int)((t < 0 ? -t : t) / 100), (int)((t < 0 ? -t : t) % 100), (int)(rh / 100), (int)(rh % 100),
 			 (unsigned int)(in->v.p_pa / 100), (unsigned int)(in->v.p_pa % 100));
+		if (in->gas_ohm != 0) {
+			snprintf(gas, sizeof(gas), ",\"gas_kohm\":%u.%02u", (unsigned int)(in->gas_ohm / 1000),
+				 (unsigned int)(in->gas_ohm % 1000 / 10));
+		}
 	}
-	n = snprintf(out, cap, "{\"node\":\"%s\",\"fw\":\"%s\",\"uptime_s\":%u,%s\"rssi\":%d,\"period_s\":%u,\"env\":{\"ok\":%s%s,\"diag\":\"%s\"}}",
+	n = snprintf(out, cap, "{\"node\":\"%s\",\"fw\":\"%s\",\"uptime_s\":%u,%s\"rssi\":%d,\"period_s\":%u,\"env\":{\"ok\":%s%s%s,\"diag\":\"%s\"}}",
 		     in->node, in->fw, (unsigned int)in->uptime_s, ts, in->rssi, (unsigned int)in->period_s, in->ok ? "true" : "false", env,
-		     in->diag);
+		     gas, in->diag);
 	return n < 0 || (size_t)n >= cap ? -1 : n;
 }

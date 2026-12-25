@@ -1,6 +1,6 @@
 # Host unit tests (plain gcc, no Zephyr):  make -C tests
 CC ?= gcc
-CFLAGS ?= -std=c11 -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined
+CFLAGS ?= -std=c11 -Wall -Wextra -Wno-missing-field-initializers -Werror -O1 -g -fsanitize=address,undefined
 SRC = ../src
 
 test: test_main ota_host

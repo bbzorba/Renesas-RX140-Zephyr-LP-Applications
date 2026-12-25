@@ -54,14 +54,14 @@ pull-ups are on the board (E22).
 
 - ESP-01S (about 70 mA while on) switched off by its EN pin between the reports and during retry waits from 20 s on, or
   when it will be set up again anyway.
-- No standby before the first successful connection: the LED blink codes would freeze.
 - **Software standby** between the reports (`src/standby.c`): all clocks stop except the 32 kHz crystal, the low power
   timer (LPT) and the watchdog; the LPT interrupt wakes the CPU, at the latest every 25 s to feed the watchdog. The kernel
-  clock stands still meanwhile, so use `up_ms()` for times that span a sleep. Short waits use deep sleep mode. LEDs off.
+  clock stands still meanwhile, so use `up_ms()` for times that span a sleep. Short waits use deep sleep mode.
 - Wake-up path: LPT compare match 0 -> event link controller (ELSR8 = 0x32) -> its interrupt, vector 80, which is only
   raised when standby ends. The start therefore tries one 2 s standby; if the CPU did not wake up, the watchdog restarts it,
   firmware on trial is rolled back and confirmed firmware runs without standby until the next restart.
-- The current was not measured. The board's debugger chip and power LED stay on, firmware cannot switch them off.
+- The current was not measured. The board's debugger chip, its yellow LED4 and the green power LED3 are wired to the supply:
+  firmware cannot switch them off.
 - Period: `CONFIG_APP_PERIOD_S` (300 s; the website shows the node offline after 2 * period + 60 s without a message). In steady
   air the ESP is on 3 % of the time instead of 15 % with 60 s, calculated about 2 mA instead of 10.5 mA on average.
 - The connection is closed with an MQTT DISCONNECT, so the broker keeps `online` while the node sleeps; a node that dies
@@ -69,7 +69,8 @@ pull-ups are on the board (E22).
 
 ## LEDs
 
-Power-up: both on for 1 s. Then LED1 blinks the step it is at until the first connection: **1** ESP does not answer, **2**
+LED1 and LED2 are never on. For debugging a node that does not get online, build with `CONFIG_APP_STATUS_LEDS=y`: both on for
+1 s at power-up, then LED1 blinks the step it is at until the first connection: **1** ESP does not answer, **2**
 Wi-Fi join, **3** TLS, **4** MQTT CONNECT, **5** UART/EN GPIO not ready, **6** no SSID in wifi.conf. After that both stay off.
 
 ## Topics and payload
@@ -78,7 +79,7 @@ Wi-Fi join, **3** TLS, **4** MQTT CONNECT, **5** UART/EN GPIO not ready, **6** n
 |---|---|
 | `bbzorba/home-hub/v1/study_room/state` | retained JSON, every 5 min or after a clear change |
 | `bbzorba/home-hub/v1/study_room/status` | retained `online`; Last Will `offline` if the connection breaks |
-| `bbzorba/home-hub/v1/study_room/history` | retained JSON, last 24 h as 5 min averages, about every 5 min: `{"step":300,"end":<unix time of the newest slot>,"temp_c":[..],"humidity":[..],"pressure_hpa":[..]}`, null = no value |
+| `bbzorba/home-hub/v1/study_room/history` | retained JSON, last 24 h as 5 min averages, about every 5 min: `{"step":300,"end":<unix time of the newest slot>,"temp_c":[..],"humidity":[..],"pressure_hpa":[..],"gas_kohm":[..]}`, null = no value |
 | `bbzorba/home-hub/v1/study_room/log` | console log as text, retained: the last cycle can be read at any time |
 | `bbzorba/home-hub/v1/study_room/ota/cmd`, `ota/st` | encrypted firmware updates, see [OTA.md](OTA.md) |
 
@@ -86,10 +87,21 @@ Wi-Fi join, **3** TLS, **4** MQTT CONNECT, **5** UART/EN GPIO not ready, **6** n
 {"node":"study_room","fw":"2.0.2","uptime_s":65,"ts":1798109129,"rssi":-62,"period_s":300,"env":{"ok":true,"temp_c":22.74,"humidity":54.50,"pressure_hpa":959.81,"diag":"ok"}}
 ```
 
-`ts` = unix time, set by SNTP every 6 hours, omitted until known. `rssi` = Wi-Fi dBm, 0 if unreadable.
+`env.gas_kohm` = resistance of the gas sensor (VOCs lower it), only after a valid gas measurement. `ts` = unix time, set by SNTP every 6 hours, omitted until known. `rssi` = Wi-Fi dBm, 0 if unreadable.
 
 `tools/study_room_log.sh` shows the log. **The broker is public, anyone can read it:** never log credentials, the SSID or the MQTT
-client id. Not visible there: a crash, or a node that never gets online (LED codes, UART console).
+client id. Not visible there: a crash, or a node that never gets online (UART console, or a build with `CONFIG_APP_STATUS_LEDS=y`).
+
+## Gas sensor (VOC)
+
+Every 5 min the BME680's gas plate is heated to 320 °C for 150 ms (about 12 mA) and its resistance is published in kOhm: vapours
+such as cooking fumes, cleaning products or alcohol lower it. There is no absolute scale; the website compares it with the last
+24 h of the room. New sensors need about 48 h until the value is steady. Bosch's IAQ index needs their closed BSEC library.
+
+If the heater makes the sensor restart (its registers are back at the power-up values), the other values are measured again
+without it, the log says `gas: the heater makes the sensor restart, check its supply`, and the next try is after an hour or a
+power-up. **Seen on the stripboard since 2026-12-25** at every heater setting, with the ESP on and off: high resistance in the VCC
+or GND path of the module, or a defective sensor.
 
 ## 24 h history
 

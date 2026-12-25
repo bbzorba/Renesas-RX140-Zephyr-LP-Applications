@@ -18,6 +18,22 @@ static uint16_t crc16(const uint8_t *d, size_t n)
 	return c;
 }
 
+uint16_t hist_gas(uint32_t ohm)
+{
+	uint16_t e = 0;
+
+	while (ohm > 255 && e < 15) {
+		ohm = (ohm + 1) >> 1;
+		e++;
+	}
+	return ohm > 255 ? 0xFFF : (uint16_t)(e << 8 | ohm);
+}
+
+uint32_t hist_ohm(uint16_t g)
+{
+	return (uint32_t)(g & 0xFF) << (g >> 8 & 0xF);
+}
+
 static uint32_t records(const struct hist *hi)
 {
 	return hi->ops->size / HIST_BLOCK * PER_BLOCK;
@@ -75,8 +91,8 @@ static bool record(const struct hist *hi, uint32_t r, uint32_t *slot, struct his
 	if (hi->ops->read(offset(r), b, sizeof(b)) != 0 || blank(b) || crc16(b, 10) != get16(b + 10)) {
 		return false;
 	}
-	*slot = get16(b) | (uint32_t)get16(b + 2) << 16;
-	*v = (struct hist_val){ (int16_t)get16(b + 4), get16(b + 6), get16(b + 8) };
+	*slot = get16(b) | (uint32_t)b[2] << 16;
+	*v = (struct hist_val){ (int16_t)get16(b + 4), get16(b + 6) & 0xFFF, get16(b + 8), (uint16_t)(b[3] | (b[7] >> 4) << 8) };
 	return true;
 }
 
@@ -185,9 +201,10 @@ static void store(struct hist *hi, uint32_t slot, const struct hist_val *v)
 		return;
 	}
 	put16(b, (uint16_t)slot);
-	put16(b + 2, (uint16_t)(slot >> 16));
+	b[2] = (uint8_t)(slot >> 16);
+	b[3] = (uint8_t)v->g;
 	put16(b + 4, (uint16_t)v->t);
-	put16(b + 6, v->h);
+	put16(b + 6, (uint16_t)((v->h & 0xFFF) | (v->g >> 8) << 12));
 	put16(b + 8, v->p);
 	put16(b + 10, crc16(b, 10));
 	(void)hi->ops->write(offset(hi->next), b, sizeof(b));
@@ -199,7 +216,7 @@ static struct hist_val mean(const struct hist *hi)
 	int32_t half = hi->st < 0 ? -hi->n / 2 : hi->n / 2;
 
 	return (struct hist_val){ (int16_t)((hi->st + half) / hi->n), (uint16_t)((hi->sh + (uint32_t)hi->n / 2) / (uint32_t)hi->n),
-				  (uint16_t)((hi->sp + (uint32_t)hi->n / 2) / (uint32_t)hi->n) };
+				  (uint16_t)((hi->sp + (uint32_t)hi->n / 2) / (uint32_t)hi->n), hi->ng ? hist_gas(hi->sg / hi->ng) : 0 };
 }
 
 bool hist_add(struct hist *hi, uint32_t ts, const struct hist_val *v)
@@ -222,11 +239,17 @@ bool hist_add(struct hist *hi, uint32_t ts, const struct hist_val *v)
 		hi->st = 0;
 		hi->sh = 0;
 		hi->sp = 0;
+		hi->sg = 0;
+		hi->ng = 0;
 	}
 	hi->n++;
 	hi->st += v->t;
 	hi->sh += v->h;
 	hi->sp += v->p;
+	if (v->g != 0) {
+		hi->sg += hist_ohm(v->g);
+		hi->ng++;
+	}
 	return started;
 }
 
@@ -245,7 +268,7 @@ static bool value(const struct hist *hi, uint32_t slot, struct hist_val *v)
 
 int hist_json(const struct hist *hi, int (*put)(const char *s, size_t len))
 {
-	static const char *const key[3] = { "temp_c", "humidity", "pressure_hpa" };
+	static const char *const key[4] = { "temp_c", "humidity", "pressure_hpa", "gas_kohm" };
 	uint32_t first = hi->cur - (HIST_SLOTS - 1);
 	struct hist_val v;
 	char b[64];
@@ -258,15 +281,15 @@ int hist_json(const struct hist *hi, int (*put)(const char *s, size_t len))
 		first++;
 	}
 	n = snprintf(b, sizeof(b), "{\"step\":%d,\"end\":%lu", HIST_STEP_S, (unsigned long)hi->cur * HIST_STEP_S);
-	for (int k = 0; k < 3; k++) {
+	for (int k = 0; k < 4; k++) {
 		n += snprintf(b + n, sizeof(b) - (size_t)n, ",\"%s\":[", key[k]);
 		for (uint32_t s = first; s <= hi->cur; s++) {
 			if (n > 0 && put != NULL && put(b, (size_t)n) != 0) {
 				return -1;
 			}
 			total += n;
-			if (value(hi, s, &v)) {
-				int x = k == 0 ? v.t : k == 1 ? v.h : v.p;
+			if (value(hi, s, &v) && (k < 3 || v.g != 0)) {
+				int x = k == 0 ? v.t : k == 1 ? v.h : k == 2 ? v.p : (int)((hist_ohm(v.g) + 50) / 100);
 				unsigned int u = (unsigned int)(x < 0 ? -x : x);
 
 				n = snprintf(b, sizeof(b), "%s%u.%u", x < 0 ? "-" : "", u / 10, u % 10);

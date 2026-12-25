@@ -19,6 +19,8 @@
 #define APP_TIME_WAIT_MS     20000
 #define APP_SLEEP_MIN_S      5
 #define APP_SAMPLE_S         60   /* measure this often between the reports, ESP off */
+#define APP_GAS_S            270  /* heat the gas sensor again after this time: once per 5 min slot */
+#define APP_GAS_RETRY_S      3600 /* after a failed gas measurement */
 #define APP_LOG_CHUNK        700  /* max log text per message */
 
 #include <stdint.h>

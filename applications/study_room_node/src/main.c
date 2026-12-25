@@ -71,7 +71,8 @@ static void on_rx_byte(uint8_t b)
 }
 
 /*
- * The LEDs stay off to save power. Only from power-up until the first connection LED1 repeats N short blinks + a pause:
+ * The LEDs stay off. For debugging, CONFIG_APP_STATUS_LEDS=y: from power-up until the first connection LED1 repeats N short
+ * blinks + a pause:
  * 1 = ESP does not answer AT (power, EN, TX/RX swapped, baud), 2 = Wi-Fi join (SSID/password/2.4 GHz), 3 = TLS to the
  * broker, 4 = MQTT CONNECT, 5 = ESP UART/EN GPIO not ready, 6 = no SSID in wifi.conf.
  */
@@ -87,6 +88,7 @@ static void set_stage(uint8_t st)
 	ota_alive();
 }
 
+#ifdef CONFIG_APP_STATUS_LEDS
 static void stage_led_fn(void *a, void *b, void *c)
 {
 	ARG_UNUSED(a);
@@ -107,6 +109,17 @@ static void stage_led_fn(void *a, void *b, void *c)
 
 /* cooperative (above main): starts after main() configured the LEDs, ends with the first connection */
 K_THREAD_DEFINE(stage_led, 512, stage_led_fn, NULL, NULL, NULL, -1, 0, 1500);
+
+static bool leds_done(void)
+{
+	return k_thread_join(stage_led, K_NO_WAIT) == 0;
+}
+#else
+static bool leds_done(void)
+{
+	return true;
+}
+#endif
 
 static void make_client_id(const char *mac_tail)
 {
@@ -271,17 +284,28 @@ static int publish_hist(void)
 
 static int64_t sample_due;
 static struct state_in sent; /* what the last report said */
+static int64_t gas_due;
+static uint32_t gas_ohm; /* the last gas value, at most one period old */
 
 /* reads the sensor now; with the time known the sample also goes into the history */
 static void measure(struct state_in *in)
 {
-	in->ok = bme680_src_read(&in->v);
+	uint32_t gas = 0;
+
+	if (up_ms() >= gas_due) {
+		in->ok = bme680_src_read(&in->v, &gas);
+		gas_ohm = gas;
+		gas_due = up_ms() + (gas != 0 ? APP_GAS_S : APP_GAS_RETRY_S) * 1000LL;
+	} else {
+		in->ok = bme680_src_read(&in->v, NULL);
+	}
+	in->gas_ohm = gas_ohm;
 	in->diag = bme680_src_diag();
 	in->ts = wall_ts();
 	sample_due = up_ms() + APP_SAMPLE_S * 1000;
 	if (in->ok && in->ts != 0) {
 		struct hist_val v = { (int16_t)DIV_ROUND_CLOSEST(in->v.t_centi, 10), (uint16_t)DIV_ROUND_CLOSEST(in->v.rh_milli, 100),
-				      (uint16_t)DIV_ROUND_CLOSEST(in->v.p_pa, 10) };
+				      (uint16_t)DIV_ROUND_CLOSEST(in->v.p_pa, 10), hist_gas(gas) };
 
 		hist_due |= hist_add(&hist, in->ts, &v);
 	}
@@ -433,7 +457,7 @@ static void sleep_ms(int64_t ms, bool standby, bool sample, bool until_change)
 			}
 			left = MIN(left, sample_due - up_ms());
 		}
-		if (standby && k_thread_join(stage_led, K_NO_WAIT) == 0) {
+		if (standby && leds_done()) {
 			standby_ms((uint32_t)MIN(left, STANDBY_MAX_MS));
 		} else {
 			k_msleep((int32_t)MIN(left, standby ? 1000 : 10000));
@@ -460,14 +484,17 @@ int main(void)
 	if (!gpio_is_ready_dt(&led1) || !gpio_is_ready_dt(&led2)) {
 		return 0;
 	}
-	gpio_pin_configure_dt(&led1, GPIO_OUTPUT_ACTIVE);
-	gpio_pin_configure_dt(&led2, GPIO_OUTPUT_ACTIVE);
+	gpio_pin_configure_dt(&led1, GPIO_OUTPUT_INACTIVE);
+	gpio_pin_configure_dt(&led2, GPIO_OUTPUT_INACTIVE);
 	log_start();
 	ota_setup(APP_VERSION_STRING, ota_send);
 	standby_init();
 	hist_start();
-	k_msleep(1000); /* power-up sign: LED1 + LED2 on for 1 s = firmware runs */
-	leds(0);
+	if (IS_ENABLED(CONFIG_APP_STATUS_LEDS)) {
+		leds(1);
+		k_msleep(1000); /* power-up sign: firmware runs */
+		leds(0);
+	}
 	LOG_INF("study_room_node %s, node %s", APP_VERSION_STRING, CONFIG_APP_NODE_ID);
 
 	if (esp_at_init() != 0) {

@@ -94,6 +94,58 @@ static void t_bme(void)
 	CHECK(n > 10000 && et < 0.03 && ep < 40 && eh < 0.4);
 }
 
+/* against Bosch's floating point formulas (BME68x driver) */
+static void t_gas(void)
+{
+	static const double k1[16] = { 0, 0, 0, 0, 0, -1, 0, -.8, 0, 0, -.2, -.5, 0, -1, 0, 0 };
+	static const double k2[16] = { 0, 0, 0, 0, .1, .7, 0, -.8, -.1, 0, 0, 0, 0, 0, 0, 0 };
+	double worst = 0, worst_h = 0;
+
+	for (int sw = -8; sw < 8; sw++) {
+		for (int range = 0; range < 16; range++) {
+			for (int adc = 0; adc < 1024; adc++) {
+				struct bme680_cal c = { .range_sw_err = (int8_t)sw };
+				uint8_t b[2] = { (uint8_t)(adc >> 2), (uint8_t)((adc & 3) << 6 | 0x30 | range) };
+				double v = (1340.0 + 5 * sw) * (1 + k1[range] / 100);
+				double ref = 1 / ((1 + k2[range] / 100) * 0.000000125 * (1 << range) * ((adc - 512) / v + 1));
+				double e = fabs(bme680_gas(&c, b) - ref);
+
+				worst = fmax(worst, fmin(e, e / ref)); /* 1 ohm or relative */
+				b[1] &= 0xEF;
+				CHECK(bme680_gas(&c, b) == 0); /* plate not hot enough */
+				b[1] = (uint8_t)((b[1] & 0xCF) | 0x10);
+				CHECK(bme680_gas(&c, b) == 0); /* no gas reading */
+			}
+		}
+	}
+	for (int i = 0; i < 100000; i++) {
+		struct bme680_cal c = { .gh1 = (int8_t)(rand() % 60 - 40), .gh2 = (int16_t)(rand() % 20000 - 20000), .gh3 = (int8_t)(rand() % 40),
+					.res_heat_val = (int8_t)(rand() % 100 - 50), .res_heat_range = (uint8_t)(rand() % 4) };
+		double v4 = (c.gh1 / 16.0 + 49) * (1 + (c.gh2 / 32768.0 * 0.0005 + 0.00235) * 320);
+		double ref = 3.4 * ((v4 + c.gh3 / 1024.0 * 25) * (4.0 / (4 + c.res_heat_range)) / (1 + c.res_heat_val * 0.002) - 25);
+
+		if (ref > 1 && ref < 254) {
+			worst_h = fmax(worst_h, fabs(bme680_res_heat(&c, 320) - ref));
+		}
+	}
+	printf("gas: max error %.4f %%, heater setting %.2f steps\n", worst * 100, worst_h);
+	CHECK(worst < 0.01 && worst_h < 1.5);
+	CHECK(bme680_gas_wait(150) == 0x65 && bme680_gas_wait(63) == 63 && bme680_gas_wait(64) == 0x50 && bme680_gas_wait(100000) == 0xFF);
+
+	uint8_t b[BME680_CAL_LEN] = { 0 };
+	struct bme680_cal c;
+
+	b[BME680_CAL_A_LEN + 10] = 0x18; /* 0xEB.. */
+	b[BME680_CAL_A_LEN + 11] = 0xD9;
+	b[BME680_CAL_A_LEN + 12] = 0xE1;
+	b[BME680_CAL_A_LEN + 13] = 0x12;
+	b[BME680_CAL_LEN - 5] = 0x2E; /* 0x00, 0x02, 0x04 */
+	b[BME680_CAL_LEN - 3] = 0x1F;
+	b[BME680_CAL_LEN - 1] = 0xF3;
+	(void)bme680_parse_cal(&c, b);
+	CHECK(c.gh2 == -9960 && c.gh1 == -31 && c.gh3 == 18 && c.res_heat_val == 46 && c.res_heat_range == 1 && c.range_sw_err == -1);
+}
+
 static void t_moved(void)
 {
 	const struct bme680_val a = { .t_centi = 2350, .rh_milli = 53000, .p_pa = 96370 };
@@ -131,8 +183,12 @@ static void t_json(void)
 	s.diag = "no_ack";
 	CHECK(state_json(b, sizeof(b), &s) > 0 && strstr(b, "\"env\":{\"ok\":false,\"diag\":\"no_ack\"}}"));
 	CHECK(state_json(b, 40, &s) == -1);
+	s.gas_ohm = 123456;
+	CHECK(state_json(b, sizeof(b), &s) > 0 && !strstr(b, "gas_kohm")); /* not without the others */
+	s.ok = true;
+	CHECK(state_json(b, sizeof(b), &s) > 0 && strstr(b, "\"gas_kohm\":123.45,\"diag\""));
 	s = (struct state_in){ .node = "01234567890123456789012345678901", .fw = "255.255.255", .uptime_s = 4294967295U, .ts = 4294967295U,
-			       .rssi = -100, .period_s = 3600, .ok = true, .diag = "rh_stuck", .v = { -4000, 100000, 0, 110000 } };
+			       .rssi = -100, .period_s = 3600, .ok = true, .diag = "rh_stuck", .v = { -4000, 100000, 0, 110000 }, .gas_ohm = 16777216 };
 	n = state_json(b, sizeof(b), &s);
 	CHECK(n > 0);
 	printf("worst-case JSON %d bytes\n", n);
@@ -187,7 +243,7 @@ static void t_hist(void)
 	hjn = 0;
 	len = hist_json(&h, hj_put);
 	CHECK(len == (int)hjn && len == hist_json(&h, NULL));
-	CHECK(strcmp(hj, "{\"step\":300,\"end\":1798109400,\"temp_c\":[23.1],\"humidity\":[54.8],\"pressure_hpa\":[959.8]}") == 0);
+	CHECK(strcmp(hj, "{\"step\":300,\"end\":1798109400,\"temp_c\":[23.1],\"humidity\":[54.8],\"pressure_hpa\":[959.8],\"gas_kohm\":[null]}") == 0);
 	CHECK(hist_json(&h, hj_fail) == -1);
 	/* negative values are rounded to the nearest and printed right, gaps are null */
 	CHECK(hist_add(&h, t0 + 600, &(struct hist_val){ -5, 1000, 9598 }));
@@ -261,6 +317,36 @@ static bool add(struct hist *h, uint32_t slot, int t) { return hist_add(h, slot 
 static int stored(const struct hist *h, uint32_t slot) { return h->slot[slot % HIST_SLOTS] == slot ? h->val[slot % HIST_SLOTS].t : -1; }
 
 /* small backward clock corrections after a slot boundary */
+/* gas values share the record with the slot and humidity; records from before 2.3.0 have none */
+static void t_hist_gas(void)
+{
+	static struct hist h;
+	const struct hist_ops ops = { df_read, df_write, df_erase, sizeof(df) };
+	uint32_t s = t_slot(0);
+	double worst = 0;
+
+	for (uint32_t o = 1; o < 8300000; o += 1 + o / 300) {
+		worst = fmax(worst, fabs(hist_ohm(hist_gas(o)) / (double)o - 1));
+	}
+	printf("gas in the history: max error %.2f %%\n", worst * 100);
+	CHECK(worst < 0.02 && hist_gas(0) == 0 && hist_gas(1) != 0 && hist_gas(4000000000U) == 0xFFF);
+
+	memset(df, 0xFF, sizeof(df));
+	hist_init(&h, &ops);
+	add(&h, s, 100); /* no gas: the same bytes as 2.2.1 wrote */
+	hist_add(&h, (s + 1) * 300, &(struct hist_val){ -50, 1000, 9600, hist_gas(200000) });
+	CHECK(df[3] == 0 && df[7] >> 4 == 0 && (df[0] | df[1] << 8 | df[2] << 16) == (int)s);
+	hist_add(&h, (s + 1) * 300 + 60, &(struct hist_val){ -50, 1000, 9600, 0 });
+	hist_add(&h, (s + 2) * 300, &(struct hist_val){ 220, 500, 9600, 0xFFF });
+	add(&h, s + 3, 230);
+	hjn = 0;
+	hist_json(&h, hj_put);
+	CHECK(strstr(hj, "\"gas_kohm\":[null,200.7,8355.8,null]}"));
+	CHECK(hist_init(&h, &ops) == 3 && stored(&h, s) == 100 && stored(&h, s + 1) == -50);
+	CHECK(h.val[(s + 1) % HIST_SLOTS].h == 1000 && h.val[(s + 1) % HIST_SLOTS].g == hist_gas(200000) && h.val[(s + 2) % HIST_SLOTS].g == 0xFFF);
+	CHECK(h.val[s % HIST_SLOTS].g == 0 && h.val[(s + 2) % HIST_SLOTS].h == 500);
+}
+
 static void t_hist_back(void)
 {
 	static struct hist h;
@@ -412,8 +498,10 @@ int main(void)
 	t_bme();
 	t_json();
 	t_moved();
+	t_gas();
 	t_hist();
 	t_hist_back();
+	t_hist_gas();
 	t_hist_future();
 	t_log();
 	printf("%d checks, %d failed\n", checks, fails);

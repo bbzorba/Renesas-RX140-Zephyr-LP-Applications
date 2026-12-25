@@ -22,6 +22,8 @@ LOG_MODULE_REGISTER(bme680_src, LOG_LEVEL_INF);
 #define REG_RESET     0xE0
 #define REG_VARIANT   0xF0 /* 0 = BME680, 1 = BME688 */
 #define CHIP_ID       0x61
+#define HEAT_TEMP     320 /* degC, Bosch's usual setting for VOCs */
+#define HEAT_MS       150
 
 #define OSRS_H 0x03 /* x4 */
 #define OSRS_T 0x04 /* x8 */
@@ -139,7 +141,9 @@ static bool find(void)
 	(void)rd(REG_VARIANT, &var, 1);
 	/* read twice: one flipped bit in here would falsify every value */
 	if (rd(BME680_CAL_A_REG, b, BME680_CAL_A_LEN) != 0 || rd(BME680_CAL_B_REG, b + BME680_CAL_A_LEN, BME680_CAL_B_LEN) != 0 ||
+	    rd(BME680_CAL_C_REG, b + BME680_CAL_LEN - BME680_CAL_C_LEN, BME680_CAL_C_LEN) != 0 ||
 	    rd(BME680_CAL_A_REG, b2, BME680_CAL_A_LEN) != 0 || rd(BME680_CAL_B_REG, b2 + BME680_CAL_A_LEN, BME680_CAL_B_LEN) != 0 ||
+	    rd(BME680_CAL_C_REG, b2 + BME680_CAL_LEN - BME680_CAL_C_LEN, BME680_CAL_C_LEN) != 0 ||
 	    memcmp(b, b2, sizeof(b)) != 0 || !bme680_parse_cal(&cal, b)) {
 		fail("bad_cal");
 		return false;
@@ -149,17 +153,20 @@ static bool find(void)
 	return true;
 }
 
-static bool measure(struct bme680_raw *r)
+static bool measure(struct bme680_raw *r, uint32_t *gas_ohm)
 {
-	uint8_t b[10];
+	uint8_t b[15], hum = OSRS_H;
+	bool gas = gas_ohm != NULL;
 
-	/* gas heater off, no gas conversion; humidity oversampling takes effect with the write to CTRL_MEAS */
-	if (wr(REG_CTRL_GAS0, 0x08) != 0 || wr(REG_CTRL_GAS1, 0) != 0 || wr(REG_CONFIG, 0) != 0 || wr(REG_CTRL_HUM, OSRS_H) != 0 ||
+	/* 0x08 = gas heater off, 0x10 = gas conversion after the others; humidity oversampling takes effect with the write to CTRL_MEAS */
+	if (wr(REG_CTRL_GAS0, gas ? 0 : 0x08) != 0 || wr(REG_CTRL_GAS1, gas ? 0x10 : 0) != 0 ||
+	    (gas && (wr(REG_RES_HEAT0, bme680_res_heat(&cal, HEAT_TEMP)) != 0 || wr(REG_GAS_WAIT0, bme680_gas_wait(HEAT_MS)) != 0)) ||
+	    wr(REG_CONFIG, 0) != 0 || wr(REG_CTRL_HUM, OSRS_H) != 0 ||
 	    wr(REG_CTRL_MEAS, OSRS_T << 5 | OSRS_P << 2 | 1) != 0) {
 		fail("no_ack");
 		return false;
 	}
-	for (int i = 0; i < 20; i++) {
+	for (int i = 0; i < (gas ? 50 : 20) && hum != 0; i++) {
 		k_msleep(10);
 		if (rd(REG_FIELD0, b, sizeof(b)) != 0) {
 			fail("no_ack");
@@ -169,18 +176,32 @@ static bool measure(struct bme680_raw *r)
 			if (!bme680_parse_raw(r, b + 2)) {
 				break;
 			}
+			if (gas) {
+				*gas_ohm = bme680_gas(&cal, b + 13);
+			}
 			return true;
 		}
+		if (gas) {
+			(void)rd(REG_CTRL_HUM, &hum, 1); /* 0 = the chip has restarted: supply too weak for the heater */
+		}
+	}
+	if (gas) {
+		LOG_WRN("gas: %s", hum == 0 ? "the heater makes the sensor restart, check its supply" : "timeout");
 	}
 	fail("timeout");
 	return false;
 }
 
-bool bme680_src_read(struct bme680_val *v)
+bool bme680_src_read(struct bme680_val *v, uint32_t *gas_ohm)
 {
 	struct bme680_raw r;
 
-	if (!device_is_ready(bus) || (addr == 0 && !find()) || !measure(&r)) {
+	if (gas_ohm != NULL) {
+		*gas_ohm = 0;
+	}
+	if (!device_is_ready(bus) || (addr == 0 && !find()) ||
+	    /* the other values must not depend on the gas sensor */
+	    (!measure(&r, gas_ohm) && (gas_ohm == NULL || !find() || !measure(&r, NULL)))) {
 		return false;
 	}
 	if (!bme680_calc(&cal, &r, v)) {
@@ -189,6 +210,9 @@ bool bme680_src_read(struct bme680_val *v)
 	}
 	LOG_INF("raw t %u p %u h %u -> %d cC, %u Pa, rh %d m%%", (unsigned int)r.t, (unsigned int)r.p, r.h, v->t_centi, (unsigned int)v->p_pa,
 		v->rh_free);
+	if (gas_ohm != NULL) {
+		LOG_INF("gas %u ohm", (unsigned int)*gas_ohm);
+	}
 	snprintf(diag, sizeof(diag), v->rh_free >= 100000 || v->rh_free <= 0 ? "rh_stuck" : "ok");
 	return true;
 }
