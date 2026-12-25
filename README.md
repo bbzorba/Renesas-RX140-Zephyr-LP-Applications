@@ -9,3 +9,5 @@ Zephyr version must be 4.4.0 to include RX140 board.
 3. The Makefile adds `-mcpu=rx64m` (RXv2 + FPU) because Zephyr v4.4.0 compiles RXv2 parts with `-mcpu=rx100`
    and the assembler then rejects v2 instructions. Set `RX_CPU=` (empty) to drop it after a Zephyr upgrade.
 4. Flash with the on-board E2OB: `make flash FLASH_RUNNER=rfp` (Renesas Flash Programmer) or J-Link.
+
+How the code is built inside: [ARCHITECTURE.md](ARCHITECTURE.md).
