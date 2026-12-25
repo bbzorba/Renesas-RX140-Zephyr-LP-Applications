@@ -1,0 +1,111 @@
+mainmenu "RX140 bathroom node over ESP-01S (bathroom_node)"
+
+menu "rx140 bathroom node"
+
+config APP_WIFI_SSID
+	string "Wi-Fi network name"
+	default ""
+	help
+	  Set in wifi.conf (git-ignored), never here. Max 32 characters.
+	  Empty: the node logs an error and does not connect.
+
+config APP_WIFI_PSK
+	string "Wi-Fi password"
+	default ""
+	help
+	  Set in wifi.conf (git-ignored), never here. Max 63 characters.
+	  WPA/WPA2-PSK or open (AT 1.7 station mode has no WPA3).
+
+config APP_MQTT_BROKER
+	string "MQTT broker host name"
+	default "broker.hivemq.com"
+	help
+	  Public broker by default: anyone who knows the topic can read (and
+	  publish). Only node status values are sent. The ESP8266 AT firmware
+	  does the TLS, see README for what that does and does not protect.
+
+config APP_MQTT_BROKER_PORT
+	int "MQTT broker port (TLS)"
+	range 1 65535
+	default 8883
+
+config APP_MQTT_TOPIC_PREFIX
+	string "MQTT topic prefix"
+	default "bbzorba/home-hub/v1"
+	help
+	  Topics: <prefix>/<node id>/status and <prefix>/<node id>/state.
+	  Must not contain the wildcards + or #.
+
+config APP_NODE_ID
+	string "Node id"
+	default "bathroom"
+	help
+	  Used in the topics, the JSON and the MQTT client id.
+
+config APP_PERIOD_S
+	int "Connect and publish at least every (s)"
+	range 20 3600
+	default 300
+	help
+	  The ESP is switched off and the CPU sleeps in between; a cycle is about 9 s.
+	  The sensor is read every 60 s, and a clear change is reported at once.
+	  The website shows the node offline after 2 * this + 60 s without a message.
+
+config APP_LISTEN_MS
+	int "Listen for a firmware update after each publish (ms)"
+	range 1000 30000
+	default 2000
+
+config APP_STATUS_LEDS
+	bool "Blink the connection step on LED1 until the first connection"
+	default n
+	help
+	  For debugging a node that never gets online. n: the LEDs are never on.
+
+config APP_GAS
+	bool "Measure the BME680's gas resistance (VOC) every 5 min"
+	default n
+	help
+	  Off since 2.3.7: the sensor of this node restarts when its gas heater
+	  draws current, see README. Set to y with another sensor.
+
+config APP_SNTP_SERVER
+	string "SNTP server for the \"ts\" field"
+	default "pool.ntp.org"
+
+config APP_LOG_MQTT
+	bool "Send the console log to <prefix>/<node>/log"
+	default y
+	help
+	  Debug output (LOG_*, printk) without a USB-UART adapter. On a public broker
+	  anyone can read it: never log credentials.
+
+config APP_OTA_KEY
+	string "Device key for updates over MQTT (64 hex digits, in keys/ota.conf)"
+	default ""
+	help
+	  Encrypts and authenticates the transfer. Empty: no updates over Wi-Fi.
+
+config APP_OTA_TRIAL_S
+	int "A new firmware must be online after this many seconds, else the old one comes back"
+	range 30 3600
+	default 300
+
+config APP_MQTT_USER
+	string "MQTT user name (optional)"
+	default ""
+
+config APP_MQTT_PASSWORD
+	string "MQTT password (optional, put it in wifi.conf)"
+	default ""
+
+config APP_TLS_VERIFY
+	bool "Ask the ESP8266 to verify the broker certificate"
+	default n
+	help
+	  n: link is encrypted but the server is NOT authenticated (MITM possible).
+	  y: needs the broker CA flashed into the ESP, see README (unverified).
+
+endmenu
+
+source "Kconfig.zephyr"
