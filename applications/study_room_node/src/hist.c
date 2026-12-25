@@ -272,7 +272,7 @@ int hist_json(const struct hist *hi, int (*put)(const char *s, size_t len))
 	uint32_t first = hi->cur - (HIST_SLOTS - 1);
 	struct hist_val v;
 	char b[64];
-	int total = 0, n;
+	int total = 0, n, keys = 3;
 
 	if (hi->n == 0 || hi->cur < HIST_SLOTS) {
 		return 0;
@@ -280,8 +280,14 @@ int hist_json(const struct hist *hi, int (*put)(const char *s, size_t len))
 	while (!value(hi, first, &v)) { /* leave out the empty time before the first value; ends at cur */
 		first++;
 	}
+	for (uint32_t s = first; s <= hi->cur; s++) { /* the gas column costs up to 1.4 KB: only with a value in it */
+		if (value(hi, s, &v) && v.g != 0) {
+			keys = 4;
+			break;
+		}
+	}
 	n = snprintf(b, sizeof(b), "{\"step\":%d,\"end\":%lu", HIST_STEP_S, (unsigned long)hi->cur * HIST_STEP_S);
-	for (int k = 0; k < 4; k++) {
+	for (int k = 0; k < keys; k++) {
 		n += snprintf(b + n, sizeof(b) - (size_t)n, ",\"%s\":[", key[k]);
 		for (uint32_t s = first; s <= hi->cur; s++) {
 			if (n > 0 && put != NULL && put(b, (size_t)n) != 0) {

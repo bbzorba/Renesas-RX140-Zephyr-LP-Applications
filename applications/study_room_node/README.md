@@ -79,7 +79,7 @@ Wi-Fi join, **3** TLS, **4** MQTT CONNECT, **5** UART/EN GPIO not ready, **6** n
 |---|---|
 | `bbzorba/home-hub/v1/study_room/state` | retained JSON, every 5 min or after a clear change |
 | `bbzorba/home-hub/v1/study_room/status` | retained `online`; Last Will `offline` if the connection breaks |
-| `bbzorba/home-hub/v1/study_room/history` | retained JSON, last 24 h as 5 min averages, about every 5 min: `{"step":300,"end":<unix time of the newest slot>,"temp_c":[..],"humidity":[..],"pressure_hpa":[..],"gas_kohm":[..]}`, null = no value |
+| `bbzorba/home-hub/v1/study_room/history` | retained JSON, last 24 h as 5 min averages, about every 5 min: `{"step":300,"end":<unix time of the newest slot>,"temp_c":[..],"humidity":[..],"pressure_hpa":[..],"gas_kohm":[..]}`, null = no value; `gas_kohm` only if there is any |
 | `bbzorba/home-hub/v1/study_room/log` | console log as text, retained: the last cycle can be read at any time |
 | `bbzorba/home-hub/v1/study_room/ota/cmd`, `ota/st` | encrypted firmware updates, see [OTA.md](OTA.md) |
 
@@ -92,16 +92,24 @@ Wi-Fi join, **3** TLS, **4** MQTT CONNECT, **5** UART/EN GPIO not ready, **6** n
 `tools/study_room_log.sh` shows the log. **The broker is public, anyone can read it:** never log credentials, the SSID or the MQTT
 client id. Not visible there: a crash, or a node that never gets online (UART console, or a build with `CONFIG_APP_STATUS_LEDS=y`).
 
-## Gas sensor (VOC)
+## Gas sensor (VOC): off
 
-Every 5 min the BME680's gas plate is heated to 320 °C for 150 ms (about 12 mA) and its resistance is published in kOhm: vapours
-such as cooking fumes, cleaning products or alcohol lower it. There is no absolute scale; the website compares it with the last
-24 h of the room. New sensors need about 48 h until the value is steady. Bosch's IAQ index needs their closed BSEC library.
+The code is complete (`CONFIG_APP_GAS=y`: every 5 min 320 °C for 150 ms, about 12 mA, resistance in kOhm; vapours lower it) but
+switched off since 2.3.7: **the BME680 of this node restarts when its gas heater draws current.** Tested on 2026-12-25:
 
-If the heater makes the sensor restart (its registers are back at the power-up values), the other values are measured again
-without it, the log says `gas: the heater makes the sensor restart, check its supply`, and the next try is after an hour or a
-power-up. **Seen on the stripboard since 2026-12-25** at every heater setting, with the ESP on and off: high resistance in the VCC
-or GND path of the module, or a defective sensor.
+| test | result |
+|---|---|
+| gas conversion with the heater off, or with a target below room temperature | ok |
+| 320 °C after a short / a long T+P measurement | restart after 10 / 80 ms: exactly when the heater starts |
+| fixed target of about 60 °C / 100 °C and above | target not always reached / restart |
+| other start currents (IDAC_HEAT) | restart |
+| target raised slowly | about 120 °C reached (4 MOhm, too cold for VOCs), restart at about 160 °C |
+| resistance header pin to module pin (multimeter) | 0.5 Ohm in VCC and in GND |
+
+So the strip board and the firmware are ruled out. Left: the module's own solder joints on its underside, the plug contact, or
+(most likely) the module or sensor itself. Temperature, humidity and pressure are not affected. With another BME680: set
+`CONFIG_APP_GAS=y` in `prj.conf`; the website shows VOC with the first value. If the heater makes that one restart too, the other values
+are measured again without it and the next try is after an hour.
 
 ## 24 h history
 

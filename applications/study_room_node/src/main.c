@@ -292,7 +292,7 @@ static void measure(struct state_in *in)
 {
 	uint32_t gas = 0;
 
-	if (up_ms() >= gas_due) {
+	if (IS_ENABLED(CONFIG_APP_GAS) && up_ms() >= gas_due) {
 		in->ok = bme680_src_read(&in->v, &gas);
 		gas_ohm = gas;
 		gas_due = up_ms() + (gas != 0 ? APP_GAS_S : APP_GAS_RETRY_S) * 1000LL;

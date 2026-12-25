@@ -243,7 +243,7 @@ static void t_hist(void)
 	hjn = 0;
 	len = hist_json(&h, hj_put);
 	CHECK(len == (int)hjn && len == hist_json(&h, NULL));
-	CHECK(strcmp(hj, "{\"step\":300,\"end\":1798109400,\"temp_c\":[23.1],\"humidity\":[54.8],\"pressure_hpa\":[959.8],\"gas_kohm\":[null]}") == 0);
+	CHECK(strcmp(hj, "{\"step\":300,\"end\":1798109400,\"temp_c\":[23.1],\"humidity\":[54.8],\"pressure_hpa\":[959.8]}") == 0);
 	CHECK(hist_json(&h, hj_fail) == -1);
 	/* negative values are rounded to the nearest and printed right, gaps are null */
 	CHECK(hist_add(&h, t0 + 600, &(struct hist_val){ -5, 1000, 9598 }));

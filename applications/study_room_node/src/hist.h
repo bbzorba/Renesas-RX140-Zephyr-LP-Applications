@@ -45,7 +45,7 @@ uint32_t hist_ohm(uint16_t g);
 int hist_init(struct hist *hi, const struct hist_ops *ops);
 /* true: a new slot was started, the history should be published */
 bool hist_add(struct hist *hi, uint32_t ts, const struct hist_val *v);
-/* {"step":300,"end":<start of the running slot>,"temp_c":[..],"humidity":[..],"pressure_hpa":[..],"gas_kohm":[..]}, oldest first, null =
+/* {"step":300,"end":<start of the running slot>,"temp_c":[..],"humidity":[..],"pressure_hpa":[..],"gas_kohm":[..]}, oldest first, gas only if there is any, null =
  * no value. Calls put() with pieces; returns the length, 0 = nothing to send, -1 = put() failed. put may be NULL. */
 int hist_json(const struct hist *hi, int (*put)(const char *s, size_t len));
 

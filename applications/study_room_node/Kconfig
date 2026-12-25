@@ -62,6 +62,13 @@ config APP_STATUS_LEDS
 	help
 	  For debugging a node that never gets online. n: the LEDs are never on.
 
+config APP_GAS
+	bool "Measure the BME680's gas resistance (VOC) every 5 min"
+	default n
+	help
+	  Off since 2.3.7: the sensor of this node restarts when its gas heater
+	  draws current, see README. Set to y with another sensor.
+
 config APP_SNTP_SERVER
 	string "SNTP server for the \"ts\" field"
 	default "pool.ntp.org"
