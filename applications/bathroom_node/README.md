@@ -69,7 +69,8 @@ pull-ups are on the board (E22).
 
 ## LEDs
 
-LED1 and LED2 are never on. For debugging a node that does not get online, build with `CONFIG_APP_STATUS_LEDS=y`: both on for
+LED1 and LED2 are never on (2.4.1: they are active high; the board dts says active low, so up to 2.4.0 "off" lit them,
+corrected in the overlay). For debugging a node that does not get online, build with `CONFIG_APP_STATUS_LEDS=y`: both on for
 1 s at power-up, then LED1 blinks the step it is at until the first connection: **1** ESP does not answer, **2**
 Wi-Fi join, **3** TLS, **4** MQTT CONNECT, **5** UART/EN GPIO not ready, **6** no SSID in wifi.conf. After that both stay off.
 

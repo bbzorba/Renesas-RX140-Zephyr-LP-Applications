@@ -10,7 +10,7 @@
  *   J12-5 D4    = P21      -> ESP EN (CH_PD), push-pull, high = run, low = chip off (hard reset)
  *   J9-4 3.3V -> ESP 3V3, J9-6 GND -> ESP GND; ESP RST, IO0, IO2 not connected.
  * Console/log stays on uart5 (SCI5, Pmod 1 PA4/PA3).
- * LED1 = led0 (P20), LED2 = led1 (P32) come from the board dts.
+ * LED1 = led0 (P20), LED2 = led1 (P32) come from the board dts, with the polarity corrected below.
  *
  * BME680 (CJMCU-680): VCC = J9-2 (IOREF, 3.3 V), GND = J10-7, SDA = J10-9 = P17, SCL = J10-10 = P16, on a software I2C
  * bus. Not RIIC0: its Zephyr 4.4 driver reports success and zeros when no chip answers and waits without a timeout.
@@ -18,6 +18,17 @@
  *
  * MTU1 is disabled: the board dts routes P20 (LED1) to MTIOC1A (PWM).
  */
+
+/* The board dts says active low, but the LEDs light with a high level (R20UT5376EG0100, 5.4.1): without this, "off"
+ * drives the pins high and both stay on.
+ */
+&led1 {
+	gpios = <&ioport2 0 GPIO_ACTIVE_HIGH>;
+};
+
+&led2 {
+	gpios = <&ioport3 2 GPIO_ACTIVE_HIGH>;
+};
 
 &pinctrl {
 	sci6_default: sci6_default {
